@@ -9,8 +9,9 @@ in which the policy must collect its evidence.
 
 ## Quick start
 
-Run everything from the repository root (Python 3, tested with 3.12; the planner binary in
-`fast-downward/builds/release64` must exist, see `fast-downward/README.md`).
+Run everything from the repository root (Python 3, tested with 3.12, with numpy and scipy;
+the planner binary in `fast-downward/builds/release64` must exist, see
+`fast-downward/README.md`; the landmark tool below needs no planner).
 
 ```bash
 python -m policy_landmarks list                   # available controllers
@@ -52,8 +53,12 @@ every run that ends; `graph` prints the termination probability and says when th
 merges beliefs, in which case the landmarks are sound but not exact. Landmarks and orderings
 come from passes over the state graph (`policy_landmarks/passes.py`), which agree with the
 per-candidate exact search on every policy of the paper (`--check` compares them).
-Limits: the policy must reach finitely many beliefs, and the region-of-priors prover is not
-part of the tool.
+Orderings use one compiled breadth-first search per landmark (scipy.sparse.csgraph). On a
+synthetic graph of 1,020,571 states with 22 landmarks, building the state graph takes 34 s,
+the landmarks 23 s and the orderings 2 s, with 4 GB of memory; time and memory grow about
+linearly with the number of states, so 10^7 states need about 40 GB.
+Limits: the policy must reach finitely many beliefs, a predicate group of k facts costs up
+to 2^k subsets, and the region-of-priors prover is not part of the tool.
 
 ## Layout
 

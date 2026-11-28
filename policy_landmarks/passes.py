@@ -15,7 +15,9 @@ k facts still costs up to 2^k subsets, as in the reference:
   must-analysis with bitsets); the single-fact landmarks are those at every goal state.
 - Other predicates (robot cells), whose visited sets could grow large: each disjunction of
   2 to `max_size` facts is tested by StateGraph's search, as before.
-- Orderings, one search per landmark instead of one per pair. Natural A < B fails iff
+- Orderings, one search per landmark instead of one per pair, each a compiled
+  breadth-first search (scipy.sparse.csgraph) with vectorized bookkeeping over a sparse
+  states x landmarks matrix. Natural A < B fails iff
   some goal-reaching state with a fact of B is entered from states that avoided A, so one
   search through the states without A finds every B it fails for. Greedy-necessary A < B
   fails iff a state without B and without A, reached without B, has a successor with B
@@ -31,6 +33,10 @@ from __future__ import annotations
 from collections import deque
 from itertools import combinations
 from math import comb
+
+import numpy as np
+from scipy import sparse
+from scipy.sparse import csgraph
 
 from .exact import StateGraph
 
@@ -161,56 +167,82 @@ def landmarks(sg: StateGraph, max_size: int = 3, max_combos: int = 20_000) -> li
     return found
 
 
+def _graph_arrays(sg: StateGraph) -> tuple:
+    """The state graph as a sparse adjacency matrix, and the alive states as a mask."""
+    n = len(sg.states)
+    counts = np.fromiter((len(js) for js in sg.succ), dtype=np.int64, count=n)
+    indptr = np.zeros(n + 1, dtype=np.int64)
+    np.cumsum(counts, out=indptr[1:])
+    indices = np.fromiter((j for js in sg.succ for j in js), dtype=np.int64, count=int(indptr[-1]))
+    adj = sparse.csr_matrix((np.ones(len(indices), dtype=np.int8), indices, indptr), shape=(n, n))
+    alive = np.zeros(n, dtype=bool)
+    alive[list(sg.alive)] = True
+    return adj, alive
+
+
+def _reached(adj, stop: np.ndarray) -> np.ndarray:
+    """Mask of the states that a search from state 0 reaches when it does not expand the
+    states in `stop` (they are reached, but their successors are not, unless reached
+    otherwise). State 0 is always expanded."""
+    keep = ~stop
+    keep[0] = True
+    masked = sparse.diags(keep.astype(np.int8)) @ adj          # rows of stopped states emptied
+    order = csgraph.breadth_first_order(masked, 0, directed=True, return_predecessors=False)
+    out = np.zeros(adj.shape[0], dtype=bool)
+    out[order] = True
+    return out
+
+
 def orderings(sg: StateGraph, lms: list) -> dict:
     """{(A, B): {"nat", "gn"}} for every ordered pair of landmarks with an ordering, as
-    StateGraph.orderings returns them, with one search per landmark."""
-    holds = [sg._states(k) for k in lms]
-    at: dict = {}                                 # state -> indices of landmarks holding there
-    for i, H in enumerate(holds):
-        for j in H:
-            at.setdefault(j, set()).add(i)
+    StateGraph.orderings returns them: one compiled breadth-first search per landmark
+    (scipy.sparse.csgraph) and vectorized bookkeeping over a states x landmarks matrix."""
+    n, L = len(sg.states), len(lms)
+    if not L:
+        return {}
+    adj, alive = _graph_arrays(sg)
+    rows, cols = [], []
+    for i, k in enumerate(lms):
+        H = sg._states(k)
+        rows += list(H)
+        cols += [i] * len(H)
+    at = sparse.csr_matrix((np.ones(len(rows), dtype=np.int8), (rows, cols)), shape=(n, L))
+    by_lm = at.tocsc()
+
+    def holds(i: int) -> np.ndarray:              # mask of the states where landmark i holds
+        mask = np.zeros(n, dtype=bool)
+        mask[by_lm.indices[by_lm.indptr[i]:by_lm.indptr[i + 1]]] = True
+        return mask
+    at_start = np.asarray(at[0].todense()).ravel().astype(bool)       # landmarks holding at 0
     result: dict = {}
-    # natural: from the start, through states without A; a state with B that can reach
-    # the goal and is entered this way breaks A < B (a state with B entered through
-    # another one with B is either broken there too or cannot reach the goal)
+    # natural A < B fails iff a state with B that can reach the goal is entered from the
+    # start through states without A (state 0 itself is never re-entered)
     for ia, a in enumerate(lms):
-        A = holds[ia]
-        broken: set = set()                       # indices of B broken for this A
-        if 0 not in A:
-            seen, queue = {0}, deque([0])
-            while queue:
-                for j in sg.succ[queue.popleft()]:
-                    if j in seen:
-                        continue
-                    seen.add(j)
-                    if j in sg.alive:
-                        broken |= at.get(j, set())
-                    if j not in A:
-                        queue.append(j)
-        for ib in range(len(lms)):
-            if ib != ia and ib not in broken and 0 not in holds[ib]:
+        broken = np.zeros(L, dtype=bool)
+        if not at_start[ia]:
+            entered = _reached(adj, holds(ia))
+            entered[0] = False                         # the start is never re-entered
+            hit = entered & alive
+            if hit.any():
+                broken = np.asarray(at[hit].sum(axis=0)).ravel() > 0
+        for ib in np.flatnonzero(~broken & ~at_start):
+            if ib != ia:
                 result.setdefault((a, lms[ib]), set()).add("nat")
-    # greedy-necessary: per B, the states just before B is first reached on a path to the goal
+    # greedy-necessary A < B holds iff A holds at every state that is reached from the
+    # start without B and has a successor with B that can reach the goal
     for ib, b in enumerate(lms):
-        B = holds[ib]
-        if 0 in B:
-            for ia in range(len(lms)):
+        if at_start[ib]:
+            for ia in range(L):
                 if ia != ib:
                     result.setdefault((lms[ia], b), set()).add("gn")
             continue
-        before, seen, queue = set(), {0}, deque([0])
-        while queue:
-            i = queue.popleft()
-            for j in sg.succ[i]:
-                if j in B:
-                    if j in sg.alive:
-                        before.add(i)
-                elif j not in seen:
-                    seen.add(j)
-                    queue.append(j)
-        common = set(range(len(lms)))             # landmarks holding at every state before B
-        for i in before:
-            common &= at.get(i, set())
-        for ia in common - {ib}:
-            result.setdefault((lms[ia], b), set()).add("gn")
+        B = holds(ib)
+        reached = _reached(adj, B) & ~B
+        into_b = (B & alive).astype(np.int8)
+        before = reached & (np.asarray(adj @ into_b).ravel() > 0)
+        count = int(before.sum())
+        common = (np.asarray(at[before].sum(axis=0)).ravel() == count) if count else np.ones(L, dtype=bool)
+        for ia in np.flatnonzero(common):
+            if ia != ib:
+                result.setdefault((lms[ia], b), set()).add("gn")
     return result
