@@ -261,6 +261,16 @@ function policy_graph(m, policy, ends)
 end
 
 # `extra` is "" or extra top-level JSON members (without trailing comma).
+# The policy's value at b0, or null for a policy without a value function (FunctionPolicy).
+function value_json(policy, b)
+    try
+        return string(value(policy, b))
+    catch e
+        e isa MethodError || rethrow()
+        return "null"
+    end
+end
+
 function write_graph(out, m, desc, meta, extra, solve_s, policy, g)
     S = ordered_states(m)
     open(out, "w") do io
@@ -271,7 +281,7 @@ function write_graph(out, m, desc, meta, extra, solve_s, policy, g)
         println(io, "\"merges\": {\"lossy\": ", g.lossy, ", \"lossy_self_loops\": ", g.lossy_self,
                 ", \"max_diff\": ", g.max_diff, "},")
         println(io, "\"solve_seconds\": ", solve_s, ",")
-        println(io, "\"value_at_b0\": ", value(policy, g.beliefs[1]), ",")
+        println(io, "\"value_at_b0\": ", value_json(policy, g.beliefs[1]), ",")
         println(io, "\"states\": [", join(q.(desc.(S)), ","), "],")
         println(io, "\"nodes\": [")
         for (j, b) in enumerate(g.beliefs)
@@ -310,6 +320,34 @@ function write_alphas(out, m, desc, policy)
         println(io, "\"actions\": [", join(q.(policy.action_map), ","), "],")
         println(io, "\"alphas\": [", join(["[" * join(a, ",") * "]" for a in policy.alphas], ",\n"), "]}")
     end
+end
+
+"""
+    export_landmark_graph(m, policy, out; hidden, observable = s -> nothing, ends = a -> false, unit = nothing)
+
+Write the belief graph of `policy` on any discrete POMDPs.jl model `m` for
+`python -m policy_landmarks graph out`.
+
+- `hidden(s)`: a NamedTuple of Bools, one per binary hidden variable, such as
+  `(sick = s.sick,)`; not called on terminal states.
+- `observable(s)`: a label of the part of the state the agent observes (such as the
+  robot's cell), or `nothing`; it must be the same for every state a belief allows.
+- `ends(a)`: true for actions that end the episode by committing (treat, open a door).
+- `unit`: the log-odds of one observation, when every observation of every variable has
+  the same accuracy; levels then count net readings. Otherwise levels bin the log-odds.
+"""
+function export_landmark_graph(m, policy, out; hidden, observable = s -> nothing, ends = a -> false,
+                               unit = nothing)
+    S = ordered_states(m)
+    live = [!isterminal(m, s) for s in S]
+    vars = collect(keys(hidden(S[findfirst(live)])))
+    hid = join(["$(q(v)): [" * join([i - 1 for (i, s) in enumerate(S) if live[i] && hidden(s)[v]], ",") * "]"
+                for v in vars], ", ")
+    obs = join([live[i] && observable(s) !== nothing ? q(observable(s)) : "null" for (i, s) in enumerate(S)], ",")
+    meta = string("\"problem\": \"generic\", \"hidden\": {", hid, "}, \"observable\": [", obs, "], ",
+                  "\"terminal_states\": [", join([i - 1 for i in eachindex(S) if !live[i]], ","), "], ",
+                  "\"unit\": ", unit === nothing ? "null" : unit)
+    write_graph(out, m, string, meta, "", 0.0, policy, policy_graph(m, policy, ends))
 end
 
 function extract(m, ends, desc, meta, out; kw...)

@@ -688,3 +688,116 @@ def test_region_check_corner_bounds_enclose_the_exact_values():
             for i in range(0, m.A.shape[0], 25):
                 exact = mpmath.fsum(mpmath.mpf(float(a)) * q for a, q in zip(cv._vec[pos][i], b))
                 assert mpmath.mpf(float(L[i, c])) <= exact <= mpmath.mpf(float(U[i, c]))
+
+
+def test_passes_agree_with_the_exact_search_on_every_paper_policy():
+    """passes.py (a few passes per predicate and per landmark) returns exactly the landmarks
+    and orderings of exact.StateGraph (one search per candidate) on the 25 SARSOP graphs."""
+    from policy_landmarks import extraction, passes
+    from policy_landmarks.exact import StateGraph
+    for path in sorted((ROOT / "experiments/policy_graphs").glob("*.json")):
+        ctrl = extraction.controller(extraction.load(path))
+        sg = StateGraph(ctrl)
+        ref = set(sg.landmarks(max_size=3))
+        assert set(passes.landmarks(StateGraph(ctrl), max_size=3)) == ref, path.stem
+        lms = sorted(ref, key=sorted)
+        assert passes.orderings(sg, lms) == sg.orderings(lms), path.stem
+
+
+def _as_generic(g: dict) -> dict:
+    """A paper graph rewritten in the generic format of export_landmark_graph."""
+    from policy_landmarks import extraction
+    out = dict(g, problem="generic", terminal_states=[i for i, s in enumerate(g["states"]) if s == "terminal"])
+    hidden = {v: [] for v in extraction.hidden_vars(g)}
+    obs = []
+    for i, s in enumerate(g["states"]):
+        if s == "terminal":
+            obs.append(None)
+            continue
+        if g["problem"] == "tiger":
+            obs.append(None)
+            if s == "left":
+                hidden["direction"].append(i)
+            continue
+        xy, bits = s.split("|")
+        obs.append(xy)
+        for j, c in enumerate(bits):
+            if c == "1":
+                hidden[f"rock{j + 1}"].append(i)
+    out["hidden"], out["observable"] = hidden, obs
+    out["unit"] = extraction.unit_of(g)
+    return out
+
+
+def test_generic_graphs_give_the_paper_landmarks():
+    """The generic format (any POMDPs.jl model) reproduces the landmarks of the paper's
+    Tiger and RockSample graphs, up to the names of cells and RockSample's sampled facts."""
+    from policy_landmarks import extraction
+    from policy_landmarks.exact import StateGraph
+    for name in ("tiger-0.75", "rocksample-4-4-s1", "rocksample-5-5-s2"):
+        g = extraction.load(ROOT / "experiments/policy_graphs" / f"{name}.json")
+        names = lambda lms: {" | ".join(sorted(f.replace("obs(", "at(c") for f in k))  # noqa: E731
+                             for k in lms if not any(f.startswith("sampled(") for f in k)}
+        ref = names(StateGraph(extraction.controller(g)).landmarks(max_size=3))
+        gen = names(StateGraph(extraction.controller(_as_generic(g))).landmarks(max_size=3))
+        assert gen == ref, name
+
+
+def test_landmark_tool_command_line_on_the_screening_example(tmp_path=None):
+    """python -m policy_landmarks graph / diff on the exported screening example."""
+    from policy_landmarks.__main__ import main
+    base = ROOT / "examples/screening"
+    out = Path(tmp_path or ROOT / "experiments" / "results" / "work" / "tests") / "screening.dot"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    assert main(["graph", str(base / "screening.json"), "--check", "--dot", str(out)]) == 0
+    assert "->" in out.read_text()
+    assert main(["diff", str(base / "screening.json"), str(base / "screening-better-A.json")]) == 0
+
+
+def test_review_v1_findings_stay_fixed(tmp_path=None):
+    """Regressions from the independent review of tool v1: sampled() timing and share,
+    graph --check when no run ends, terminal mass and degenerate priors in generic graphs,
+    the size cap and bare fact names in passes.py, and a non-positive unit."""
+    import json
+    import pytest
+    from policy_landmarks import extraction, passes, report
+    from policy_landmarks.__main__ import main
+    from policy_landmarks.exact import StateGraph
+    F = frozenset
+    mut = ROOT / "experiments/policy_graphs/mutants"
+    base, m2 = extraction.load(mut / "rocksample-4-4-s1-base.json"), extraction.load(mut / "rocksample-4-4-s1-m2.json")
+    row = next(r for r in report.analyse(m2)["landmarks"] if r["landmark"] == "sampled(rock4)")
+    assert row["expected_steps"] is not None
+    share = next(x for x in report.diff(base, m2)["only_second"] if x["landmark"] == "sampled(rock4)")
+    assert abs(share["first_reaches_on"] - 0.5) < 1e-9
+
+    work = Path(tmp_path or ROOT / "experiments" / "results" / "work" / "tests")
+    work.mkdir(parents=True, exist_ok=True)
+    g = json.loads((ROOT / "examples/screening/screening.json").read_text())
+    for n in g["nodes"]:
+        if n["kind"] != "inner":
+            n["kind"] = "inner"
+            g["edges"].append({"from": n["id"], "obs": "none", "to": n["id"], "p": 1.0})
+    (work / "noend.json").write_text(json.dumps(g))
+    assert main(["graph", str(work / "noend.json"), "--check"]) == 0
+
+    gen = {"problem": "generic", "states": ["x", "notx", "T"], "hidden": {"x": [0]},
+           "observable": [None, None, None], "terminal_states": [2], "unit": None,
+           "nodes": [{"id": 0, "kind": "inner", "action": "a", "belief": "0:0.5 1:0.5"}], "edges": []}
+    assert extraction.abstract(gen, {0: 0.257, 1: 0.072, 2: 0.671}) == F({"ev-x(pos1)"})   # 0.78 live
+    certain = dict(gen, nodes=[{"id": 0, "kind": "inner", "action": "a", "belief": "0:1.0"}])
+    assert extraction.abstract(certain, {0: 0.99, 1: 0.01}) == F({"ev-x(pos3)"})          # vs 50%
+    with pytest.raises(ValueError):
+        extraction.unit_of(dict(gen, unit=-1.0))
+
+    init = F({"s"})
+    fan = {"init": init, "commits": set(), "node_state": {},
+           "edges": {(init, "go", str(i), F({f"at(c{i})"}), F()) for i in range(6)}
+           | {(F({f"at(c{i})"}), "exit", "o", F({"terminal"}), F()) for i in range(6)}}
+    sg = StateGraph(fan)
+    assert set(passes.landmarks(StateGraph(fan), max_size=6, max_combos=10)) == set(sg.landmarks(max_size=6, max_combos=10))
+    bare = {"init": init, "commits": set(), "node_state": {},
+            "edges": {(init, "a", "1", F({"at"}), F()), (init, "b", "2", F({"at(c1)"}), F()),
+                      (F({"at"}), "exit", "o", F({"terminal"}), F()),
+                      (F({"at(c1)"}), "exit", "o", F({"terminal"}), F())}}
+    assert set(passes.landmarks(StateGraph(bare))) == set(StateGraph(bare).landmarks())

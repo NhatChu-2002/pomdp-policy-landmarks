@@ -1,0 +1,22 @@
+{
+"problem": "generic", "hidden": {"sick": [0]}, "observable": [null,null,null], "terminal_states": [2], "unit": 1.3862943611198906,
+"solver": "sarsop",
+"merges": {"lossy": 0, "lossy_self_loops": 0, "max_diff": 0.0},
+"solve_seconds": 0.0,
+"value_at_b0": 7.670810792304016,
+"states": ["sick","well","done"],
+"nodes": [
+{"id":0,"kind":"inner","action":"testA","belief":"0:0.2 1:0.8"},
+{"id":1,"kind":"inner","action":"testA","belief":"0:0.692307692 1:0.307692308"},
+{"id":2,"kind":"inner","action":"testA","belief":"0:0.027027027 1:0.972972973"},
+{"id":3,"kind":"commit_end","action":"treat","belief":"0:0.952941176 1:0.047058824"},
+{"id":4,"kind":"commit_end","action":"discharge","belief":"0:0.003076923 1:0.996923077"}
+],
+"edges": [
+{"from":0,"obs":"pos","to":1,"p":0.26},
+{"from":0,"obs":"neg","to":2,"p":0.7400000000000001},
+{"from":1,"obs":"pos","to":3,"p":0.653846153846154},
+{"from":1,"obs":"neg","to":0,"p":0.3461538461538461},
+{"from":2,"obs":"pos","to":0,"p":0.12162162162162159},
+{"from":2,"obs":"neg","to":4,"p":0.8783783783783783}
+]}

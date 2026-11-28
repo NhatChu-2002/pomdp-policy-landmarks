@@ -25,6 +25,36 @@ python -m pytest tests                            # fast checks
 every landmark and ordering by exhaustive search. `--induced` learns the
 controller from a SARSOP trace instead of using the hand-written one.
 
+## Landmarks of your own POMDP policy
+
+For any discrete POMDPs.jl model with binary hidden variables, export the belief graph of a
+solved policy and read its landmark graph. No planner is needed.
+
+```julia
+include("pomdp/extract_policy_graph.jl")       # policy_graph, solve_policy, export_landmark_graph
+policy, _ = solve_policy(m; max_time = 10.0)   # SARSOP; any POMDPs.jl policy works
+export_landmark_graph(m, policy, "policy.json";
+                      hidden = s -> (sick = s == :sick,),          # one Bool per hidden variable
+                      observable = s -> nothing,                   # e.g. the robot's cell
+                      ends = a -> a in (:treat, :discharge),       # actions that commit and end
+                      unit = nothing)                              # log-odds of one reading, if common
+```
+
+```bash
+python -m policy_landmarks graph policy.json --dot policy.dot   # landmarks, times, orderings
+python -m policy_landmarks graph policy.json --knowledge 0.05   # what the policy knows at 95%
+python -m policy_landmarks diff old.json new.json               # after re-solving: what changed
+```
+
+`examples/screening/screening.jl` is a complete example (an illustrative screening model with
+two tests, solved twice with a more accurate test the second time). Landmarks hold on almost
+every run that ends; `graph` prints the termination probability and says when the abstraction
+merges beliefs, in which case the landmarks are sound but not exact. Landmarks and orderings
+come from passes over the state graph (`policy_landmarks/passes.py`), which agree with the
+per-candidate exact search on every policy of the paper (`--check` compares them).
+Limits: the policy must reach finitely many beliefs, and the region-of-priors prover is not
+part of the tool.
+
 ## Layout
 
 ```text
