@@ -1,0 +1,316 @@
+{
+  "channel-3-0.85": {
+    "exact": 14,
+    "found": 7,
+    "exact_kept": 8,
+    "found_kept": 7,
+    "not_exact": [
+      "ev-v2(neg2) | ev-v2(neg3) | ev-v2(pos2)"
+    ],
+    "missed_kept": [
+      "ev-v2(neg2) | ev-v2(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "mine-4-0.85": {
+    "exact": 10,
+    "found": 4,
+    "exact_kept": 6,
+    "found_kept": 2,
+    "not_exact": [
+      "ev-v1(neg1) | ev-v1(neg2) | ev-v1(pos2)",
+      "ev-v3(neg1) | ev-v3(neg2) | ev-v3(pos2)"
+    ],
+    "missed_kept": [
+      "ev-v1(neg1) | ev-v1(pos1)",
+      "ev-v2(neg1) | ev-v2(pos1)",
+      "ev-v3(neg1) | ev-v3(pos1)",
+      "ev-v4(neg1) | ev-v4(pos1)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "mine-9-0.85": {
+    "exact": 15,
+    "found": 12,
+    "exact_kept": 12,
+    "found_kept": 11,
+    "not_exact": [],
+    "missed_kept": [
+      "ev-v5(neg1) | ev-v5(pos1)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-4-4-s1": {
+    "exact": 13,
+    "found": 9,
+    "exact_kept": 9,
+    "found_kept": 8,
+    "not_exact": [],
+    "missed_kept": [
+      "ev-rock4(neg2) | ev-rock4(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-4-4-s2": {
+    "exact": 18,
+    "found": 9,
+    "exact_kept": 9,
+    "found_kept": 7,
+    "not_exact": [
+      "at(c2-3) | at(c3-2) | at(c3-4)"
+    ],
+    "missed_kept": [
+      "ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock3(neg2) | ev-rock3(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-4-4-s3": {
+    "exact": 14,
+    "found": 10,
+    "exact_kept": 10,
+    "found_kept": 9,
+    "not_exact": [],
+    "missed_kept": [
+      "ev-rock3(neg2) | ev-rock3(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-4-4-s4": {
+    "exact": 25,
+    "found": 8,
+    "exact_kept": 9,
+    "found_kept": 7,
+    "not_exact": [
+      "at(c1-3) | at(c2-3) | at(c3-3)"
+    ],
+    "missed_kept": [
+      "ev-rock1(neg2) | ev-rock1(pos2)",
+      "ev-rock4(neg2) | ev-rock4(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-4-4-s5": {
+    "exact": 11,
+    "found": 11,
+    "exact_kept": 11,
+    "found_kept": 11,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-5-5-s1": {
+    "exact": 34,
+    "found": 11,
+    "exact_kept": 11,
+    "found_kept": 8,
+    "not_exact": [
+      "at(c2-1) | at(c2-2) | at(c3-1) | at(c3-2)"
+    ],
+    "missed_kept": [
+      "ev-rock3(neg2) | ev-rock3(pos2)",
+      "ev-rock4(neg2) | ev-rock4(pos2)",
+      "ev-rock5(neg2) | ev-rock5(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-5-5-s2": {
+    "exact": 45,
+    "found": 8,
+    "exact_kept": 9,
+    "found_kept": 6,
+    "not_exact": [
+      "at(c2-1) | at(c3-1)",
+      "at(c2-2) | at(c2-3) | at(c3-2)"
+    ],
+    "missed_kept": [
+      "at(c2-1)",
+      "ev-rock1(neg2) | ev-rock1(pos2)",
+      "ev-rock3(neg2) | ev-rock3(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-5-5-s3": {
+    "exact": 23,
+    "found": 11,
+    "exact_kept": 11,
+    "found_kept": 8,
+    "not_exact": [],
+    "missed_kept": [
+      "ev-rock1(neg2) | ev-rock1(pos2)",
+      "ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock3(neg2) | ev-rock3(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "rocksample-7-8-s1": {
+    "exact": 61,
+    "found": 10,
+    "exact_kept": 14,
+    "found_kept": 9,
+    "not_exact": [
+      "at(c1-2) | at(c2-2)",
+      "at(c2-4) | at(c3-4) | at(c4-5) | at(c5-4)",
+      "at(c2-5) | at(c3-5) | at(c6-7)"
+    ],
+    "missed_kept": [
+      "at(c1-2)",
+      "at(c6-5)",
+      "ev-rock1(neg2) | ev-rock1(pos2)",
+      "ev-rock3(neg2) | ev-rock3(pos2)",
+      "ev-rock4(neg2) | ev-rock4(pos2)"
+    ],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "sensor-0.75": {
+    "exact": 10,
+    "found": 6,
+    "exact_kept": 6,
+    "found_kept": 6,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "sensor-0.8": {
+    "exact": 10,
+    "found": 6,
+    "exact_kept": 6,
+    "found_kept": 6,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "sensor-0.85": {
+    "exact": 10,
+    "found": 6,
+    "exact_kept": 6,
+    "found_kept": 6,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "sensor-0.9": {
+    "exact": 10,
+    "found": 6,
+    "exact_kept": 6,
+    "found_kept": 6,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "sensor-0.95": {
+    "exact": 4,
+    "found": 4,
+    "exact_kept": 4,
+    "found_kept": 4,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.6": {
+    "exact": 66,
+    "found": 10,
+    "exact_kept": 10,
+    "found_kept": 10,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.65": {
+    "exact": 38,
+    "found": 8,
+    "exact_kept": 8,
+    "found_kept": 8,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.7": {
+    "exact": 18,
+    "found": 6,
+    "exact_kept": 6,
+    "found_kept": 6,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.75": {
+    "exact": 11,
+    "found": 5,
+    "exact_kept": 5,
+    "found_kept": 5,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.8": {
+    "exact": 11,
+    "found": 5,
+    "exact_kept": 5,
+    "found_kept": 5,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.85": {
+    "exact": 6,
+    "found": 4,
+    "exact_kept": 4,
+    "found_kept": 4,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.9": {
+    "exact": 6,
+    "found": 4,
+    "exact_kept": 4,
+    "found_kept": 4,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "tiger-0.95": {
+    "exact": 6,
+    "found": 4,
+    "exact_kept": 4,
+    "found_kept": 4,
+    "not_exact": [],
+    "missed_kept": [],
+    "conjunctive": 0,
+    "solved": true
+  },
+  "summary": {
+    "exact_all": 489,
+    "found_all": 184,
+    "exact_kept": 193,
+    "found_kept": 167,
+    "not_exact": 11,
+    "conjunctive": 0,
+    "fd_root": "C:\\AI_planning\\Landmark_dump\\external\\downward-26.6.0"
+  }
+}
