@@ -1,0 +1,320 @@
+{
+  "e20": {
+    "terminates": true,
+    "order": [
+      "rock4",
+      "rock3",
+      "rock1",
+      "rock2"
+    ],
+    "resolving": {
+      "rock1": "ev-rock1(neg3)",
+      "rock2": "ev-rock2(neg3)",
+      "rock3": "ev-rock3(neg3)",
+      "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+    },
+    "resolving_is_terminal": [
+      "rock1",
+      "rock2",
+      "rock3",
+      "rock4"
+    ],
+    "backed": [
+      [
+        "rock1",
+        "rock2"
+      ],
+      [
+        "rock3",
+        "rock1"
+      ],
+      [
+        "rock3",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock1"
+      ],
+      [
+        "rock4",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock3"
+      ]
+    ],
+    "single_facts": [
+      "at(c2-1)",
+      "at(c3-1)",
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock2(neg3)",
+      "ev-rock3(neg3)"
+    ],
+    "landmarks": [
+      "at(c2-1)",
+      "at(c3-1)",
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock2(neg3)",
+      "ev-rock3(neg3)",
+      "ev-rock4(neg2) | ev-rock4(neg3)",
+      "ev-rock4(neg2) | ev-rock4(pos2)"
+    ],
+    "value": 34.536,
+    "nodes": 37,
+    "orderings": [
+      "at(c2-1) < ev-rock3(neg3)",
+      "at(c3-1) < ev-rock1(neg3)",
+      "ev-rock1(neg3) < ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock2(neg2) | ev-rock2(pos2) < ev-rock2(neg3)",
+      "ev-rock2(neg3) < done",
+      "ev-rock3(neg3) < at(c3-1)",
+      "ev-rock4(neg2) | ev-rock4(neg3) < at(c2-1)",
+      "ev-rock4(neg2) | ev-rock4(pos2) < at(c2-1)"
+    ],
+    "outcomes": {
+      "p_exit": 1.0,
+      "level_at_exit": {
+        "rock1": {
+          "neg3": 1.0
+        },
+        "rock2": {
+          "neg3": 1.0
+        },
+        "rock3": {
+          "neg3": 1.0
+        },
+        "rock4": {
+          "neg2": 0.5,
+          "neg3": 0.5
+        }
+      },
+      "good_rocks_left": 0.0098,
+      "bad_samples": 0.0344,
+      "steps": 13.172
+    },
+    "merges": {
+      "lossy": 0,
+      "lossy_self_loops": 0,
+      "max_diff": 0.0
+    },
+    "value_at_b0": 34.53574799828333
+  },
+  "e10": {
+    "terminates": true,
+    "order": [
+      "rock4",
+      "rock3",
+      "rock1",
+      "rock2"
+    ],
+    "resolving": {
+      "rock1": "ev-rock1(neg3)",
+      "rock2": "ev-rock2(neg3)",
+      "rock3": "ev-rock3(neg3)",
+      "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+    },
+    "resolving_is_terminal": [
+      "rock1",
+      "rock2",
+      "rock3",
+      "rock4"
+    ],
+    "backed": [
+      [
+        "rock1",
+        "rock2"
+      ],
+      [
+        "rock3",
+        "rock1"
+      ],
+      [
+        "rock3",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock1"
+      ],
+      [
+        "rock4",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock3"
+      ]
+    ],
+    "single_facts": [
+      "at(c2-1)",
+      "at(c3-1)",
+      "at(c3-2)",
+      "at(c3-3)",
+      "at(c3-4)",
+      "at(c4-4)",
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock2(neg3)",
+      "ev-rock3(neg3)"
+    ],
+    "landmarks": [
+      "at(c2-1)",
+      "at(c3-1)",
+      "at(c3-2)",
+      "at(c3-3)",
+      "at(c3-4)",
+      "at(c4-4)",
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock2(neg3)",
+      "ev-rock3(neg3)",
+      "ev-rock4(neg2) | ev-rock4(neg3)",
+      "ev-rock4(neg2) | ev-rock4(pos2)"
+    ],
+    "value": 34.258,
+    "nodes": 31,
+    "orderings": [
+      "at(c2-1) < ev-rock3(neg3)",
+      "at(c3-1) < ev-rock1(neg3)",
+      "at(c3-2) < at(c3-3)",
+      "at(c3-3) < at(c3-4)",
+      "at(c3-4) < ev-rock2(neg3)",
+      "at(c4-4) < done",
+      "ev-rock1(neg3) < at(c3-2)",
+      "ev-rock2(neg3) < at(c4-4)",
+      "ev-rock3(neg3) < at(c3-1)",
+      "ev-rock4(neg2) | ev-rock4(neg3) < at(c2-1)",
+      "ev-rock4(neg2) | ev-rock4(pos2) < at(c2-1)"
+    ],
+    "outcomes": {
+      "p_exit": 1.0,
+      "level_at_exit": {
+        "rock1": {
+          "neg3": 1.0
+        },
+        "rock2": {
+          "neg3": 1.0
+        },
+        "rock3": {
+          "neg3": 1.0
+        },
+        "rock4": {
+          "neg2": 0.5,
+          "neg3": 0.5
+        }
+      },
+      "good_rocks_left": 0.0167,
+      "bad_samples": 0.0167,
+      "steps": 14.0
+    },
+    "merges": {
+      "lossy": 0,
+      "lossy_self_loops": 0,
+      "max_diff": 0.0
+    },
+    "value_at_b0": 34.25816579351288
+  },
+  "e40": {
+    "terminates": true,
+    "order": [
+      "rock4",
+      "rock3",
+      "rock1",
+      "rock2"
+    ],
+    "resolving": {
+      "rock1": "ev-rock1(neg3)",
+      "rock3": "ev-rock3(neg3)",
+      "rock4": "ev-rock4(neg3)",
+      "rock2": "ev-rock2(neg2) | ev-rock2(neg3)"
+    },
+    "resolving_is_terminal": [
+      "rock1",
+      "rock2",
+      "rock3",
+      "rock4"
+    ],
+    "backed": [
+      [
+        "rock1",
+        "rock2"
+      ],
+      [
+        "rock3",
+        "rock1"
+      ],
+      [
+        "rock3",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock1"
+      ],
+      [
+        "rock4",
+        "rock2"
+      ],
+      [
+        "rock4",
+        "rock3"
+      ]
+    ],
+    "single_facts": [
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock3(neg3)",
+      "ev-rock4(neg3)"
+    ],
+    "landmarks": [
+      "done",
+      "ev-rock1(neg3)",
+      "ev-rock2(neg2) | ev-rock2(neg3)",
+      "ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock3(neg3)",
+      "ev-rock4(neg3)"
+    ],
+    "value": 34.887,
+    "nodes": 56,
+    "orderings": [
+      "ev-rock1(neg3) < ev-rock2(neg2) | ev-rock2(neg3)",
+      "ev-rock1(neg3) < ev-rock2(neg2) | ev-rock2(pos2)",
+      "ev-rock2(neg2) | ev-rock2(neg3) < done",
+      "ev-rock2(neg2) | ev-rock2(pos2) < done",
+      "ev-rock3(neg3) < ev-rock1(neg3)",
+      "ev-rock4(neg3) < ev-rock3(neg3)"
+    ],
+    "outcomes": {
+      "p_exit": 1.0,
+      "level_at_exit": {
+        "rock1": {
+          "neg3": 1.0
+        },
+        "rock2": {
+          "neg2": 0.5,
+          "neg3": 0.5
+        },
+        "rock3": {
+          "neg3": 1.0
+        },
+        "rock4": {
+          "neg3": 1.0
+        }
+      },
+      "good_rocks_left": 0.0197,
+      "bad_samples": 0.0197,
+      "steps": 12.312
+    },
+    "merges": {
+      "lossy": 0,
+      "lossy_self_loops": 0,
+      "max_diff": 0.0
+    },
+    "value_at_b0": 34.88683138392299
+  }
+}

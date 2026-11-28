@@ -1,0 +1,3621 @@
+{
+  "maps": {
+    "rocksample-4-4-s1": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock3",
+            "rock1",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)"
+          ],
+          "value": 34.536,
+          "nodes": 37,
+          "same_as": []
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock3",
+            "rock1",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "done"
+          ],
+          "landmarks": [
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)"
+          ],
+          "value": 34.51,
+          "nodes": 56,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock4",
+            "rock1",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 34.378,
+          "nodes": 43,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.08,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 0.46,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 0.38,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock2"
+        ],
+        [
+          "rock3",
+          "rock1"
+        ],
+        [
+          "rock3",
+          "rock2"
+        ]
+      ]
+    },
+    "rocksample-4-4-s2": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock1",
+            "rock2",
+            "rock4"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-3)",
+            "done",
+            "ev-rock1(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-3)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)"
+          ],
+          "value": 32.286,
+          "nodes": 50,
+          "same_as": [
+            "g0.90",
+            "t30"
+          ]
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock1",
+            "rock2",
+            "rock4"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c4-3)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-1)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c4-3)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 31.931,
+          "nodes": 36,
+          "same_as": []
+        },
+        "t10": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock1",
+            "rock2",
+            "rock4"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-3)",
+            "done",
+            "ev-rock1(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-3)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)"
+          ],
+          "value": 32.258,
+          "nodes": 50,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 1.1,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock1",
+              "rock2"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t10",
+          "value_gap_pct": 0.09,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": true
+        },
+        {
+          "a": "g0.99",
+          "b": "t10",
+          "value_gap_pct": 1.01,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock1",
+              "rock2"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock4"
+        ],
+        [
+          "rock3",
+          "rock1"
+        ],
+        [
+          "rock3",
+          "rock2"
+        ],
+        [
+          "rock3",
+          "rock4"
+        ]
+      ]
+    },
+    "rocksample-4-4-s3": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock2",
+            "rock1",
+            "rock4"
+          ],
+          "resolving": {
+            "rock4": "ev-rock4(neg3)",
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c1-2)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c1-2)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 33.022,
+          "nodes": 45,
+          "same_as": []
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock3",
+            "rock2",
+            "rock1",
+            "rock4"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c1-2)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c1-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)"
+          ],
+          "value": 33.006,
+          "nodes": 47,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock2",
+            "rock3",
+            "rock1",
+            "rock4"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c1-2)",
+            "at(c1-3)",
+            "at(c1-4)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c1-2)",
+            "at(c1-3)",
+            "at(c1-4)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 32.909,
+          "nodes": 41,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.05,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 0.34,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 0.29,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock3",
+              "rock2"
+            ],
+            [
+              "rock3",
+              "rock4"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock4"
+        ],
+        [
+          "rock2",
+          "rock1"
+        ],
+        [
+          "rock2",
+          "rock4"
+        ]
+      ]
+    },
+    "rocksample-4-4-s4": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock4",
+            "rock3",
+            "rock2"
+          ],
+          "resolving": {
+            "rock2": "ev-rock2(neg3)",
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock2(neg3)"
+          ],
+          "landmarks": [
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)"
+          ],
+          "value": 31.824,
+          "nodes": 67,
+          "same_as": [
+            "t30"
+          ]
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock4",
+            "rock3",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ]
+          ],
+          "single_facts": [
+            "done"
+          ],
+          "landmarks": [
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)"
+          ],
+          "value": 31.808,
+          "nodes": 74,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock4",
+            "rock3",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 31.488,
+          "nodes": 98,
+          "same_as": []
+        },
+        "t10": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock4",
+            "rock3",
+            "rock2"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ]
+          ],
+          "single_facts": [
+            "done"
+          ],
+          "landmarks": [
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)"
+          ],
+          "value": 31.823,
+          "nodes": 71,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.05,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 1.06,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t10",
+          "value_gap_pct": 0.0,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 1.01,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t10",
+          "value_gap_pct": 0.05,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": true
+        },
+        {
+          "a": "g0.99",
+          "b": "t10",
+          "value_gap_pct": 1.05,
+          "order_differs": false,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": []
+    },
+    "rocksample-4-4-s5": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock2",
+            "rock3",
+            "rock1"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4"
+          ],
+          "backed": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock3",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c1-2)",
+            "at(c2-2)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c1-2)",
+            "at(c2-2)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "at(c3-4)",
+            "at(c4-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "value": 34.565,
+          "nodes": 16,
+          "same_as": [
+            "g0.90",
+            "g0.99"
+          ]
+        }
+      },
+      "pairs": [],
+      "shared_backed": [
+        [
+          "rock2",
+          "rock1"
+        ],
+        [
+          "rock2",
+          "rock3"
+        ],
+        [
+          "rock3",
+          "rock1"
+        ],
+        [
+          "rock4",
+          "rock1"
+        ],
+        [
+          "rock4",
+          "rock2"
+        ],
+        [
+          "rock4",
+          "rock3"
+        ]
+      ]
+    },
+    "rocksample-5-5-s1": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock5",
+            "rock2",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 37.11,
+          "nodes": 152,
+          "same_as": []
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock5",
+            "rock2",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "done"
+          ],
+          "landmarks": [
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 36.963,
+          "nodes": 229,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock2",
+            "rock4",
+            "rock5",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c1-5)",
+            "at(c2-4)",
+            "at(c2-5)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg3)"
+          ],
+          "landmarks": [
+            "at(c1-5)",
+            "at(c2-4)",
+            "at(c2-5)",
+            "at(c3-2)",
+            "at(c3-3)",
+            "at(c3-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg3)"
+          ],
+          "value": 36.62,
+          "nodes": 89,
+          "same_as": []
+        },
+        "t10": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock5",
+            "rock2",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-2)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-2)",
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 37.009,
+          "nodes": 153,
+          "same_as": []
+        },
+        "t30": {
+          "terminates": true,
+          "order": [
+            "rock4",
+            "rock5",
+            "rock2",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-3)",
+            "at(c2-4)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock4(neg2) | ev-rock4(pos2)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 37.11,
+          "nodes": 152,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.4,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 1.32,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t10",
+          "value_gap_pct": 0.27,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t30",
+          "value_gap_pct": 0.0,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": true
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 0.93,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t10",
+          "value_gap_pct": 0.12,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t30",
+          "value_gap_pct": 0.4,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t10",
+          "value_gap_pct": 1.05,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t30",
+          "value_gap_pct": 1.32,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock2"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "t10",
+          "b": "t30",
+          "value_gap_pct": 0.27,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock3"
+        ],
+        [
+          "rock2",
+          "rock1"
+        ],
+        [
+          "rock2",
+          "rock3"
+        ]
+      ]
+    },
+    "rocksample-5-5-s2": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock2",
+            "rock4",
+            "rock3",
+            "rock5"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock1",
+              "rock5"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 36.068,
+          "nodes": 136,
+          "same_as": []
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock2",
+            "rock4",
+            "rock3",
+            "rock5"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock1",
+              "rock5"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 36.046,
+          "nodes": 155,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock4": "ev-rock4(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock5"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c2-3)",
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c2-3)",
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 35.654,
+          "nodes": 146,
+          "same_as": []
+        },
+        "t10": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock2",
+            "rock4",
+            "rock3",
+            "rock5"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock1",
+              "rock5"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "at(c3-2)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "at(c3-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 35.953,
+          "nodes": 177,
+          "same_as": []
+        },
+        "t30": {
+          "terminates": true,
+          "order": [
+            "rock1",
+            "rock2",
+            "rock4",
+            "rock3",
+            "rock5"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock1",
+              "rock5"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "single_facts": [
+            "at(c2-1)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c2-1)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 35.97,
+          "nodes": 180,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.06,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 1.15,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t10",
+          "value_gap_pct": 0.32,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t30",
+          "value_gap_pct": 0.27,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 1.09,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t10",
+          "value_gap_pct": 0.26,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t30",
+          "value_gap_pct": 0.21,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t10",
+          "value_gap_pct": 0.83,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t30",
+          "value_gap_pct": 0.88,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock1",
+              "rock2"
+            ],
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock1",
+              "rock4"
+            ],
+            [
+              "rock4",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "t10",
+          "b": "t30",
+          "value_gap_pct": 0.05,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock5"
+        ],
+        [
+          "rock2",
+          "rock3"
+        ]
+      ]
+    },
+    "rocksample-5-5-s3": {
+      "policies": {
+        "base": {
+          "terminates": true,
+          "order": [
+            "rock2",
+            "rock5",
+            "rock4",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock4": "ev-rock4(neg3)",
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c3-2)",
+            "at(c4-2)",
+            "done",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c3-2)",
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 35.254,
+          "nodes": 89,
+          "same_as": []
+        },
+        "g0.90": {
+          "terminates": true,
+          "order": [
+            "rock5",
+            "rock4",
+            "rock1",
+            "rock2",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock2"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "done"
+          ],
+          "landmarks": [
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)",
+            "ev-rock5(neg2) | ev-rock5(pos2)"
+          ],
+          "value": 35.085,
+          "nodes": 155,
+          "same_as": []
+        },
+        "g0.99": {
+          "terminates": true,
+          "order": [
+            "rock5",
+            "rock4",
+            "rock2",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock2(neg3)",
+            "ev-rock3(neg3)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 34.797,
+          "nodes": 124,
+          "same_as": []
+        },
+        "t10": {
+          "terminates": true,
+          "order": [
+            "rock2",
+            "rock5",
+            "rock4",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c4-2)",
+            "done"
+          ],
+          "landmarks": [
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg2) | ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 35.045,
+          "nodes": 136,
+          "same_as": []
+        },
+        "t30": {
+          "terminates": true,
+          "order": [
+            "rock2",
+            "rock5",
+            "rock4",
+            "rock1",
+            "rock3"
+          ],
+          "resolving": {
+            "rock4": "ev-rock4(neg3)",
+            "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+            "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+            "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+            "rock5": "ev-rock5(neg2) | ev-rock5(neg3)"
+          },
+          "resolving_is_terminal": [
+            "rock1",
+            "rock2",
+            "rock3",
+            "rock4",
+            "rock5"
+          ],
+          "backed": [
+            [
+              "rock1",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ],
+            [
+              "rock4",
+              "rock1"
+            ],
+            [
+              "rock4",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock1"
+            ],
+            [
+              "rock5",
+              "rock3"
+            ],
+            [
+              "rock5",
+              "rock4"
+            ]
+          ],
+          "single_facts": [
+            "at(c3-2)",
+            "at(c4-2)",
+            "done",
+            "ev-rock4(neg3)"
+          ],
+          "landmarks": [
+            "at(c3-2)",
+            "at(c4-2)",
+            "done",
+            "ev-rock1(neg2) | ev-rock1(neg3)",
+            "ev-rock1(neg2) | ev-rock1(pos2)",
+            "ev-rock2(neg2) | ev-rock2(neg3)",
+            "ev-rock2(neg2) | ev-rock2(pos2)",
+            "ev-rock3(neg2) | ev-rock3(neg3)",
+            "ev-rock3(neg2) | ev-rock3(pos2)",
+            "ev-rock4(neg3)",
+            "ev-rock5(neg2) | ev-rock5(neg3)"
+          ],
+          "value": 35.245,
+          "nodes": 89,
+          "same_as": []
+        }
+      },
+      "pairs": [
+        {
+          "a": "base",
+          "b": "g0.90",
+          "value_gap_pct": 0.48,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "only_a": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "only_b": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "g0.99",
+          "value_gap_pct": 1.3,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t10",
+          "value_gap_pct": 0.59,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "base",
+          "b": "t30",
+          "value_gap_pct": 0.03,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": true,
+          "same_landmarks": true
+        },
+        {
+          "a": "g0.90",
+          "b": "g0.99",
+          "value_gap_pct": 0.82,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t10",
+          "value_gap_pct": 0.11,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "only_a": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "only_b": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.90",
+          "b": "t30",
+          "value_gap_pct": 0.45,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "only_a": [
+            [
+              "rock5",
+              "rock2"
+            ]
+          ],
+          "only_b": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t10",
+          "value_gap_pct": 0.71,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "g0.99",
+          "b": "t30",
+          "value_gap_pct": 1.27,
+          "order_differs": true,
+          "backed_differs": true,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [
+            [
+              "rock2",
+              "rock1"
+            ],
+            [
+              "rock2",
+              "rock3"
+            ],
+            [
+              "rock2",
+              "rock4"
+            ],
+            [
+              "rock2",
+              "rock5"
+            ]
+          ],
+          "same_single_facts": false,
+          "same_landmarks": false
+        },
+        {
+          "a": "t10",
+          "b": "t30",
+          "value_gap_pct": 0.57,
+          "order_differs": false,
+          "backed_differs": false,
+          "reversed": [],
+          "only_a": [],
+          "only_b": [],
+          "same_single_facts": false,
+          "same_landmarks": false
+        }
+      ],
+      "shared_backed": [
+        [
+          "rock1",
+          "rock3"
+        ],
+        [
+          "rock4",
+          "rock1"
+        ],
+        [
+          "rock4",
+          "rock3"
+        ],
+        [
+          "rock5",
+          "rock1"
+        ],
+        [
+          "rock5",
+          "rock3"
+        ],
+        [
+          "rock5",
+          "rock4"
+        ]
+      ]
+    }
+  },
+  "graphs": {
+    "rocksample-4-4-s1": {
+      "terminates": true,
+      "order": [
+        "rock4",
+        "rock3",
+        "rock1",
+        "rock2"
+      ],
+      "resolving": {
+        "rock1": "ev-rock1(neg3)",
+        "rock2": "ev-rock2(neg3)",
+        "rock3": "ev-rock3(neg3)",
+        "rock4": "ev-rock4(neg2) | ev-rock4(neg3)"
+      },
+      "resolving_is_terminal": [
+        "rock1",
+        "rock2",
+        "rock3",
+        "rock4"
+      ],
+      "backed": [
+        [
+          "rock1",
+          "rock2"
+        ],
+        [
+          "rock3",
+          "rock1"
+        ],
+        [
+          "rock3",
+          "rock2"
+        ],
+        [
+          "rock4",
+          "rock1"
+        ],
+        [
+          "rock4",
+          "rock2"
+        ],
+        [
+          "rock4",
+          "rock3"
+        ]
+      ],
+      "single_facts": [
+        "at(c2-1)",
+        "at(c3-1)",
+        "done",
+        "ev-rock1(neg3)",
+        "ev-rock2(neg3)",
+        "ev-rock3(neg3)"
+      ],
+      "landmarks": [
+        "at(c2-1)",
+        "at(c3-1)",
+        "done",
+        "ev-rock1(neg3)",
+        "ev-rock2(neg2) | ev-rock2(pos2)",
+        "ev-rock2(neg3)",
+        "ev-rock3(neg3)",
+        "ev-rock4(neg2) | ev-rock4(neg3)",
+        "ev-rock4(neg2) | ev-rock4(pos2)"
+      ],
+      "value": 34.536,
+      "nodes": 37
+    },
+    "rocksample-7-8-s1": {
+      "terminates": true,
+      "order": [
+        "rock1",
+        "rock7",
+        "rock5",
+        "rock3",
+        "rock2",
+        "rock4",
+        "rock8",
+        "rock6"
+      ],
+      "resolving": {
+        "rock1": "ev-rock1(neg2) | ev-rock1(neg3)",
+        "rock2": "ev-rock2(neg2) | ev-rock2(neg3)",
+        "rock3": "ev-rock3(neg2) | ev-rock3(neg3)",
+        "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+        "rock5": "ev-rock5(neg2) | ev-rock5(neg3)",
+        "rock6": "ev-rock6(neg2) | ev-rock6(neg3)",
+        "rock7": "ev-rock7(neg2) | ev-rock7(neg3)",
+        "rock8": "ev-rock8(neg1) | ev-rock8(neg2) | ev-rock8(neg3)"
+      },
+      "resolving_is_terminal": [
+        "rock1",
+        "rock2",
+        "rock3",
+        "rock4",
+        "rock5",
+        "rock6",
+        "rock7",
+        "rock8"
+      ],
+      "backed": [
+        [
+          "rock1",
+          "rock2"
+        ],
+        [
+          "rock1",
+          "rock3"
+        ],
+        [
+          "rock1",
+          "rock4"
+        ],
+        [
+          "rock1",
+          "rock5"
+        ],
+        [
+          "rock1",
+          "rock6"
+        ],
+        [
+          "rock1",
+          "rock7"
+        ],
+        [
+          "rock1",
+          "rock8"
+        ],
+        [
+          "rock2",
+          "rock4"
+        ],
+        [
+          "rock2",
+          "rock6"
+        ],
+        [
+          "rock2",
+          "rock8"
+        ],
+        [
+          "rock3",
+          "rock4"
+        ],
+        [
+          "rock3",
+          "rock6"
+        ],
+        [
+          "rock3",
+          "rock8"
+        ],
+        [
+          "rock4",
+          "rock6"
+        ],
+        [
+          "rock5",
+          "rock4"
+        ],
+        [
+          "rock5",
+          "rock6"
+        ],
+        [
+          "rock5",
+          "rock8"
+        ],
+        [
+          "rock7",
+          "rock2"
+        ],
+        [
+          "rock7",
+          "rock3"
+        ],
+        [
+          "rock7",
+          "rock4"
+        ],
+        [
+          "rock7",
+          "rock6"
+        ],
+        [
+          "rock7",
+          "rock8"
+        ],
+        [
+          "rock8",
+          "rock6"
+        ]
+      ],
+      "single_facts": [
+        "at(c1-2)",
+        "at(c6-5)",
+        "done"
+      ],
+      "landmarks": [
+        "at(c1-2)",
+        "at(c6-5)",
+        "done",
+        "ev-rock1(neg2) | ev-rock1(neg3)",
+        "ev-rock1(neg2) | ev-rock1(pos2)",
+        "ev-rock2(neg2) | ev-rock2(neg3)",
+        "ev-rock3(neg2) | ev-rock3(neg3)",
+        "ev-rock3(neg2) | ev-rock3(pos2)",
+        "ev-rock4(neg2) | ev-rock4(neg3)",
+        "ev-rock4(neg2) | ev-rock4(pos2)",
+        "ev-rock5(neg2) | ev-rock5(neg3)",
+        "ev-rock6(neg2) | ev-rock6(neg3)",
+        "ev-rock7(neg2) | ev-rock7(neg3)",
+        "ev-rock8(neg1) | ev-rock8(neg2) | ev-rock8(neg3)"
+      ],
+      "value": 43.758,
+      "nodes": 593
+    },
+    "rocksample-11-11-s1": {
+      "terminates": true,
+      "order": [
+        "rock7",
+        "rock3",
+        "rock9",
+        "rock5",
+        "rock4",
+        "rock6",
+        "rock1",
+        "rock11"
+      ],
+      "resolving": {
+        "rock1": "ev-rock1(neg3)",
+        "rock3": "ev-rock3(neg3)",
+        "rock7": "ev-rock7(neg3)",
+        "rock9": "ev-rock9(neg3)",
+        "rock11": "ev-rock11(neg2) | ev-rock11(neg3)",
+        "rock4": "ev-rock4(neg2) | ev-rock4(neg3)",
+        "rock5": "ev-rock5(neg2) | ev-rock5(neg3)",
+        "rock6": "ev-rock6(neg2) | ev-rock6(neg3)"
+      },
+      "resolving_is_terminal": [
+        "rock1",
+        "rock11",
+        "rock3",
+        "rock4",
+        "rock5",
+        "rock6",
+        "rock7",
+        "rock9"
+      ],
+      "backed": [
+        [
+          "rock1",
+          "rock11"
+        ],
+        [
+          "rock3",
+          "rock1"
+        ],
+        [
+          "rock3",
+          "rock11"
+        ],
+        [
+          "rock3",
+          "rock4"
+        ],
+        [
+          "rock3",
+          "rock5"
+        ],
+        [
+          "rock3",
+          "rock6"
+        ],
+        [
+          "rock3",
+          "rock9"
+        ],
+        [
+          "rock4",
+          "rock1"
+        ],
+        [
+          "rock4",
+          "rock11"
+        ],
+        [
+          "rock4",
+          "rock6"
+        ],
+        [
+          "rock5",
+          "rock1"
+        ],
+        [
+          "rock5",
+          "rock11"
+        ],
+        [
+          "rock5",
+          "rock4"
+        ],
+        [
+          "rock5",
+          "rock6"
+        ],
+        [
+          "rock6",
+          "rock1"
+        ],
+        [
+          "rock6",
+          "rock11"
+        ],
+        [
+          "rock7",
+          "rock1"
+        ],
+        [
+          "rock7",
+          "rock11"
+        ],
+        [
+          "rock7",
+          "rock3"
+        ],
+        [
+          "rock7",
+          "rock4"
+        ],
+        [
+          "rock7",
+          "rock5"
+        ],
+        [
+          "rock7",
+          "rock6"
+        ],
+        [
+          "rock7",
+          "rock9"
+        ],
+        [
+          "rock9",
+          "rock1"
+        ],
+        [
+          "rock9",
+          "rock11"
+        ],
+        [
+          "rock9",
+          "rock4"
+        ],
+        [
+          "rock9",
+          "rock5"
+        ],
+        [
+          "rock9",
+          "rock6"
+        ]
+      ],
+      "single_facts": [
+        "at(c1-2)",
+        "at(c1-3)",
+        "at(c1-4)",
+        "at(c1-5)",
+        "at(c1-6)",
+        "at(c1-7)",
+        "at(c1-8)",
+        "at(c1-9)",
+        "at(c10-8)",
+        "at(c3-9)",
+        "at(c4-8)",
+        "at(c4-9)",
+        "at(c5-8)",
+        "at(c6-8)",
+        "at(c7-8)",
+        "at(c8-8)",
+        "at(c9-8)",
+        "done",
+        "ev-rock1(neg3)",
+        "ev-rock3(neg3)",
+        "ev-rock7(neg3)",
+        "ev-rock9(neg3)"
+      ],
+      "landmarks": [
+        "at(c1-2)",
+        "at(c1-3)",
+        "at(c1-4)",
+        "at(c1-5)",
+        "at(c1-6)",
+        "at(c1-7)",
+        "at(c1-8)",
+        "at(c1-9)",
+        "at(c10-8)",
+        "at(c3-9)",
+        "at(c4-8)",
+        "at(c4-9)",
+        "at(c5-8)",
+        "at(c6-8)",
+        "at(c7-8)",
+        "at(c8-8)",
+        "at(c9-8)",
+        "done",
+        "ev-rock1(neg3)",
+        "ev-rock11(neg2) | ev-rock11(neg3)",
+        "ev-rock11(neg2) | ev-rock11(pos2)",
+        "ev-rock3(neg3)",
+        "ev-rock4(neg2) | ev-rock4(neg3)",
+        "ev-rock5(neg2) | ev-rock5(neg3)",
+        "ev-rock5(neg2) | ev-rock5(pos2)",
+        "ev-rock6(neg2) | ev-rock6(neg3)",
+        "ev-rock7(neg3)",
+        "ev-rock9(neg3)"
+      ],
+      "value": 38.314,
+      "nodes": 129
+    }
+  },
+  "summary": {
+    "within_1pct": {
+      "pairs": 33,
+      "order_differs": 12,
+      "backed_differs": 14,
+      "order_differs_backed": 12,
+      "order_differs_time_only": 0,
+      "backed_differs_same_order": 2,
+      "reversed": 3,
+      "same_single_facts_other_landmarks": 3,
+      "same_landmarks_backed_differs": 0
+    },
+    "beyond_1pct": {
+      "pairs": 12,
+      "order_differs": 7,
+      "backed_differs": 12,
+      "order_differs_backed": 7,
+      "order_differs_time_only": 0,
+      "backed_differs_same_order": 5,
+      "reversed": 0,
+      "same_single_facts_other_landmarks": 0,
+      "same_landmarks_backed_differs": 0
+    }
+  }
+}
