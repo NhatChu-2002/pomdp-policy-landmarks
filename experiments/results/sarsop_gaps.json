@@ -1,0 +1,380 @@
+{
+  "channel-3-0.85.json": {
+    "seconds": 0.17,
+    "lower": 11.4909468,
+    "upper": 11.4918805,
+    "log": "policy_graphs\\batch-probe.log",
+    "gap": 0.0009
+  },
+  "mine-4-0.85.json": {
+    "seconds": 1.07,
+    "lower": 9.5638217,
+    "upper": 9.5648042,
+    "log": "policy_graphs\\batch-probe.log",
+    "gap": 0.001
+  },
+  "mine-9-0.85.json": {
+    "seconds": 120.05,
+    "lower": 0.3786674,
+    "upper": 11.4330549,
+    "log": "policy_graphs\\batch-probe.log",
+    "gap": 11.0544
+  },
+  "rocksample-4-4-s1.json": {
+    "seconds": 47.46,
+    "lower": 34.535748,
+    "upper": 34.5365675,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0008
+  },
+  "rocksample-4-4-s2.json": {
+    "seconds": 120.05,
+    "lower": 32.2858145,
+    "upper": 32.4500709,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.1643
+  },
+  "rocksample-4-4-s3.json": {
+    "seconds": 27.43,
+    "lower": 33.021975,
+    "upper": 33.0228269,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0009
+  },
+  "rocksample-4-4-s4.json": {
+    "seconds": 120.07,
+    "lower": 31.8238872,
+    "upper": 32.2119853,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.3881
+  },
+  "rocksample-4-4-s5.json": {
+    "seconds": 3.22,
+    "lower": 34.5651675,
+    "upper": 34.5659792,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0008
+  },
+  "rocksample-5-5-s1.json": {
+    "seconds": 120.01,
+    "lower": 37.0555697,
+    "upper": 38.4042761,
+    "log": "policy_graphs\\batch-all.log",
+    "gap": 1.3487
+  },
+  "rocksample-5-5-s2.json": {
+    "seconds": 120.23,
+    "lower": 36.0464949,
+    "upper": 37.5243299,
+    "log": "policy_graphs\\batch.log",
+    "gap": 1.4778
+  },
+  "rocksample-5-5-s3.json": {
+    "seconds": 120.19,
+    "lower": 35.2543405,
+    "upper": 36.7987046,
+    "log": "policy_graphs\\batch.log",
+    "gap": 1.5444
+  },
+  "rocksample-7-8-s1.json": {
+    "seconds": 300.8,
+    "lower": 42.4391647,
+    "upper": 51.6048899,
+    "log": "policy_graphs\\batch-rs78.log",
+    "gap": 9.1657
+  },
+  "sensor-0.75.json": {
+    "seconds": 0.69,
+    "lower": 3.5536218,
+    "upper": 3.5546094,
+    "log": "policy_graphs\\batch-sensor.log",
+    "gap": 0.001
+  },
+  "sensor-0.8.json": {
+    "seconds": 0.27,
+    "lower": 6.3833865,
+    "upper": 6.3843845,
+    "log": "policy_graphs\\batch-sensor.log",
+    "gap": 0.001
+  },
+  "sensor-0.85.json": {
+    "seconds": 0.06,
+    "lower": 8.694553,
+    "upper": 8.695432,
+    "log": "policy_graphs\\batch-sensor.log",
+    "gap": 0.0009
+  },
+  "sensor-0.9.json": {
+    "seconds": 0.04,
+    "lower": 10.472055,
+    "upper": 10.4730485,
+    "log": "policy_graphs\\batch-sensor.log",
+    "gap": 0.001
+  },
+  "sensor-0.95.json": {
+    "seconds": 0.0,
+    "lower": 12.58025,
+    "upper": 12.58025,
+    "log": "policy_graphs\\batch-sensor.log",
+    "gap": 0.0
+  },
+  "tiger-0.6.json": {
+    "seconds": 0.21,
+    "lower": -17.8105659,
+    "upper": -17.8095896,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.001
+  },
+  "tiger-0.65.json": {
+    "seconds": 0.03,
+    "lower": -13.7547331,
+    "upper": -13.753782,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.001
+  },
+  "tiger-0.7.json": {
+    "seconds": 0.03,
+    "lower": -7.689403,
+    "upper": -7.6884202,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.001
+  },
+  "tiger-0.75.json": {
+    "seconds": 0.02,
+    "lower": -0.4959027,
+    "upper": -0.494963,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0009
+  },
+  "tiger-0.8.json": {
+    "seconds": 0.02,
+    "lower": 8.9668375,
+    "upper": 8.967773,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0009
+  },
+  "tiger-0.85.json": {
+    "seconds": 0.01,
+    "lower": 19.371368,
+    "upper": 19.3722859,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0009
+  },
+  "tiger-0.9.json": {
+    "seconds": 0.01,
+    "lower": 33.1425066,
+    "upper": 33.1435047,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.001
+  },
+  "tiger-0.95.json": {
+    "seconds": 0.01,
+    "lower": 43.1510639,
+    "upper": 43.1520077,
+    "log": "policy_graphs\\batch.log",
+    "gap": 0.0009
+  },
+  "large\\rocksample-11-11-s1.json": {
+    "seconds": 902.83,
+    "lower": 37.8599769,
+    "upper": 48.2827953,
+    "log": "policy_graphs\\large\\batch-rs1111.log",
+    "gap": 10.4228
+  },
+  "large\\rocksample-8-8-s1.json": {
+    "seconds": 901.1,
+    "lower": 42.2544025,
+    "upper": 49.242521,
+    "log": "policy_graphs\\large\\batch-rs88.log",
+    "gap": 6.9881
+  },
+  "large\\tag.json": {
+    "seconds": 600.06,
+    "lower": -11.1475687,
+    "upper": -8.8750052,
+    "log": "policy_graphs\\large\\check-tag.log",
+    "gap": 2.2726
+  },
+  "variants\\rocksample-4-4-s1-g0.90.json": {
+    "seconds": 9.26,
+    "lower": 24.9831418,
+    "upper": 24.9835381,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.0004
+  },
+  "variants\\rocksample-4-4-s1-g0.99.json": {
+    "seconds": 80.05,
+    "lower": 46.1977975,
+    "upper": 46.1986715,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.0009
+  },
+  "variants\\rocksample-4-4-s2-g0.90.json": {
+    "seconds": 67.79,
+    "lower": 21.5353854,
+    "upper": 21.5362707,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.0009
+  },
+  "variants\\rocksample-4-4-s2-g0.99.json": {
+    "seconds": 120.12,
+    "lower": 45.5192774,
+    "upper": 45.7564661,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.2372
+  },
+  "variants\\rocksample-4-4-s2-t10.json": {
+    "seconds": 10.02,
+    "lower": 32.242063,
+    "upper": 32.897611,
+    "log": "policy_graphs\\variants\\batch-t10.log",
+    "gap": 0.6555
+  },
+  "variants\\rocksample-4-4-s2-t30.json": {
+    "seconds": 30.05,
+    "lower": 32.2858145,
+    "upper": 32.5835304,
+    "log": "policy_graphs\\variants\\batch-t30.log",
+    "gap": 0.2977
+  },
+  "variants\\rocksample-4-4-s3-g0.90.json": {
+    "seconds": 29.66,
+    "lower": 22.5064311,
+    "upper": 22.5074193,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.001
+  },
+  "variants\\rocksample-4-4-s3-g0.99.json": {
+    "seconds": 83.61,
+    "lower": 45.8230293,
+    "upper": 45.8239806,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.001
+  },
+  "variants\\rocksample-4-4-s4-g0.90.json": {
+    "seconds": 90.34,
+    "lower": 21.2115347,
+    "upper": 21.2125165,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.001
+  },
+  "variants\\rocksample-4-4-s4-g0.99.json": {
+    "seconds": 120.16,
+    "lower": 45.3012825,
+    "upper": 45.6196493,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.3184
+  },
+  "variants\\rocksample-4-4-s4-t10.json": {
+    "seconds": 10.0,
+    "lower": 31.7783249,
+    "upper": 32.8393691,
+    "log": "policy_graphs\\variants\\batch-t10.log",
+    "gap": 1.061
+  },
+  "variants\\rocksample-4-4-s4-t30.json": {
+    "seconds": 30.0,
+    "lower": 31.8238872,
+    "upper": 32.5140319,
+    "log": "policy_graphs\\variants\\batch-t30.log",
+    "gap": 0.6901
+  },
+  "variants\\rocksample-4-4-s5-g0.90.json": {
+    "seconds": 3.19,
+    "lower": 24.479069,
+    "upper": 24.479876,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.0008
+  },
+  "variants\\rocksample-4-4-s5-g0.99.json": {
+    "seconds": 2.69,
+    "lower": 46.3597472,
+    "upper": 46.3604981,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.0008
+  },
+  "variants\\rocksample-5-5-s1-g0.90.json": {
+    "seconds": 120.02,
+    "lower": 24.832242,
+    "upper": 25.686422,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 0.8542
+  },
+  "variants\\rocksample-5-5-s1-g0.99.json": {
+    "seconds": 120.28,
+    "lower": 53.8847597,
+    "upper": 54.6849529,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 0.8002
+  },
+  "variants\\rocksample-5-5-s1-t10.json": {
+    "seconds": 10.01,
+    "lower": 36.5611125,
+    "upper": 39.1690705,
+    "log": "policy_graphs\\variants\\batch-t10.log",
+    "gap": 2.608
+  },
+  "variants\\rocksample-5-5-s1-t30.json": {
+    "seconds": 30.03,
+    "lower": 36.9510467,
+    "upper": 38.8215716,
+    "log": "policy_graphs\\variants\\batch-t30.log",
+    "gap": 1.8705
+  },
+  "variants\\rocksample-5-5-s2-g0.90.json": {
+    "seconds": 120.04,
+    "lower": 23.0541831,
+    "upper": 24.1358897,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 1.0817
+  },
+  "variants\\rocksample-5-5-s2-g0.99.json": {
+    "seconds": 120.02,
+    "lower": 53.4156434,
+    "upper": 54.545858,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 1.1302
+  },
+  "variants\\rocksample-5-5-s2-t10.json": {
+    "seconds": 10.03,
+    "lower": 35.6056627,
+    "upper": 38.554357,
+    "log": "policy_graphs\\variants\\batch-t10.log",
+    "gap": 2.9487
+  },
+  "variants\\rocksample-5-5-s2-t30.json": {
+    "seconds": 30.14,
+    "lower": 35.7103815,
+    "upper": 38.0248878,
+    "log": "policy_graphs\\variants\\batch-t30.log",
+    "gap": 2.3145
+  },
+  "variants\\rocksample-5-5-s3-g0.90.json": {
+    "seconds": 120.08,
+    "lower": 22.4236837,
+    "upper": 23.5234332,
+    "log": "policy_graphs\\variants\\batch-g090.log",
+    "gap": 1.0997
+  },
+  "variants\\rocksample-5-5-s3-g0.99.json": {
+    "seconds": 120.31,
+    "lower": 53.1982585,
+    "upper": 54.226924,
+    "log": "policy_graphs\\variants\\batch-g099.log",
+    "gap": 1.0287
+  },
+  "variants\\rocksample-5-5-s3-t10.json": {
+    "seconds": 10.16,
+    "lower": 34.9552191,
+    "upper": 37.5505697,
+    "log": "policy_graphs\\variants\\batch-t10.log",
+    "gap": 2.5954
+  },
+  "variants\\rocksample-5-5-s3-t30.json": {
+    "seconds": 30.03,
+    "lower": 35.2453262,
+    "upper": 37.3797629,
+    "log": "policy_graphs\\variants\\batch-t30.log",
+    "gap": 2.1344
+  }
+}

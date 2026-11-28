@@ -34,9 +34,18 @@ class StateGraph:
             s, done_facts, ended = self.states[i]
             if ended:
                 continue                          # plans stop when done first holds
-            for t, extra in out.get(s, []):
-                end = t == "commit" or "terminal" in t
-                nxt = (s if end else t, done_facts | extra, end)
+            # A commitment takes two steps, as in the compiled task: the commit action deletes
+            # the abstract state and adds chose(a) (abstract part empty), then finish adds done.
+            # An edge into a terminal state adds done and keeps the source state.
+            succs = ([(None, frozenset())] if not s and done_facts else out.get(s, []))
+            for t, extra in succs:
+                if t is None:                     # finish
+                    nxt = (s, done_facts, True)
+                elif t == "commit":
+                    nxt = (frozenset(), done_facts | extra, False)
+                else:
+                    end = "terminal" in t
+                    nxt = (s if end else t, done_facts | extra, end)
                 if nxt not in index:
                     index[nxt] = len(self.states)
                     self.states.append(nxt)

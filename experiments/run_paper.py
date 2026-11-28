@@ -619,6 +619,103 @@ def exp_kept() -> dict:
     return rows
 
 
+def _relaxed_landmark(ctrl: dict, facts: frozenset) -> bool:
+    """Is a fact set a landmark of the delete relaxation of the compiled task? It is iff
+    the goal is unreachable, ignoring deletes, without the actions that add one of its
+    facts (none of them holds initially). Actions as in extraction.to_pddl: one per edge
+    (adds the target's new facts and any commitment, or done for a terminal target), one
+    per commitment (adds chose(a)), and finish actions (chose(a) -> done)."""
+    actions = []
+    for s, a, _, t, extra in ctrl["edges"]:
+        actions.append((s, ({"done"} if "terminal" in t else set(t - s)) | set(extra)))
+    for s, a in ctrl["commits"]:
+        chose = f"chose({extraction._san(a)})"
+        actions += [(s, {chose}), (frozenset({chose}), {"done"})]
+    reached, changed = set(ctrl["init"]), True
+    while changed:
+        changed = False
+        for pre, add in actions:
+            if not add & facts and pre <= reached and not add <= reached:
+                reached |= add
+                changed = True
+    return "done" not in reached
+
+
+def exp_rhw_misses() -> dict:
+    """Are RHW's misses in the kept classes inherent to the delete relaxation? For each
+    kept-class landmark that RHW misses (exact.json), test whether it is a landmark of
+    the delete relaxation. If not, every method that reasons only about the delete
+    relaxation must miss it."""
+    exact = json.loads((RESULTS / "exact.json").read_text())
+    rows, tally = {}, {"missed": 0, "relaxation_landmark": 0}
+    for path in sorted((HERE / "policy_graphs").glob("*.json")):
+        missed = [m for m in exact[path.stem]["rhw_missed"] if interpretable(m)]
+        if not missed:
+            continue
+        ctrl = extraction.controller(extraction.load(path))
+        verdict = {m: _relaxed_landmark(ctrl, frozenset(m.split(" | "))) for m in missed}
+        rows[path.stem] = verdict
+        tally["missed"] += len(verdict)
+        tally["relaxation_landmark"] += sum(verdict.values())
+    rows["summary"] = tally
+    return rows
+
+
+def exp_exact_crosscheck(max_cells: int = 2) -> dict:
+    """Cross-check the exact search (StateGraph on the controller) against a second,
+    independent implementation: ground_truth.Task, which searches the SAS+ task that
+    Fast Downward's translator wrote for the RHW runs (work/extracted/<policy>). Every
+    candidate of the searched classes is tested by both: single facts, every set of
+    levels of one variable, every set of commitments, and sets of up to `max_cells`
+    cells; and every ordered pair of exact landmarks, for natural and greedy-necessary
+    orderings. Reports every disagreement."""
+    out, total = {}, {"candidates": 0, "landmark_disagree": 0, "pairs": 0, "ordering_disagree": 0, "pruned": 0}
+    for path in sorted((HERE / "policy_graphs").glob("*.json")):
+        sas = WORK / "extracted" / path.stem / "output.sas"
+        if not sas.exists():
+            continue
+        ctrl = extraction.controller(extraction.load(path))
+        sg, task = StateGraph(ctrl), Task(sas)
+        initial = sg.facts[0]
+        facts = sorted(f for f in sg.holds if f not in initial)
+        groups: dict = {}
+        for f in facts:
+            groups.setdefault(f.split("(")[0] if "(" in f else f, []).append(f)
+        cands = [frozenset([f]) for f in facts]
+        for pred, group in groups.items():
+            top = len(group) if pred.startswith(("ev-", "kn-", "chose")) else min(max_cells, len(group))
+            for size in range(2, top + 1):
+                cands += [frozenset(c) for c in combinations(group, size)]
+        atom = lambda k: {f"Atom {f}" if "(" in f else f"Atom {f}()" for f in k}  # noqa: E731  (done -> Atom done())
+        bad, pruned = [], 0
+        for k in cands:
+            if not task.facts(atom(k)):
+                pruned += 1                     # the translator dropped every fact: cannot compare
+                continue
+            if sg.is_landmark(k) != task.is_landmark(atom(k)):
+                bad.append(" | ".join(sorted(k)))
+        lms = [k for k in sg.landmarks(max_size=max_cells + 1) if interpretable(" | ".join(sorted(k)))]
+        bad_ord, pairs = [], 0
+        for a in lms:
+            for b in lms:
+                if a == b:
+                    continue
+                pairs += 1
+                if (sg.natural(a, b) != task.order_holds(atom(a), atom(b))
+                        or sg.greedy_necessary(a, b) != task.gn_holds(atom(a), atom(b))):
+                    bad_ord.append(f"{' | '.join(sorted(a))} < {' | '.join(sorted(b))}")
+        out[path.stem] = {"candidates": len(cands) - pruned, "pruned": pruned, "landmark_disagree": bad,
+                          "pairs": pairs, "ordering_disagree": bad_ord}
+        total["candidates"] += len(cands) - pruned
+        total["pruned"] += pruned
+        total["landmark_disagree"] += len(bad)
+        total["pairs"] += pairs
+        total["ordering_disagree"] += len(bad_ord)
+        print(path.stem, out[path.stem]["candidates"], len(bad), pairs, len(bad_ord), flush=True)  # progress
+    out["summary"] = total
+    return out
+
+
 def exp_large() -> dict:
     """Larger RockSample models (policy_graphs/large): the cost follows the policy graph,
     not the state space."""
@@ -834,6 +931,106 @@ def exp_sensor_change(name: str = "rocksample-4-4-s1") -> dict:
         summ = _graph_summary(g)
         out[key] = facts | {"orderings": summ["orderings"], "outcomes": _outcomes(g),
                             "merges": g.get("merges"), "value_at_b0": g.get("value_at_b0")}
+    return out
+
+
+def _p_before(g: dict, ctrl: dict, first: frozenset, second: frozenset) -> float:
+    """P(the policy reaches `first` strictly before `second` | the run ends)."""
+    nodes = [i for i, s in ctrl["node_state"].items() if s & (first | second)]
+    p_term = extraction.first_hit(g, {n["id"]: 1.0 for n in g["nodes"] if n["kind"] != "inner"})[0]
+    p = extraction.first_hit(g, {i: float(bool(ctrl["node_state"][i] & first)
+                                          and not ctrl["node_state"][i] & second) for i in nodes})[0]
+    return p / p_term if p_term > 0 else 0.0
+
+
+def _terminal_levels(ctrl: dict) -> dict:
+    """{variable: its terminal landmark as a set of facts}."""
+    return {next(iter(k))[len("Atom ev-"):].split("(")[0]: frozenset(f[5:] for f in k)
+            for k in _syntactic_baseline(ctrl) if next(iter(k)).startswith("Atom ev-")}
+
+
+def exp_difference_outcomes() -> dict:
+    """What the landmark differences of RQ4 cost. For each pair of distinct RockSample
+    graphs within 1% (as in order_support) and each mutant whose landmark graph changes:
+    the kind of each difference (rock order, route cells, evidence at the stop, other
+    evidence levels, termination), the probability mass behind it (the share of ending
+    runs on which the second policy breaks the first one's ordering, or misses its
+    landmark), and the expected outcomes of both (exit evidence, bad samples, good rocks
+    left, steps; for mutants the value and the termination probability)."""
+    out = {"pairs": [], "mutants": []}
+    support = json.loads((RESULTS / "order_support.json").read_text())
+    for base in sorted((HERE / "policy_graphs").glob("rocksample-[45]-*.json")):
+        info = support["maps"][base.stem]
+        graphs = {n: extraction.load(base if n == "base" else
+                                     HERE / "policy_graphs" / "variants" / f"{base.stem}-{n}.json")
+                  for n, x in info["policies"].items() if x["terminates"]}
+        ctrls = {n: extraction.controller(g) for n, g in graphs.items()}
+        res = {n: {v: frozenset(f.split(" | ")) for v, f in info["policies"][n]["resolving"].items()}
+               for n in graphs}
+        outc = {n: _outcomes(g) for n, g in graphs.items()}
+        for p in info["pairs"]:
+            if p["value_gap_pct"] >= 1:
+                continue
+            a, b = p["a"], p["b"]
+            la, lb = set(info["policies"][a]["landmarks"]), set(info["policies"][b]["landmarks"])
+            ta, tb = _terminal_levels(ctrls[a]), _terminal_levels(ctrls[b])
+            mass = {}
+            for x, y, only in ((a, b, p["only_a"]), (b, a, p["only_b"])):
+                for v, w in only:                 # x resolves v before w on every run; y does not
+                    mass[f"{y}: {v} before {w}"] = round(_p_before(graphs[y], ctrls[y], res[y][v], res[y][w]), 4)
+            for x, y, lost in ((a, b, la - lb), (b, a, lb - la)):
+                for lm in sorted(lost):
+                    if lm.startswith("at("):      # a cell the other policy may skip
+                        facts = frozenset(lm.split(" | "))
+                        mass[f"{y}: {lm}"] = round(extraction.landmark_timeline(
+                            graphs[y], ctrls[y], facts)["p_reach"], 4)
+            diff = la ^ lb
+            kinds = sorted({"order"} if p["backed_differs"] else set()
+                           | ({"route"} if any(d.startswith("at(") for d in diff) else set())
+                           | ({"stop evidence"} if ta != tb else set())
+                           | ({"other evidence"} if any(d.startswith("ev-") for d in diff) and ta == tb else set()))
+            if not kinds:
+                continue
+            oa, ob = outc[a], outc[b]
+            out["pairs"].append({
+                "map": base.stem, "a": a, "b": b, "value_gap_pct": p["value_gap_pct"], "kinds": kinds,
+                "mass": mass,
+                "good_left": [oa["good_rocks_left"], ob["good_rocks_left"]],
+                "bad_samples": [oa["bad_samples"], ob["bad_samples"]],
+                "steps": [oa["steps"], ob["steps"]],
+                "exit_levels_differ": oa["level_at_exit"] != ob["level_at_exit"]})
+    for name, row in json.loads((RESULTS / "mutants.json").read_text()).items():
+        base_value = row["base"]["value"]
+        for m in row["mutants"]:
+            if m.get("category") != "lm":
+                continue
+            g = extraction.load(HERE / "policy_graphs" / "mutants" / f"{m['mutant']}.json")
+            ctrl = extraction.controller(g)
+            p_term = m["p_terminate"]
+            ends = {n["id"]: 1.0 for n in g["nodes"] if n["kind"] != "inner"}
+            miss = {}
+            for lm in m["landmarks_lost"]:        # share of ending runs that end before it
+                facts = frozenset(lm.split(" | "))
+                hit = {i: 0.0 for i, s in ctrl["node_state"].items() if s & facts}
+                miss[lm] = round(extraction.first_hit(g, ends | hit)[0] / p_term, 4) if p_term > 0 else None
+            weakened = any(v and v > 1e-9 for v in miss.values())
+            kind = ("weaker" if weakened else "orderings only" if not m["landmarks_lost"] and not m["landmarks_gained"]
+                    else "stronger")             # lost landmarks still hold: a stronger one replaced them
+            out["mutants"].append({"mutant": m["mutant"], "kind": kind, "value_change": m["value_change"],
+                                   "value_change_pct": round(100 * m["value_change"] / abs(base_value), 2)
+                                   if base_value else None,
+                                   "p_terminate": p_term, "lost_missed_by": miss,
+                                   "gained": m["landmarks_gained"]})
+    pairs, muts = out["pairs"], out["mutants"]
+    out["summary"] = {
+        "pairs": len(pairs),
+        "by_kind": {k: sum(k in p["kinds"] for p in pairs)
+                    for k in ("order", "route", "stop evidence", "other evidence")},
+        "exit_levels_differ": sum(p["exit_levels_differ"] for p in pairs),
+        "order_mass": sorted(v for p in pairs for k, v in p["mass"].items() if "before" in k),
+        "mutants": len(muts),
+        "mutants_value_change_over_1pct": sum(abs(x["value_change_pct"] or 0) > 1 for x in muts),
+        "mutants_runs_missing_a_lost_landmark": sorted(max(x["lost_missed_by"].values(), default=0) for x in muts)}
     return out
 
 
@@ -1276,6 +1473,64 @@ def exp_region_validation(samples: int = 10_000, bisections: int = 300, seed: in
     return out
 
 
+def exp_region_recheck(time_limit: float = 600.0, only: str | None = None) -> dict:
+    """Recheck every RQ5 proof (lazy result files) without the prover's rule builder:
+    rerun the prover on the proven candidate to get its final grid of cells, then rebuild
+    the abstraction on that grid with region_check.check_proof (interval corner tests,
+    own successor cells) and search it for a terminating path that avoids the candidate.
+    `only`: a substring of the result keys, to run a subset."""
+    from policy_landmarks import cegar, region_check, symbolic as sy
+    levels = ["neg3", "neg2", "neg1", "unk", "pos1", "pos2", "pos3"]
+    files = (("cegar_region_small_lazy.json", "alphas", False), ("cegar_region_lazy.json", "alphas", False),
+             ("cegar_region_rel_small_lazy.json", "alphas", True), ("cegar_region_rel_lazy.json", "alphas", True),
+             ("cegar_region_rs57_lazy.json", "mid", False))
+    out, caches, models = {}, {}, {}
+    for fname, folder, relative in files:
+        for key, row in json.loads((RESULTS / fname).read_text()).items():
+            if only and only not in key:
+                continue
+            name, lo, hi = re.match(r"(\S+) \[(\S+), (\S+)\]", key).groups()
+            lo, hi = float(lo), float(hi)
+            if name not in models:
+                g = extraction.load(HERE / "policy_graphs" / folder / f"{name}.json")
+                models[name] = sy.Model(g, json.loads((HERE / "policy_graphs" / folder / f"{name}.alphas.json").read_text()))
+            m = models[name]
+            k = len(m.vars)
+            pm = cegar.RelativeModel(m) if relative else m
+            cache = caches.setdefault((name, relative), cegar.BoxCache(pm))
+            grid0, edges = sy.bin_grid(m, 0), (-4.5, 4.5)
+            span = dict(zip(levels, zip(grid0.edges[0], grid0.edges[0][1:])))
+            if relative:
+                grid0 = sy.Grid(grid0.edges + [[-sy.INF, lo, math.nextafter(hi, sy.INF), sy.INF] for _ in range(k)])
+            region = ({**{v: (0.0, 0.0) for v in range(k)}, **{k + v: (lo, hi) for v in range(k)}}
+                      if relative else {v: (lo, hi) for v in range(k)})
+            for r in row["results"]:
+                if r["proven"] is not True:
+                    continue
+                ranges = [span[lv] for lv in r["levels"]]
+                t0 = time.perf_counter()
+                res = cegar.lazy_verify(pm, sy.Grid([list(e) for e in grid0.edges]), {r["var"]: ranges},
+                                        WORK / "recheck" / name, edges, region=region, max_iter=400,
+                                        time_limit=time_limit, cache=cache)
+                t1 = time.perf_counter()
+                check = (region_check.check_proof(m, m.A, m.states, res["grid"], (r["var"], ranges), region, relative)
+                         if res["landmark"] is True else {"confirmed": None, "reason": "not reproved"})
+                out.setdefault(key + (" rel" if relative and not key.endswith("rel") else ""), []).append({
+                    "candidate": r["candidate"], "reproved": res["landmark"] is True,
+                    "same_cells": res["cells_final"] == r["cells_final"], "cells_final": res["cells_final"],
+                    "confirmed": check["confirmed"], "check_states": check.get("states"),
+                    "reason": check.get("reason"), "prove_s": round(t1 - t0, 2),
+                    "check_s": round(time.perf_counter() - t1, 2)})
+                x = out[key + (" rel" if relative and not key.endswith("rel") else "")][-1]
+                print(key, x["candidate"], x["reproved"], x["confirmed"], x["check_s"], flush=True)  # progress
+    rows = [x for v in out.values() for x in v]
+    out["summary"] = {"proofs": len(rows), "reproved": sum(x["reproved"] for x in rows),
+                      "confirmed": sum(x["confirmed"] is True for x in rows),
+                      "not_confirmed": [x["candidate"] for x in rows if x["confirmed"] is not True],
+                      "check_seconds": round(sum(x["check_s"] for x in rows), 1)}
+    return out
+
+
 def exp_mine_sim(episodes: int = 2000, max_steps: int = 1000, seed: int = 7) -> dict:
     """Mine-3x3: simulate the exported alpha-vectors (whose belief graph equals the released
     one: same nodes and edges) with exact Bayes updates, and list the commit actions the
@@ -1328,6 +1583,8 @@ EXPERIMENTS = {"main": exp_main, "exactness": exp_exactness, "ablation": exp_abl
                "qmdp": exp_qmdp, "pbvi": exp_pbvi, "mutants": exp_mutants, "kept": exp_kept,
                "large": exp_large, "variants": exp_variants, "order_support": exp_order_support,
                "region_validation": exp_region_validation, "sensor_change": exp_sensor_change,
+               "region_recheck": exp_region_recheck, "difference_outcomes": exp_difference_outcomes,
+               "rhw_misses": exp_rhw_misses, "exact_crosscheck": exp_exact_crosscheck,
                "monitor": exp_monitor,
                "knowledge": exp_knowledge, "sampling": exp_sampling,
                "symbolic": exp_symbolic, "symbolic_categorical": exp_symbolic_categorical,

@@ -1,0 +1,184 @@
+{
+  "channel-3-0.85": {
+    "candidates": 69,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 56,
+    "ordering_disagree": []
+  },
+  "mine-4-0.85": {
+    "candidates": 60,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "mine-9-0.85": {
+    "candidates": 1579003,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 132,
+    "ordering_disagree": []
+  },
+  "rocksample-4-4-s1": {
+    "candidates": 66,
+    "pruned": 10,
+    "landmark_disagree": [],
+    "pairs": 72,
+    "ordering_disagree": []
+  },
+  "rocksample-4-4-s2": {
+    "candidates": 88,
+    "pruned": 10,
+    "landmark_disagree": [],
+    "pairs": 72,
+    "ordering_disagree": []
+  },
+  "rocksample-4-4-s3": {
+    "candidates": 77,
+    "pruned": 10,
+    "landmark_disagree": [],
+    "pairs": 90,
+    "ordering_disagree": []
+  },
+  "rocksample-4-4-s4": {
+    "candidates": 99,
+    "pruned": 10,
+    "landmark_disagree": [],
+    "pairs": 72,
+    "ordering_disagree": []
+  },
+  "rocksample-4-4-s5": {
+    "candidates": 34,
+    "pruned": 10,
+    "landmark_disagree": [],
+    "pairs": 110,
+    "ordering_disagree": []
+  },
+  "rocksample-5-5-s1": {
+    "candidates": 193,
+    "pruned": 15,
+    "landmark_disagree": [],
+    "pairs": 110,
+    "ordering_disagree": []
+  },
+  "rocksample-5-5-s2": {
+    "candidates": 165,
+    "pruned": 15,
+    "landmark_disagree": [],
+    "pairs": 72,
+    "ordering_disagree": []
+  },
+  "rocksample-5-5-s3": {
+    "candidates": 145,
+    "pruned": 15,
+    "landmark_disagree": [],
+    "pairs": 110,
+    "ordering_disagree": []
+  },
+  "rocksample-7-8-s1": {
+    "candidates": 336,
+    "pruned": 36,
+    "landmark_disagree": [],
+    "pairs": 182,
+    "ordering_disagree": []
+  },
+  "sensor-0.75": {
+    "candidates": 46,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "sensor-0.8": {
+    "candidates": 46,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "sensor-0.85": {
+    "candidates": 46,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "sensor-0.9": {
+    "candidates": 46,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "sensor-0.95": {
+    "candidates": 22,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 12,
+    "ordering_disagree": []
+  },
+  "tiger-0.6": {
+    "candidates": 65539,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 90,
+    "ordering_disagree": []
+  },
+  "tiger-0.65": {
+    "candidates": 4099,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 56,
+    "ordering_disagree": []
+  },
+  "tiger-0.7": {
+    "candidates": 259,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 30,
+    "ordering_disagree": []
+  },
+  "tiger-0.75": {
+    "candidates": 67,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 20,
+    "ordering_disagree": []
+  },
+  "tiger-0.8": {
+    "candidates": 67,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 20,
+    "ordering_disagree": []
+  },
+  "tiger-0.85": {
+    "candidates": 19,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 12,
+    "ordering_disagree": []
+  },
+  "tiger-0.9": {
+    "candidates": 19,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 12,
+    "ordering_disagree": []
+  },
+  "tiger-0.95": {
+    "candidates": 19,
+    "pruned": 0,
+    "landmark_disagree": [],
+    "pairs": 12,
+    "ordering_disagree": []
+  },
+  "summary": {
+    "candidates": 1650629,
+    "landmark_disagree": 0,
+    "pairs": 1492,
+    "ordering_disagree": 0,
+    "pruned": 131
+  }
+}

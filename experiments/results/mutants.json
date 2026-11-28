@@ -14,19 +14,17 @@
         "ev-v3(neg2) | ev-v3(pos2)"
       ],
       "orderings": [
+        "chose(commit-v1) | chose(commit-v2) | chose(commit-v3) < done",
         "ev-v1(neg1) | ev-v1(pos1) < ev-v1(neg2) | ev-v1(pos2)",
         "ev-v1(neg1) | ev-v1(pos1) < ev-v3(neg2) | ev-v3(pos2)",
         "ev-v1(neg2) | ev-v1(pos2) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3)",
-        "ev-v1(neg2) | ev-v1(pos2) < done",
         "ev-v2(neg1) | ev-v2(pos1) < ev-v1(neg2) | ev-v1(pos2)",
         "ev-v2(neg1) | ev-v2(pos1) < ev-v2(neg2) | ev-v2(pos2)",
         "ev-v2(neg1) | ev-v2(pos1) < ev-v3(neg2) | ev-v3(pos2)",
         "ev-v2(neg2) | ev-v2(pos2) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3)",
-        "ev-v2(neg2) | ev-v2(pos2) < done",
         "ev-v3(neg1) | ev-v3(pos1) < ev-v1(neg2) | ev-v1(pos2)",
         "ev-v3(neg1) | ev-v3(pos1) < ev-v3(neg2) | ev-v3(pos2)",
-        "ev-v3(neg2) | ev-v3(pos2) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3)",
-        "ev-v3(neg2) | ev-v3(pos2) < done"
+        "ev-v3(neg2) | ev-v3(pos2) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3)"
       ],
       "value": 11.491,
       "p_end_within_100": 1.0,
@@ -343,14 +341,11 @@
         "ev-v4(neg1) | ev-v4(pos1)"
       ],
       "orderings": [
+        "chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4) < done",
         "ev-v1(neg1) | ev-v1(pos1) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)",
-        "ev-v1(neg1) | ev-v1(pos1) < done",
         "ev-v2(neg1) | ev-v2(pos1) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)",
-        "ev-v2(neg1) | ev-v2(pos1) < done",
         "ev-v3(neg1) | ev-v3(pos1) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)",
-        "ev-v3(neg1) | ev-v3(pos1) < done",
-        "ev-v4(neg1) | ev-v4(pos1) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)",
-        "ev-v4(neg1) | ev-v4(pos1) < done"
+        "ev-v4(neg1) | ev-v4(pos1) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)"
       ],
       "value": 9.564,
       "p_end_within_100": 1.0,
@@ -1267,13 +1262,12 @@
         "ev-sensor-b(neg2) | ev-sensor-b(pos2)"
       ],
       "orderings": [
+        "chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok) < done",
         "ev-sensor-a(neg1) | ev-sensor-a(pos1) < ev-sensor-a(neg2) | ev-sensor-a(pos2)",
         "ev-sensor-a(neg1) | ev-sensor-a(pos1) < ev-sensor-b(neg2) | ev-sensor-b(pos2)",
         "ev-sensor-a(neg2) | ev-sensor-a(pos2) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)",
-        "ev-sensor-a(neg2) | ev-sensor-a(pos2) < done",
         "ev-sensor-b(neg1) | ev-sensor-b(pos1) < ev-sensor-a(neg1) | ev-sensor-a(pos1)",
-        "ev-sensor-b(neg2) | ev-sensor-b(pos2) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)",
-        "ev-sensor-b(neg2) | ev-sensor-b(pos2) < done"
+        "ev-sensor-b(neg2) | ev-sensor-b(pos2) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
       ],
       "value": 8.695,
       "p_end_within_100": 1.0,
@@ -1560,9 +1554,9 @@
         "ev-direction(neg2) | ev-direction(pos2)"
       ],
       "orderings": [
+        "chose(left) | chose(right) < done",
         "ev-direction(neg1) | ev-direction(pos1) < ev-direction(neg2) | ev-direction(pos2)",
-        "ev-direction(neg2) | ev-direction(pos2) < chose(left) | chose(right)",
-        "ev-direction(neg2) | ev-direction(pos2) < done"
+        "ev-direction(neg2) | ev-direction(pos2) < chose(left) | chose(right)"
       ],
       "value": 19.371,
       "p_end_within_100": 1.0,

@@ -28,9 +28,9 @@
       "rock11"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.072,
-    "rhw_ms": 1.295,
-    "rhw_wall_s": 0.39
+    "exact_kept_s": 0.075,
+    "rhw_ms": 1.375,
+    "rhw_wall_s": 0.5
   },
   "rocksample-8-8-s1": {
     "states": 16385,
@@ -60,9 +60,9 @@
       "rock8"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.995,
-    "rhw_ms": 2.876,
-    "rhw_wall_s": 0.56
+    "exact_kept_s": 0.969,
+    "rhw_ms": 3.017,
+    "rhw_wall_s": 0.68
   },
   "tag": {
     "states": 842,
@@ -113,8 +113,8 @@
       "opp4-1"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.036,
-    "rhw_ms": 20.311,
-    "rhw_wall_s": 0.94
+    "exact_kept_s": 0.04,
+    "rhw_ms": 20.738,
+    "rhw_wall_s": 1.11
   }
 }
