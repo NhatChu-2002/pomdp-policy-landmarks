@@ -1,0 +1,2 @@
+solver=qmdp solve=0.0s  value(b0)=18.0
+episodes=2000 mean_return=-9.145 se=0.344 end_within_100=0.337 end_within_1000=0.337 stuck_probing_certain=0 commits=commit-v1:674

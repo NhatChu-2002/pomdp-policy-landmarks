@@ -317,7 +317,12 @@ function extract(m, ends, desc, meta, out; kw...)
         policy, solve_s = solve_policy(m; kw...)
         # alphas first: they are needed exactly when the graph is too large to enumerate
         get(ENV, "EXPORT_ALPHAS", "0") == "1" && write_alphas(out, m, desc, policy)
-        write_graph(out, m, desc, meta, "", solve_s, policy, policy_graph(m, policy, ends))
+        GC.gc()
+        rss0 = Sys.maxrss()
+        enum_s = @elapsed g = policy_graph(m, policy, ends)
+        println("enumerate=", round(enum_s, digits = 2), "s maxrss=", round(Sys.maxrss() / 2^20, digits = 1),
+                "MB (before ", round(rss0 / 2^20, digits = 1), "MB)"); flush(stdout)
+        write_graph(out, m, desc, meta, "", solve_s, policy, g)
     catch e
         write_error(out, meta, "", e)
     end

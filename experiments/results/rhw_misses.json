@@ -1,0 +1,54 @@
+{
+  "channel-3-0.85": {
+    "ev-v2(neg2) | ev-v2(pos2)": true
+  },
+  "mine-4-0.85": {
+    "ev-v1(neg1) | ev-v1(pos1)": true,
+    "ev-v2(neg1) | ev-v2(pos1)": true,
+    "ev-v3(neg1) | ev-v3(pos1)": true,
+    "ev-v4(neg1) | ev-v4(pos1)": true
+  },
+  "mine-9-0.85": {
+    "ev-v5(neg1) | ev-v5(pos1)": true
+  },
+  "rocksample-4-4-s1": {
+    "ev-rock4(neg2) | ev-rock4(pos2)": true
+  },
+  "rocksample-4-4-s2": {
+    "ev-rock2(neg2) | ev-rock2(pos2)": true,
+    "ev-rock3(neg2) | ev-rock3(pos2)": true
+  },
+  "rocksample-4-4-s3": {
+    "ev-rock3(neg2) | ev-rock3(pos2)": true
+  },
+  "rocksample-4-4-s4": {
+    "ev-rock1(neg2) | ev-rock1(pos2)": true,
+    "ev-rock4(neg2) | ev-rock4(pos2)": true
+  },
+  "rocksample-5-5-s1": {
+    "ev-rock3(neg2) | ev-rock3(pos2)": true,
+    "ev-rock4(neg2) | ev-rock4(pos2)": true,
+    "ev-rock5(neg2) | ev-rock5(pos2)": true
+  },
+  "rocksample-5-5-s2": {
+    "at(c2-1)": true,
+    "ev-rock1(neg2) | ev-rock1(pos2)": true,
+    "ev-rock3(neg2) | ev-rock3(pos2)": true
+  },
+  "rocksample-5-5-s3": {
+    "ev-rock1(neg2) | ev-rock1(pos2)": true,
+    "ev-rock2(neg2) | ev-rock2(pos2)": true,
+    "ev-rock3(neg2) | ev-rock3(pos2)": true
+  },
+  "rocksample-7-8-s1": {
+    "at(c1-2)": true,
+    "at(c6-5)": true,
+    "ev-rock1(neg2) | ev-rock1(pos2)": true,
+    "ev-rock3(neg2) | ev-rock3(pos2)": true,
+    "ev-rock4(neg2) | ev-rock4(pos2)": true
+  },
+  "summary": {
+    "missed": 26,
+    "relaxation_landmark": 26
+  }
+}

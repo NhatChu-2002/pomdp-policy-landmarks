@@ -764,7 +764,8 @@ def lazy_verify(model, grid: Grid, candidate: dict, workdir: Path, edges, region
     deadline = None if time_limit is None else t0 + time_limit
 
     def done(**out):
-        return {**out, "box_tests": cache.tests - tests0, "cells_final": [len(e) - 1 for e in grid.edges]}
+        return {**out, "box_tests": cache.tests - tests0, "cells_final": [len(e) - 1 for e in grid.edges],
+                "grid": [list(e) for e in grid.edges]}       # for region_check.check_proof
 
     def refutes(lam0):
         run = _test_run(model, grid, candidate, lam0, deadline=deadline)

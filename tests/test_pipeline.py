@@ -104,7 +104,9 @@ def test_exact_engine_on_a_toy_controller():
     disj, done = F({"ev-x(pos1)", "ev-x(neg1)"}), F({"done"})
     assert lms == {disj, done}
     order = sg.orderings(list(lms))
-    assert order == {(disj, done): {"nat", "gn"}}
+    # natural only: on the commit branch the state just before done holds chose(open-a)
+    # alone (commit deletes the abstract state, then finish adds done, as in the task)
+    assert order == {(disj, done): {"nat"}}
     assert not sg.is_landmark(["chose(open-a)"])          # only the pos branch commits
     assert closure({(1, 2), (2, 3)}) == {(1, 2), (2, 3), (1, 3)}
 
@@ -639,3 +641,50 @@ def test_resolution_order_of_the_figure_policy_is_fixed_by_landmark_orderings():
     out = run_paper._outcomes(g)
     assert abs(out["p_exit"] - 1) < 1e-9
     assert all(abs(sum(d.values()) - 1) < 1e-6 for d in out["level_at_exit"].values())
+
+
+def test_region_check_confirms_a_proof_and_rejects_a_refuted_candidate(tmp_path=None):
+    """The independent checker (no rule builder) confirms a landmark that the lazy prover
+    proves on Tiger and finds a terminating path for a candidate the prover refutes."""
+    import json
+    from policy_landmarks import cegar, extraction, region_check, symbolic as sy
+    base = ROOT / "experiments/policy_graphs/alphas"
+    m = sy.Model(extraction.load(base / "tiger-0.6.json"), json.loads((base / "tiger-0.6.alphas.json").read_text()))
+    e = sy.bin_grid(m, 0).edges[0]
+    span = dict(zip(["neg3", "neg2", "neg1", "unk", "pos1", "pos2", "pos3"], zip(e, e[1:])))
+    work = Path(tmp_path or ROOT / "experiments" / "results" / "work" / "tests") / "region-check"
+    region = {0: (-0.5, 0.5)}
+    proven = [span["neg2"], span["pos2"]]                  # +-2: a landmark here (RQ5)
+    res = cegar.lazy_verify(m, sy.bin_grid(m, 0), {0: proven}, work, (-4.5, 4.5), region=region)
+    assert res["landmark"] is True
+    assert region_check.check_proof(m, m.A, m.states, res["grid"], (0, proven), region, False)["confirmed"]
+    refuted = [span["neg3"]]                               # some run opens a door before neg3
+    assert cegar.lazy_verify(m, sy.bin_grid(m, 0), {0: refuted}, work, (-4.5, 4.5), region=region)["landmark"] is False
+    assert region_check.check_proof(m, m.A, m.states, sy.bin_grid(m, 0).edges, (0, refuted), region,
+                                    False)["confirmed"] is False
+
+
+def test_region_check_corner_bounds_enclose_the_exact_values():
+    """The fast corner bounds (200-bit probabilities, double products with a rigorous
+    margin) must enclose every alpha-vector's exact value at the exact corner belief."""
+    import json
+    import random
+    import mpmath
+    from policy_landmarks import extraction, region_check as rc, symbolic as sy
+    base = ROOT / "experiments/policy_graphs/alphas"
+    m = sy.Model(extraction.load(base / "rocksample-4-4-s1.json"),
+                 json.loads((base / "rocksample-4-4-s1.alphas.json").read_text()))
+    rows = rc.state_rows(m.states, m.problem)
+    cv = rc.CornerValues(m.A, rows)
+    rng = random.Random(3)
+    pos = (1, 1)
+    corners = [tuple(rng.choice([-rc.INF, rc.INF, rng.uniform(-6, 6)]) for _ in range(4)) for _ in range(5)]
+    L, U = cv.bounds_all(pos, corners)
+    with mpmath.workprec(200):
+        for c, corner in enumerate(corners):
+            p = [mpmath.mpf(1) if x == rc.INF else mpmath.mpf(0) if x == -rc.INF
+                 else 1 / (1 + mpmath.exp(-mpmath.mpf(x))) for x in corner]
+            b = [mpmath.fprod(q if bit else 1 - q for q, bit in zip(p, bits)) for _, bits in rows[pos]]
+            for i in range(0, m.A.shape[0], 25):
+                exact = mpmath.fsum(mpmath.mpf(float(a)) * q for a, q in zip(cv._vec[pos][i], b))
+                assert mpmath.mpf(float(L[i, c])) <= exact <= mpmath.mpf(float(U[i, c]))
