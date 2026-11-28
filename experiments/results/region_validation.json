@@ -1,0 +1,612 @@
+{
+  "tiger-0.6 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.6 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.65 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.65 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.7 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.7 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.75 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.75 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.8 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.8 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.85 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.85 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "tiger-0.9 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.9 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.95 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.95 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.75 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.75 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 2
+  },
+  "sensor-0.8 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.8 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 2
+  },
+  "sensor-0.85 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 4,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.85 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 2
+  },
+  "sensor-0.9 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.9 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.95 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.95 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s5 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 12,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s3 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 6,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s1 [-0.5, 0.5]": {
+    "relative": false,
+    "proofs": 8,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s5 [-1.5, 1.5]": {
+    "relative": false,
+    "proofs": 12,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s5 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 4,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s3 [-1.5, 1.5]": {
+    "relative": false,
+    "proofs": 4,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s3 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s1 [-1.5, 1.5]": {
+    "relative": false,
+    "proofs": 3,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s1 [-2.5, 2.5]": {
+    "relative": false,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.6 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.6 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.65 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.65 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.7 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.7 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.75 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.75 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.8 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.8 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.85 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.85 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.9 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.9 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.95 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "tiger-0.95 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.75 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.75 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.8 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 4,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.8 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.85 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 4,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.85 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.9 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.9 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.95 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "sensor-0.95 [-2.5, 2.5] rel": {
+    "relative": true,
+    "proofs": 0,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s5 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 12,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s3 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 7,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s1 [-0.5, 0.5] rel": {
+    "relative": true,
+    "proofs": 10,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s5 [-1.5, 1.5] rel": {
+    "relative": true,
+    "proofs": 12,
+    "random_priors": 10000,
+    "boundary_priors": 0,
+    "bisected_pairs": 0,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 0
+  },
+  "rocksample-4-4-s3 [-1.5, 1.5] rel": {
+    "relative": true,
+    "proofs": 2,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "rocksample-4-4-s1 [-1.5, 1.5] rel": {
+    "relative": true,
+    "proofs": 1,
+    "random_priors": 10000,
+    "boundary_priors": 600,
+    "bisected_pairs": 300,
+    "proofs_failing": [],
+    "refuted_holding_everywhere": 1
+  },
+  "summary": {
+    "regions": 67,
+    "proofs": 158,
+    "priors": 697000,
+    "proofs_failing": 0,
+    "refuted_holding_everywhere": 14
+  }
+}

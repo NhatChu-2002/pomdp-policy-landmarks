@@ -620,3 +620,22 @@ def test_lazy_certificate_checks_the_candidate_on_exact_values(tmp_path=None):
         assert res["landmark"] is not False, res
     assert cegar.verify(m, sy.Grid([list(e) for e in grid.edges]), cegar.initial_rules(m, grid, [None], edges, "any"),
                         cand, work, edges, region={0: (0.1, 0.1)})["landmark"] is True
+
+
+def test_resolution_order_of_the_figure_policy_is_fixed_by_landmark_orderings():
+    """Figure 1's policy resolves rock 4, 3, 1, 2 on every run that ends: each pair of the
+    expected-time order is a natural ordering between terminal landmarks, and the exit
+    outcomes add up to one run per rock."""
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import run_paper
+    from policy_landmarks import extraction
+    g = extraction.load(ROOT / "experiments/policy_graphs/rocksample-4-4-s1.json")
+    facts = run_paper._order_facts(g)
+    order = facts["order"]
+    assert order == ["rock4", "rock3", "rock1", "rock2"]
+    assert sorted(map(tuple, facts["backed"])) == sorted(
+        (order[i], order[j]) for i in range(4) for j in range(i + 1, 4))
+    assert facts["resolving_is_terminal"] == sorted(order)
+    out = run_paper._outcomes(g)
+    assert abs(out["p_exit"] - 1) < 1e-9
+    assert all(abs(sum(d.values()) - 1) < 1e-6 for d in out["level_at_exit"].values())

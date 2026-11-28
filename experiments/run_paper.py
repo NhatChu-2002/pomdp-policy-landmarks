@@ -22,7 +22,10 @@ import math
 import re
 import sys
 import time
+from itertools import combinations
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for the package
 
@@ -462,18 +465,24 @@ def _graph_summary(g: dict) -> dict:
             "actions": sorted({n["action"] for n in g["nodes"] if n["action"] not in (None, "nothing")})}
 
 
-def _resolution_order(g: dict) -> list:
-    """Hidden variables sorted by when the policy first reaches its last belief landmark."""
+def _resolving(g: dict, sg: StateGraph | None = None) -> dict:
+    """{variable: (landmark, expected steps)}: each hidden variable's belief landmark that
+    the policy reaches last on average, the one the resolution order sorts by."""
     ctrl = extraction.controller(g)
-    lms = [k for k in StateGraph(ctrl).landmarks(max_size=1)
+    lms = [k for k in (sg or StateGraph(ctrl)).landmarks(max_size=1)
            if all(f.startswith("ev-") for f in k) and len({f.split("(")[0] for f in k}) == 1]
     last: dict = {}
     for k in lms:
         t = extraction.landmark_timeline(g, ctrl, frozenset(k))["expected_steps"]
         var = next(iter(k)).split("(")[0][3:]
-        if t is not None and t > last.get(var, -1.0):
-            last[var] = t
-    return [v for v, _ in sorted(last.items(), key=lambda kv: kv[1])]
+        if t is not None and t > last.get(var, (None, -1.0))[1]:
+            last[var] = (frozenset(k), t)
+    return last
+
+
+def _resolution_order(g: dict) -> list:
+    """Hidden variables sorted by when the policy first reaches its last belief landmark."""
+    return [v for v, _ in sorted(_resolving(g).items(), key=lambda kv: kv[1][1])]
 
 
 def _pairs_agree(a: list, b: list) -> tuple:
@@ -679,6 +688,153 @@ def exp_variants() -> dict:
                               "only_b": sorted(set(info[b]["landmarks"]) - set(info[a]["landmarks"]))})
         rows[base.stem] = {"policies": info, "pairs": pairs}
     return rows
+
+
+def _order_facts(g: dict) -> dict:
+    """What backs a policy's resolution order: the natural orderings between the
+    variables' resolving landmarks, and the facts a per-fact reachability check reports."""
+    ctrl = extraction.controller(g)
+    sg = StateGraph(ctrl)
+    if 0 not in sg.alive:
+        return {"terminates": False}
+    res = _resolving(g, sg)
+    terminal = {next(iter(k)).split("(")[0][len("Atom ev-"):]: frozenset(f[5:] for f in k)
+                for k in _syntactic_baseline(ctrl) if next(iter(k)).startswith("Atom ev-")}
+    backed = sorted([v, w] for v in res for w in res if v != w and sg.natural(res[v][0], res[w][0]))
+    lms = sg.landmarks(max_size=3)
+    return {"terminates": True,
+            "order": [v for v, _ in sorted(res.items(), key=lambda kv: kv[1][1])],
+            "resolving": {v: " | ".join(sorted(k)) for v, (k, _) in res.items()},
+            "resolving_is_terminal": sorted(v for v, (k, _) in res.items() if terminal.get(v) == k),
+            "backed": backed,
+            "single_facts": sorted(next(iter(k)) for k in lms if len(k) == 1),
+            "landmarks": sorted(" | ".join(sorted(k)) for k in lms if interpretable(" | ".join(sorted(k)))),
+            "value": round(extraction.policy_value(g), 3), "nodes": len(g["nodes"])}
+
+
+def exp_order_support() -> dict:
+    """Which differences in resolution order are landmark orderings. For the RQ4 policy
+    pairs and the RQ3 graphs: a pair's order difference is ordering-backed when the
+    natural orderings between the resolving landmarks differ (one policy resolves V before
+    W on every run that ends and the other does not), and expected-time only otherwise.
+    Also: pairs whose per-fact almost-sure facts agree but whose landmark graphs differ."""
+    out = {"maps": {}, "graphs": {}}
+    for base in sorted((HERE / "policy_graphs").glob("rocksample-[45]-*.json")):
+        paths = [base] + sorted((HERE / "policy_graphs" / "variants").glob(base.stem + "-*.json"))
+        info, seen = {}, {}
+        for p in paths:
+            g = extraction.load(p)
+            if "error" in g:
+                continue
+            name = "base" if p == base else p.stem.split("-")[-1]
+            key = (tuple((n["belief"], n["action"], n["kind"]) for n in g["nodes"]),
+                   tuple((e["from"], e["obs"], e["to"]) for e in g["edges"]))
+            if key in seen:                       # the same belief graph found twice
+                info[seen[key]]["same_as"].append(name)
+                continue
+            seen[key] = name
+            info[name] = _order_facts(g) | {"same_as": []}
+        live = {n: x for n, x in info.items() if x["terminates"]}
+        pairs = []
+        for a, b in combinations(sorted(live), 2):
+            x, y = live[a], live[b]
+            bx, by = {tuple(p) for p in x["backed"]}, {tuple(p) for p in y["backed"]}
+            pairs.append({"a": a, "b": b,
+                          "value_gap_pct": round(100 * abs(x["value"] - y["value"])
+                                                 / max(abs(x["value"]), abs(y["value"])), 2),
+                          "order_differs": x["order"] != y["order"],
+                          "backed_differs": bx != by,
+                          "reversed": sorted(p for p in bx if p[::-1] in by),
+                          "only_a": sorted(bx - by), "only_b": sorted(by - bx),
+                          "same_single_facts": x["single_facts"] == y["single_facts"],
+                          "same_landmarks": x["landmarks"] == y["landmarks"]})
+        shared = set.intersection(*({tuple(p) for p in x["backed"]} for x in live.values()))
+        out["maps"][base.stem] = {"policies": info, "pairs": pairs, "shared_backed": sorted(shared)}
+    for name in ("rocksample-4-4-s1", "rocksample-7-8-s1"):
+        out["graphs"][name] = _order_facts(extraction.load(HERE / "policy_graphs" / f"{name}.json"))
+    for p in sorted((HERE / "policy_graphs" / "large").glob("rocksample-11-11*.json")):
+        out["graphs"][p.stem] = _order_facts(extraction.load(p))
+    near = [p for m in out["maps"].values() for p in m["pairs"] if p["value_gap_pct"] < 1]
+    far = [p for m in out["maps"].values() for p in m["pairs"] if p["value_gap_pct"] >= 1]
+    tally = lambda ps: {"pairs": len(ps),  # noqa: E731
+                        "order_differs": sum(p["order_differs"] for p in ps),
+                        "backed_differs": sum(p["backed_differs"] for p in ps),
+                        "order_differs_backed": sum(p["order_differs"] and p["backed_differs"] for p in ps),
+                        "order_differs_time_only": sum(p["order_differs"] and not p["backed_differs"] for p in ps),
+                        "backed_differs_same_order": sum(p["backed_differs"] and not p["order_differs"] for p in ps),
+                        "reversed": sum(bool(p["reversed"]) for p in ps),
+                        "same_single_facts_other_landmarks": sum(p["same_single_facts"] and not p["same_landmarks"] for p in ps),
+                        "same_landmarks_backed_differs": sum(p["same_landmarks"] and p["backed_differs"] for p in ps)}
+    out["summary"] = {"within_1pct": tally(near), "beyond_1pct": tally(far)}
+    return out
+
+
+def _rock_marginals(g: dict, node: dict) -> dict:
+    """P(rock good) per rock at a RockSample node."""
+    marg = {f"rock{j + 1}": 0.0 for j in range(g["k"])}
+    for i, p in extraction._belief(node).items():
+        if g["states"][i] != "terminal":
+            for j, c in enumerate(g["states"][i].split("|")[1]):
+                marg[f"rock{j + 1}"] += p if c == "1" else 0.0
+    return marg
+
+
+def _outcomes(g: dict) -> dict:
+    """What a run of a RockSample policy ends with: per rock, the distribution of its
+    evidence level when the robot exits, and the expected numbers of bad rocks sampled
+    and of good rocks left behind (from the beliefs, so exact for an exact graph)."""
+    ctrl = extraction.controller(g)
+    nodes = {n["id"]: n for n in g["nodes"]}
+    terminal = {n["id"] for n in g["nodes"] if n["kind"] == "terminal"}
+    exits = {e["from"] for e in g["edges"] if e["to"] in terminal}
+    reach = {i: extraction.first_hit(g, {i: 1.0})[0] for i in exits}
+    level_at_exit: dict = {}
+    good_left = 0.0
+    for i, p in reach.items():
+        marg = _rock_marginals(g, nodes[i])
+        good_left += p * sum(marg.values())
+        for f in ctrl["node_state"][i]:
+            if f.startswith("ev-"):
+                var, lv = f[3:-1].split("(")
+                level_at_exit.setdefault(var, {}).setdefault(lv, 0.0)
+                level_at_exit[var][lv] += p
+    # expected bad samples: every visit to a sampling node, weighted by P(bad) there
+    ids, ix, P = extraction._chain(g)
+    start = np.zeros(len(ids))
+    start[0] = 1.0
+    free = [k for k, i in enumerate(ids) if i not in terminal]
+    N = np.linalg.inv(np.eye(len(free)) - P[np.ix_(free, free)])   # expected visits
+    visits = {ids[free[c]]: N[0, c] for c in range(len(free))}
+    bad_samples = 0.0
+    for i, v in visits.items():
+        n = nodes[i]
+        if n["action"] == extraction.RS_SAMPLE:
+            cell = next(f for f in ctrl["node_state"][i] if f.startswith("at("))[4:-1]
+            if cell in g["rock_at"]:
+                bad_samples += v * (1 - _rock_marginals(g, n)[g["rock_at"][cell]])
+    return {"p_exit": round(sum(reach.values()), 6),
+            "level_at_exit": {v: {lv: round(p, 4) for lv, p in sorted(d.items())}
+                              for v, d in sorted(level_at_exit.items())},
+            "good_rocks_left": round(good_left, 4), "bad_samples": round(bad_samples, 4),
+            "steps": round(extraction.first_hit(g, dict.fromkeys(terminal, 1.0))[1], 3)}
+
+
+def exp_sensor_change(name: str = "rocksample-4-4-s1") -> dict:
+    """A maintenance scenario: the RockSample sensor's half-efficiency distance changes
+    from 20 to 10 or 40 and the policy is solved again (policy_graphs/sensor/). For each
+    policy: its landmark graph, what backs its rock order, and the outcomes behind each
+    difference."""
+    paths = {"e20": HERE / "policy_graphs" / f"{name}.json"} | {
+        p.stem.split("-")[-1]: p for p in sorted((HERE / "policy_graphs" / "sensor").glob(f"{name}-e*.json"))
+        if not p.stem.endswith("alphas")}
+    out = {}
+    for key, p in paths.items():
+        g = extraction.load(p)
+        facts = _order_facts(g)
+        summ = _graph_summary(g)
+        out[key] = facts | {"orderings": summ["orderings"], "outcomes": _outcomes(g),
+                            "merges": g.get("merges"), "value_at_b0": g.get("value_at_b0")}
+    return out
 
 
 def exp_monitor() -> dict:
@@ -1053,6 +1209,73 @@ def exp_cegar_region(names=("rocksample-4-4-s5", "rocksample-4-4-s3", "rocksampl
     return rows
 
 
+def exp_region_validation(samples: int = 10_000, bisections: int = 300, seed: int = 2027) -> dict:
+    """Check every RQ5 region proof at priors the prover never ran. For each region of
+    the lazy result files: `samples` uniform random priors (a new seed, so none is the
+    prover's centre or corner) and boundary priors: for up to `bisections` pairs of random
+    priors whose candidate verdicts differ, bisect the segment between them 50 times and
+    keep both ends, which lie within ~1e-15 of a prior where some candidate flips. A proof
+    that fails at any of these priors is unsound. Also counts refuted candidates that hold
+    at all of them (refutations that this sampling would miss)."""
+    import random
+    from policy_landmarks import cegar, symbolic as sy
+    levels = ["neg3", "neg2", "neg1", "unk", "pos1", "pos2", "pos3"]
+    out = {}
+    for fname, relative in (("cegar_region_small_lazy.json", False), ("cegar_region_lazy.json", False),
+                            ("cegar_region_rel_small_lazy.json", True), ("cegar_region_rel_lazy.json", True)):
+        for key, row in json.loads((RESULTS / fname).read_text()).items():
+            name, lo, hi = re.match(r"(\S+) \[(\S+), (\S+)\]", key).groups()
+            lo, hi = float(lo), float(hi)
+            if lo == hi:
+                continue                          # one prior, checked exactly by the prover's run
+            g = extraction.load(HERE / "policy_graphs" / "alphas" / f"{name}.json")
+            m = sy.Model(g, json.loads((HERE / "policy_graphs" / "alphas" / f"{name}.alphas.json").read_text()))
+            k = len(m.vars)
+            span = dict(zip(levels, zip(sy.bin_grid(m, 0).edges[0], sy.bin_grid(m, 0).edges[0][1:])))
+            cands = [(r["var"], [span[lv] for lv in r["levels"]]) for r in row["results"]]
+
+            def verdicts(pr):
+                st, su = cegar.exact_graph(m, pr)
+                return tuple(cegar.exact_landmark(st, su, v, [(a + pr[v], b + pr[v]) for a, b in rr]
+                                                  if relative else rr) for v, rr in cands)
+            rng = random.Random(seed)
+            priors = [[rng.uniform(lo, hi) for _ in range(k)] for _ in range(samples)]
+            seen = [verdicts(pr) for pr in priors]
+            boundary, tried = [], 0
+            idx = list(range(samples))
+            rng.shuffle(idx)
+            for i, j in zip(idx[::2], idx[1::2]):
+                if tried >= bisections:
+                    break
+                if seen[i] == seen[j]:
+                    continue
+                tried += 1
+                a, b, va = priors[i], priors[j], seen[i]
+                for _ in range(50):
+                    mid = [(x + y) / 2 for x, y in zip(a, b)]
+                    if verdicts(mid) == va:
+                        a = mid
+                    else:
+                        b = mid
+                for pr in (a, b):
+                    boundary.append(pr)
+                    seen.append(verdicts(pr))
+            holds_all = [all(s[c] for s in seen) for c in range(len(cands))]
+            proven = [c for c, r in enumerate(row["results"]) if r["proven"] is True]
+            refuted = [c for c, r in enumerate(row["results"]) if r["certified"]]
+            out[key + (" rel" if relative and not key.endswith("rel") else "")] = {
+                "relative": relative, "proofs": len(proven), "random_priors": samples,
+                "boundary_priors": len(boundary), "bisected_pairs": tried,
+                "proofs_failing": [row["results"][c]["candidate"] for c in proven if not holds_all[c]],
+                "refuted_holding_everywhere": sum(holds_all[c] for c in refuted)}
+    rows = list(out.values())
+    out["summary"] = {"regions": len(rows), "proofs": sum(r["proofs"] for r in rows),
+                      "priors": sum(r["random_priors"] + r["boundary_priors"] for r in rows),
+                      "proofs_failing": sum(len(r["proofs_failing"]) for r in rows),
+                      "refuted_holding_everywhere": sum(r["refuted_holding_everywhere"] for r in rows)}
+    return out
+
+
 def exp_mine_sim(episodes: int = 2000, max_steps: int = 1000, seed: int = 7) -> dict:
     """Mine-3x3: simulate the exported alpha-vectors (whose belief graph equals the released
     one: same nodes and edges) with exact Bayes updates, and list the commit actions the
@@ -1103,7 +1326,9 @@ EXPERIMENTS = {"main": exp_main, "exactness": exp_exactness, "ablation": exp_abl
                "induced": exp_induced, "mutation": exp_mutation, "scaling": exp_scaling,
                "extracted": exp_extracted, "exact": exp_exact, "bins": exp_bins,
                "qmdp": exp_qmdp, "pbvi": exp_pbvi, "mutants": exp_mutants, "kept": exp_kept,
-               "large": exp_large, "variants": exp_variants, "monitor": exp_monitor,
+               "large": exp_large, "variants": exp_variants, "order_support": exp_order_support,
+               "region_validation": exp_region_validation, "sensor_change": exp_sensor_change,
+               "monitor": exp_monitor,
                "knowledge": exp_knowledge, "sampling": exp_sampling,
                "symbolic": exp_symbolic, "symbolic_categorical": exp_symbolic_categorical,
                "cegar": exp_cegar, "cegar_region": exp_cegar_region,
