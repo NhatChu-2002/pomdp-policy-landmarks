@@ -43,9 +43,15 @@ def level(p: float, unit: float | None = None, prior: float = 0.5, bins: tuple =
 
 
 def unit_of(g: dict) -> float | None:
-    """Tiger, Sensor: one observation's log-odds, so level k = k net consistent readings."""
+    """Tiger, Sensor: one observation's log-odds, so level k = k net consistent readings.
+    A generic graph may give its own unit."""
     if g["problem"] in ("tiger", "sensor", "probe"):
         return math.log(g["p_correct"] / (1 - g["p_correct"]))
+    if g["problem"] == "generic":
+        unit = g.get("unit")
+        if unit is not None and not unit > 0:
+            raise ValueError(f"unit must be the positive log-odds of one reading, got {unit}")
+        return unit
     return None
 
 
@@ -58,6 +64,8 @@ def load(path: Path) -> dict:
 
 
 def hidden_vars(g: dict) -> list:
+    if g["problem"] == "generic":
+        return list(g["hidden"])
     if g["problem"] == "tiger":
         return ["direction"]                       # pos = tiger left
     if g["problem"] == "sensor":
@@ -75,6 +83,8 @@ def abstract(g: dict, belief: dict, bins: tuple = BINS, eps: float | None = None
     """Abstract facts of a belief. Default: graded evidence levels ev-V(level).
     With `eps`, the knowledge view instead: kn-V(K) if P(V) >= 1 - eps (the policy
     knows V), kn-V(Knot) if P(V) <= eps (it knows not V), else kn-V(U)."""
+    if g["problem"] == "generic":
+        return _abstract_generic(g, belief, bins, eps)
     states = g["states"]
     if all(states[i] == "terminal" for i in belief):
         return frozenset({"terminal"})
@@ -114,11 +124,43 @@ def abstract(g: dict, belief: dict, bins: tuple = BINS, eps: float | None = None
     return frozenset(facts | {f"at(c{xy.replace(',', '-')})" for xy in cells})
 
 
+def _abstract_generic(g: dict, belief: dict, bins: tuple, eps: float | None) -> frozenset:
+    """abstract() for a graph exported by export_landmark_graph (pomdp/extract_policy_graph.jl):
+    g["hidden"] maps each binary hidden variable to the indices of the states where it is
+    true, g["observable"] gives each state's observable label (or null), and
+    g["terminal_states"] lists the terminal states. Levels are relative to the variable's
+    probability at the initial belief (Definition 2), or to 50% for a variable that is
+    certain there (prior 0 or 1, from which relative log-odds would not be finite).
+    Probabilities are taken over the non-terminal states of the belief, which can carry
+    terminal mass when an episode may end unobserved."""
+    terminal = set(g.get("terminal_states", []))
+    if all(i in terminal for i in belief):
+        return frozenset({"terminal"})
+    if "_true" not in g:                          # cache: state index sets and priors
+        g["_true"] = {v: set(ix) for v, ix in g["hidden"].items()}
+        b0 = {i: p for i, p in _belief(g["nodes"][0]).items() if i not in terminal}
+        z0 = sum(b0.values())
+        g["_prior"] = {v: (lambda q: q if 1e-6 < q < 1 - 1e-6 else 0.5)(
+            sum(p for i, p in b0.items() if i in ix) / z0) for v, ix in g["_true"].items()}
+    live = {i: p for i, p in belief.items() if i not in terminal}
+    z = sum(live.values())
+    marg = {v: sum(p for i, p in live.items() if i in ix) / z for v, ix in g["_true"].items()}
+    labels = {g["observable"][i] for i in belief if i not in terminal and g["observable"][i] is not None}
+    assert len(labels) <= 1, f"the observable part must be known in every belief, got {labels}"
+    if eps is not None:
+        facts = {f"kn-{v}({'K' if marg[v] >= 1 - eps else 'Knot' if marg[v] <= eps else 'U'})"
+                 for v in marg}
+    else:
+        unit = unit_of(g)
+        facts = {f"ev-{v}({level(marg[v], unit, g['_prior'][v], bins)})" for v in marg}
+    return frozenset(facts | {f"obs({_san(x)})" for x in labels})
+
+
 def controller(g: dict, bins: tuple = BINS, eps: float | None = None) -> dict:
     """Quotient of the policy graph under the abstraction."""
     nodes = {n["id"]: n for n in g["nodes"]}
     state = {i: abstract(g, _belief(n), bins, eps) for i, n in nodes.items()}
-    edges = set()
+    edges, node_effects = set(), {}
     for e in g["edges"]:
         src, a = state[e["from"]], nodes[e["from"]]["action"]
         effect = set()
@@ -126,9 +168,12 @@ def controller(g: dict, bins: tuple = BINS, eps: float | None = None) -> dict:
             cell = next(f for f in src if f.startswith("at("))[4:-1]
             if cell in g["rock_at"]:             # sampling an empty cell only costs reward
                 effect.add(f"sampled({g['rock_at'][cell]})")
+        if effect:                                # the node's action has it on every edge
+            node_effects[e["from"]] = frozenset(effect)
         edges.add((src, a, e["obs"], state[e["to"]], frozenset(effect)))
     commits = {(state[i], n["action"]) for i, n in nodes.items() if n["kind"] == "commit_end"}
     return {"init": state[0], "edges": edges, "commits": commits, "node_state": state,
+            "node_effects": node_effects,
             "policy_nodes": len(nodes), "policy_edges": len(g["edges"]),
             "controller_states": len(set(state.values()))}
 
