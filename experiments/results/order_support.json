@@ -3588,7 +3588,8 @@
         "ev-rock5(neg2) | ev-rock5(pos2)",
         "ev-rock6(neg2) | ev-rock6(neg3)",
         "ev-rock7(neg3)",
-        "ev-rock9(neg3)"
+        "ev-rock9(neg3)",
+        "sampled(rock10) | sampled(rock11)"
       ],
       "value": 38.314,
       "nodes": 129

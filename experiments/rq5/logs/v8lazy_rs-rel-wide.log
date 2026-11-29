@@ -1,0 +1,3 @@
+rocksample-4-4-s5 [-1.5, 1.5] rel {'proven': 12, 'proven_minimal': 4, 'refuted_certified': 32, 'undecided': 0, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 12, 'box_tests': 6166, 'seconds': 12.7}
+rocksample-4-4-s3 [-1.5, 1.5] rel {'proven': 2, 'proven_minimal': 2, 'refuted_certified': 40, 'undecided': 2, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 2, 'box_tests': 284542, 'seconds': 387.1}
+rocksample-4-4-s1 [-1.5, 1.5] rel {'proven': 1, 'proven_minimal': 1, 'refuted_certified': 40, 'undecided': 3, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 1, 'box_tests': 263166, 'seconds': 392.2}

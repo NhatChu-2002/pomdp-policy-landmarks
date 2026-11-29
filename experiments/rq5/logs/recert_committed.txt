@@ -1,0 +1,11 @@
+# 2026-11-28: re-certification of every refutation in the committed lazy result files with the fixed check, policy_landmarks at 5ed5fe2, unmodified (cegar.py differs from dea747c only in returning the final grid). 1,882 of 1,882.
+$ python experiments/rq5/rq5_lazy_recertify.py experiments/results/cegar_region_small_lazy.json 
+cegar_region_small_lazy.json re-certified 536 failed 0
+$ python experiments/rq5/rq5_lazy_recertify.py experiments/results/cegar_region_lazy.json 
+cegar_region_lazy.json re-certified 440 failed 0
+$ python experiments/rq5/rq5_lazy_recertify.py experiments/results/cegar_region_rel_small_lazy.json relative
+cegar_region_rel_small_lazy.json re-certified 525 failed 0
+$ python experiments/rq5/rq5_lazy_recertify.py experiments/results/cegar_region_rel_lazy.json relative
+cegar_region_rel_lazy.json re-certified 316 failed 0
+$ python experiments/rq5/rq5_lazy_recertify.py experiments/results/cegar_region_rs57_lazy.json absolute mid
+cegar_region_rs57_lazy.json re-certified 65 failed 0

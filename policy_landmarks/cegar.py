@@ -355,7 +355,8 @@ def exact_graph(model, lam0, max_nodes: int = 200_000):
     """The policy's reachable belief graph from the product prior lam0 (log-odds per
     variable), following the alpha-vector argmax exactly as replay does. Returns
     (start, succ) with succ[node] = successor nodes or "end"; nodes are (pos, lam) with
-    lam rounded to 1e-12 so equal beliefs merge (as the Julia policy graphs do)."""
+    lam rounded to 12 decimals after each update so equal beliefs merge (the validation's
+    own rule; the Julia graphs instead merge beliefs whose probabilities agree to 9 digits)."""
     start = (model.start(), tuple(lam0))
     succ, todo = {}, [start]
     while todo:

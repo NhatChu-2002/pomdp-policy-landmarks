@@ -790,14 +790,16 @@
         "depth": 6,
         "original_action": "7",
         "new_action": "6",
-        "category": "end",
+        "category": "lm",
         "p_terminate": 0.75,
         "graph_changed": true,
         "value_change": -1.675,
         "terminates": true,
         "landmarks_lost": [],
-        "landmarks_gained": [],
-        "orderings_changed": false,
+        "landmarks_gained": [
+          "sampled(rock2) | sampled(rock4)"
+        ],
+        "orderings_changed": true,
         "p_end_within_100": 0.75,
         "support_changed": true,
         "sure_states_changed": false
@@ -920,15 +922,15 @@
       }
     ],
     "summary": {
-      "lm": 6,
-      "end": 3,
+      "lm": 7,
+      "end": 2,
       "cost": 3,
       "same": 0,
       "error": 0
     },
     "support_changed": 12,
     "sure_states_changed": 5,
-    "lm_and_some_runs_never_end": 3
+    "lm_and_some_runs_never_end": 4
   },
   "rocksample-5-5-s1": {
     "base": {
@@ -1132,7 +1134,7 @@
         "category": "lm",
         "p_terminate": 0.5,
         "graph_changed": true,
-        "value_change": -117.211,
+        "value_change": -22.211,
         "terminates": true,
         "landmarks_lost": [
           "ev-rock4(neg2) | ev-rock4(neg3)",
@@ -1225,29 +1227,31 @@
         "depth": 5,
         "original_action": "2",
         "new_action": "1",
-        "category": "end",
+        "category": "lm",
         "p_terminate": 0.875,
         "graph_changed": true,
-        "value_change": -21.44,
+        "value_change": -2.095,
         "terminates": true,
         "landmarks_lost": [],
-        "landmarks_gained": [],
-        "orderings_changed": false,
+        "landmarks_gained": [
+          "sampled(rock2) | sampled(rock4) | sampled(rock5)"
+        ],
+        "orderings_changed": true,
         "p_end_within_100": 0.875,
         "support_changed": true,
         "sure_states_changed": false
       }
     ],
     "summary": {
-      "lm": 8,
-      "end": 3,
+      "lm": 9,
+      "end": 2,
       "cost": 1,
       "same": 0,
       "error": 0
     },
     "support_changed": 12,
     "sure_states_changed": 2,
-    "lm_and_some_runs_never_end": 4
+    "lm_and_some_runs_never_end": 5
   },
   "sensor-0.85": {
     "base": {

@@ -1,0 +1,1 @@
+rocksample-5-7-s1 [0.0, 0.0] {'proven': 12, 'proven_minimal': 10, 'refuted_certified': 65, 'undecided': 0, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 12, 'box_tests': 11199, 'seconds': 318.4}

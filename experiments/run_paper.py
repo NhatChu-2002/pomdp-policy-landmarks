@@ -437,7 +437,7 @@ def interpretable(lm: str) -> bool:
     facts = lm.split(" | ")
     if len(facts) == 1:
         return True
-    if all(f.startswith("chose(") for f in facts):
+    if all(f.startswith(("chose(", "sampled(")) for f in facts):
         return True
     if all(f.startswith("ev-") for f in facts):
         levels = [f.split("(")[1][:-1] for f in facts]
@@ -943,6 +943,14 @@ def _p_before(g: dict, ctrl: dict, first: frozenset, second: frozenset) -> float
     return p / p_term if p_term > 0 else 0.0
 
 
+def _reorders(g: dict, ctrl: dict, first: frozenset, second: frozenset) -> dict | None:
+    """Fixed witness: P(`first` strictly first | the run ends) and P(`second` strictly first
+    | the run ends) on this policy, if it reaches `second` strictly first on some ending runs
+    (else a share of `first` below 1 means only runs that reach neither or both at once)."""
+    v, w = _p_before(g, ctrl, first, second), _p_before(g, ctrl, second, first)
+    return {"v_first": round(v, 4), "w_first": round(w, 4)} if v < 1 - 1e-9 and w > 1e-9 else None
+
+
 def _terminal_levels(ctrl: dict) -> dict:
     """{variable: its terminal landmark as a set of facts}."""
     return {next(iter(k))[len("Atom ev-"):].split("(")[0]: frozenset(f[5:] for f in k)
@@ -956,7 +964,12 @@ def exp_difference_outcomes() -> dict:
     evidence levels, termination), the probability mass behind it (the share of ending
     runs on which the second policy breaks the first one's ordering, or misses its
     landmark), and the expected outcomes of both (exit evidence, bad samples, good rocks
-    left, steps; for mutants the value and the termination probability)."""
+    left, steps; for mutants the value and the termination probability). Fixed witness: for
+    each ordering only one policy guarantees, the shares of the other's ending runs that reach
+    the first policy's own resolving facts strictly in that order and strictly in the other
+    order; a pair where the other order has positive share for some ordering reorders the same
+    evidence events (order_differs_same_events, both shares stored), else the other policy
+    only resolves a rock at another evidence level."""
     out = {"pairs": [], "mutants": []}
     support = json.loads((RESULTS / "order_support.json").read_text())
     for base in sorted((HERE / "policy_graphs").glob("rocksample-[45]-*.json")):
@@ -974,10 +987,16 @@ def exp_difference_outcomes() -> dict:
             a, b = p["a"], p["b"]
             la, lb = set(info["policies"][a]["landmarks"]), set(info["policies"][b]["landmarks"])
             ta, tb = _terminal_levels(ctrls[a]), _terminal_levels(ctrls[b])
-            mass = {}
+            mass, same_events, same_res = {}, {}, []
             for x, y, only in ((a, b, p["only_a"]), (b, a, p["only_b"])):
                 for v, w in only:                 # x resolves v before w on every run; y does not
                     mass[f"{y}: {v} before {w}"] = round(_p_before(graphs[y], ctrls[y], res[y][v], res[y][w]), 4)
+                    # fixed witness: x's own resolving facts in y; y reorders the same evidence
+                    # events if it reaches w's strictly first on some ending runs
+                    if (fw := _reorders(graphs[y], ctrls[y], res[x][v], res[x][w])):
+                        same_events[f"{y}: {v} before {w}"] = fw
+                    if res[a][v] == res[b][v] and res[a][w] == res[b][w]:
+                        same_res.append(f"{x}: {v} before {w}")
             for x, y, lost in ((a, b, la - lb), (b, a, lb - la)):
                 for lm in sorted(lost):
                     if lm.startswith("at("):      # a cell the other policy may skip
@@ -985,7 +1004,7 @@ def exp_difference_outcomes() -> dict:
                         mass[f"{y}: {lm}"] = round(extraction.landmark_timeline(
                             graphs[y], ctrls[y], facts)["p_reach"], 4)
             diff = la ^ lb
-            kinds = sorted({"order"} if p["backed_differs"] else set()
+            kinds = sorted(({"order"} if p["backed_differs"] else set())
                            | ({"route"} if any(d.startswith("at(") for d in diff) else set())
                            | ({"stop evidence"} if ta != tb else set())
                            | ({"other evidence"} if any(d.startswith("ev-") for d in diff) and ta == tb else set()))
@@ -994,7 +1013,8 @@ def exp_difference_outcomes() -> dict:
             oa, ob = outc[a], outc[b]
             out["pairs"].append({
                 "map": base.stem, "a": a, "b": b, "value_gap_pct": p["value_gap_pct"], "kinds": kinds,
-                "mass": mass,
+                "mass": mass, "order_differs": p["order_differs"], "reversed": p["reversed"],
+                "order_differs_same_events": same_events, "same_resolving_facts": same_res,
                 "good_left": [oa["good_rocks_left"], ob["good_rocks_left"]],
                 "bad_samples": [oa["bad_samples"], ob["bad_samples"]],
                 "steps": [oa["steps"], ob["steps"]],
@@ -1022,8 +1042,12 @@ def exp_difference_outcomes() -> dict:
                                    "p_terminate": p_term, "lost_missed_by": miss,
                                    "gained": m["landmarks_gained"]})
     pairs, muts = out["pairs"], out["mutants"]
+    od = [p for p in pairs if p["order_differs"]]
+    names = lambda key: [f"{p['map']}: {p['a']} vs {p['b']}" for p in od if p[key]]  # noqa: E731
     out["summary"] = {
         "pairs": len(pairs),
+        "order_differs": {"pairs": len(od), "same_events": names("order_differs_same_events"),
+                          "reversed": names("reversed"), "same_resolving_facts": names("same_resolving_facts")},
         "by_kind": {k: sum(k in p["kinds"] for p in pairs)
                     for k in ("order", "route", "stop evidence", "other evidence")},
         "exit_levels_differ": sum(p["exit_levels_differ"] for p in pairs),
@@ -1577,6 +1601,196 @@ def exp_mine_sim(episodes: int = 2000, max_steps: int = 1000, seed: int = 7) -> 
             "commits": commits, "unended_believing_above_0.9999": sure_probe / episodes}
 
 
+def exp_graph_stats() -> dict:
+    """Per-graph exactness and cost facts (review items REV-22, REV-11, B6, G5), from files
+    already on disk: injectivity under the abstraction; the lossy merges the exporter logged
+    (null: exported before merges were logged); the largest probability mass missing from
+    an inner node's out-edges (observations skipped below 1e-12 plus float rounding); the
+    skipped observations of positive probability as the exporter records them (count, total
+    and largest probability; null: exported before they were recorded, which includes every
+    archived graph); the belief-graph enumeration time of the
+    timing re-solves (policy_graphs/timing/), flagged by whether the re-solve gave the
+    released graph; and Table 1's landmark extraction times (kept.json, exact.json, large.json)."""
+    pg = HERE / "policy_graphs"
+    kept, exact, large = (json.loads((RESULTS / f"{n}.json").read_text()) for n in ("kept", "exact", "large"))
+    enum = {}
+    for log, name in {"rs55": "rocksample-5-5-s1", "rs78": "rocksample-7-8-s1", "rs88": "large/rocksample-8-8-s1",
+                      "rs1111": "large/rocksample-11-11-s1", "tag": "large/tag"}.items():
+        t, r = extraction.load(pg / "timing" / f"{Path(name).name}.json"), extraction.load(pg / f"{name}.json")
+        enum[name] = {"seconds": float(re.search(r"enumerate=([\d.]+)s", (pg / "timing" / f"{log}.log").read_text())[1]),
+                      "nodes": len(t["nodes"]), "same_graph": (t["nodes"], t["edges"]) == (r["nodes"], r["edges"])}
+    groups = ("", "large", "variants", "sensor", "qmdp", "pbvi", "mutants")
+    rows = {}
+    for group in groups:
+        for path in sorted((pg / group).glob("*.json")):
+            g = extraction.load(path)
+            if "error" in g or path.name.endswith(".alphas.json"):
+                continue
+            name = f"{group}/{path.stem}" if group else path.stem
+            ctrl = extraction.controller(g)
+            out: dict = {}
+            for e in g["edges"]:
+                out.setdefault(e["from"], []).append(e["p"])
+            deficit = max((abs(1 - math.fsum(out.get(n["id"], []))) for n in g["nodes"] if n["kind"] == "inner"),
+                          default=0.0)
+            merges = g.get("merges") or {}
+            times = kept.get(path.stem, {}) if not group else large.get(path.stem, {}) if group == "large" else {}
+            rows[name] = {
+                "nodes": ctrl["policy_nodes"], "abstract_states": ctrl["controller_states"],
+                "injective": ctrl["controller_states"] == ctrl["policy_nodes"],
+                "lossy_merges": merges.get("lossy"), "lossy_self_loops": merges.get("lossy_self_loops"),
+                "max_merge_diff": merges.get("max_diff"),
+                "out_mass_deficit": float(f"{deficit:.2g}"),
+                "skipped_observations": g.get("skipped"),
+                "enumeration": enum.get(name),
+                "extraction_kept_s": times.get("exact_kept_s"),
+                "extraction_all_s": None if group else exact[path.stem]["exact_s"],
+                "rhw_ms": times.get("rhw_ms")}
+    summary = {}
+    for group in groups:
+        rs = {k: v for k, v in rows.items() if (k.split("/")[0] if "/" in k else "") == group}
+        summary[group or "main"] = {
+            "graphs": len(rs), "not_injective": sorted(k for k, v in rs.items() if not v["injective"]),
+            "lossy_merges_logged": sum(v["lossy_merges"] or 0 for v in rs.values()),
+            "merges_not_logged": sorted(k for k, v in rs.items() if v["lossy_merges"] is None),
+            "max_out_mass_deficit": max(v["out_mass_deficit"] for v in rs.values())}
+    return {"summary": summary, "graphs": rows}
+
+
+def _exporter_model(g: dict):
+    """trans(s, a) -> [(s', p)] and obs(a, s') -> {o: p} over the indices of g["states"], for
+    the actions inner nodes take, as pomdp/extract_policy_graph.jl defines them (RockSample:
+    RockSample.jl; Tiger, Sensor and Channel/Mine inner nodes only listen, read or probe)."""
+    S, pr, pc = g["states"], g["problem"], g.get("p_correct")
+    ix = {s: i for i, s in enumerate(S)}
+    if pr in ("tiger", "sensor", "probe"):
+        def obs(a, sp):
+            yes, no, true = (("left", "right", S[sp] == "left") if pr == "tiger" else
+                             (f"{a[-1]}-agree", f"{a[-1]}-disagree", f"{a[-1]}-ok" in S[sp]) if pr == "sensor"
+                             else (f"hit-{a[6:]}", f"miss-{a[6:]}", S[sp] == a[6:]))
+            return {yes: pc if true else 1 - pc, no: 1 - pc if true else pc}
+        return (lambda s, a: [(s, 1.0)]), obs
+    if pr == "rocksample":
+        n, eff = g["n"], g.get("efficiency", 20.0)
+        rock = {int(r[4:]): tuple(map(int, xy.split("-"))) for xy, r in g["rock_at"].items()}
+        at = {xy: r for r, xy in rock.items()}
+
+        def parse(s):
+            xy, bits = S[s].split("|")
+            return tuple(map(int, xy.split(","))), bits
+
+        def trans(s, a):                          # 1 samples, 2-5 move N E S W, 6+ check a rock
+            (x, y), bits = parse(s)
+            if a == "1" and (x, y) in at:
+                bits = bits[:at[x, y] - 1] + "0" + bits[at[x, y]:]
+            dx, dy = {"2": (0, 1), "3": (1, 0), "4": (0, -1), "5": (-1, 0)}.get(a, (0, 0))
+            if x + dx > n:                        # exit to the east
+                return [(ix["terminal"], 1.0)]
+            return [(ix[f"{max(x + dx, 1)},{min(max(y + dy, 1), n)}|{bits}"], 1.0)]
+
+        def obs(a, sp):
+            if int(a) <= 5 or S[sp] == "terminal":
+                return {"3": 1.0}
+            r = int(a) - 5
+            (x, y), bits = parse(sp)
+            e = 0.5 * (1 + math.exp(-math.hypot(x - rock[r][0], y - rock[r][1]) * math.log(2) / eff))
+            return {"1": e, "2": 1 - e} if bits[r - 1] == "1" else {"1": 1 - e, "2": e}
+        return trans, obs
+    assert pr == "tag", pr
+    cells = {(x, y) for y in (1, 2) for x in range(1, 11)} | {(x, y) for y in (3, 4, 5) for x in (6, 7, 8)}
+    dirs = {"north": (0, 1), "south": (0, -1), "east": (1, 0), "west": (-1, 0)}
+    move = lambda c, d: (c[0] + d[0], c[1] + d[1]) if (c[0] + d[0], c[1] + d[1]) in cells else c  # noqa: E731
+    dist = lambda u, v: abs(u[0] - v[0]) + abs(u[1] - v[1])                                    # noqa: E731
+
+    def parse(s):
+        r, o = S[s].split("|")
+        return tuple(map(int, r.split(","))), tuple(map(int, o.split(",")))
+
+    def trans(s, a):                              # the opponent moves away w.p. 0.8, else stays
+        r, o = parse(s)
+        if a == "tag" and r == o:
+            return [(ix["terminal"], 1.0)]
+        r2 = r if a == "tag" else move(r, dirs[a])
+        away = list(dict.fromkeys(move(o, d) for d in dirs.values() if dist(move(o, d), r) > dist(o, r)))
+        moves = [(m, 0.8 / len(away)) for m in away] + [(o, 0.2)] if away else [(o, 1.0)]
+        return [(ix[f"{r2[0]},{r2[1]}|{m[0]},{m[1]}"], p) for m, p in moves]
+
+    def obs(a, sp):
+        if S[sp] == "terminal":
+            return {"(0, 0, 0)": 1.0}
+        r, o = parse(sp)
+        return {f"({r[0]}, {r[1]}, {int(r == o)})": 1.0}
+    return trans, obs
+
+
+def _skip_scan(g: dict) -> dict:
+    """One graph of exp_skip_check: each inner node's belief is recomputed in float64 along
+    the edge that created its node (from b0, uniform over its support in every model) and its
+    action replayed through the exporter's model. An observation is possible if some state of
+    the stored belief's support (the exporter's b > 0) gives it positive probability; a
+    possible observation with no out-edge was skipped (the exporter drops those below 1e-12)."""
+    trans, obs = _exporter_model(g)
+    out: dict = {}
+    for e in g["edges"]:
+        out.setdefault(e["from"], {})[e["obs"]] = e
+    root = extraction._belief(g["nodes"][0])
+    rep = {g["nodes"][0]["id"]: dict.fromkeys(root, 1 / len(root))}
+    r = {"inner_nodes": 0, "skipped": 0, "skipped_max_p": 0.0, "impossible_edges": 0,
+         "max_edge_p_diff": 0.0, "min_edge_p": 1.0}
+    for node in g["nodes"]:                       # in BFS order: creating edges come first
+        if node["kind"] != "inner":
+            continue
+        r["inner_nodes"] += 1
+        stored, a = extraction._belief(node), node["action"]
+        b = rep.get(node["id"], stored)
+        post, possible = {}, set()
+        for s in stored:
+            if g["states"][s] in ("terminal", "done"):           # as the exporter's obs_prob
+                continue
+            for sp, t in trans(s, a):
+                for o, q in obs(a, sp).items():
+                    if t * q > 0:
+                        possible.add(o)
+                        m = post.setdefault(o, {})
+                        m[sp] = m.get(sp, 0.0) + b.get(s, 0.0) * t * q
+        p = {o: math.fsum(m.values()) for o, m in post.items()}
+        edges = out.get(node["id"], {})
+        for o, e in edges.items():
+            r["impossible_edges"] += o not in possible
+            r["max_edge_p_diff"] = max(r["max_edge_p_diff"], abs(e["p"] - p.get(o, 0.0)))
+            r["min_edge_p"] = min(r["min_edge_p"], e["p"])
+            if e["to"] not in rep and p.get(o):
+                rep[e["to"]] = {s: v / p[o] for s, v in post[o].items()}
+        for o in possible - edges.keys():
+            r["skipped"] += 1
+            r["skipped_max_p"] = max(r["skipped_max_p"], p.get(o, 0.0))
+    return r
+
+
+def exp_skip_check() -> dict:
+    """Skipped observations in the archived graphs (_skip_scan). Per set and in total: inner
+    nodes, skipped observations (with the graphs that have one and the largest recomputed
+    probability among them), edges on impossible observations, the largest |stored -
+    recomputed| edge probability, and the smallest edge probability (with its graph)."""
+    sets = {}
+    for group in ("", "large", "variants", "sensor", "qmdp", "pbvi", "mutants", "mid"):
+        scans = {}
+        for path in sorted((HERE / "policy_graphs" / group).glob("*.json")):
+            g = extraction.load(path)
+            if "error" not in g and not path.name.endswith(".alphas.json"):
+                scans[f"{group}/{path.stem}" if group else path.stem] = _skip_scan(g)
+        sets[group or "main"] = scans
+    rows = {}
+    for name, scans in [("total", {k: v for x in sets.values() for k, v in x.items()}), *sets.items()]:
+        low = min(scans, key=lambda k: scans[k]["min_edge_p"])
+        rows[name] = {"graphs": len(scans),
+                      **{k: sum(x[k] for x in scans.values()) for k in ("inner_nodes", "skipped", "impossible_edges")},
+                      "graphs_with_skipped": sorted(k for k, x in scans.items() if x["skipped"]),
+                      **{k: max(x[k] for x in scans.values()) for k in ("skipped_max_p", "max_edge_p_diff")},
+                      "min_edge_p": scans[low]["min_edge_p"], "min_edge_p_graph": low}
+    return {"total": rows.pop("total"), "sets": rows}
+
+
 EXPERIMENTS = {"main": exp_main, "exactness": exp_exactness, "ablation": exp_ablation,
                "induced": exp_induced, "mutation": exp_mutation, "scaling": exp_scaling,
                "extracted": exp_extracted, "exact": exp_exact, "bins": exp_bins,
@@ -1589,7 +1803,7 @@ EXPERIMENTS = {"main": exp_main, "exactness": exp_exactness, "ablation": exp_abl
                "knowledge": exp_knowledge, "sampling": exp_sampling,
                "symbolic": exp_symbolic, "symbolic_categorical": exp_symbolic_categorical,
                "cegar": exp_cegar, "cegar_region": exp_cegar_region,
-               "mine_sim": exp_mine_sim}
+               "mine_sim": exp_mine_sim, "graph_stats": exp_graph_stats, "skip_check": exp_skip_check}
 
 
 def main(argv: list) -> int:

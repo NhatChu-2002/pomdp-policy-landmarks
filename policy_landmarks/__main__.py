@@ -106,13 +106,20 @@ def main(argv=None) -> int:
     return 0
 
 
+STEP_RULE = "step of the node where it holds; chose and done: the node that commits or ends; sampled: one step after sampling"
+
+
 def _graph_or_diff(args) -> int:
     from . import extraction, report
     bins = tuple(float(x) for x in args.bins.split(","))
     if args.cmd == "diff":
         res = report.diff(extraction.load(args.first), extraction.load(args.second), bins, args.knowledge)
         print(f"termination probability: {res['p_terminate'][0]} -> {res['p_terminate'][1]}")
-        print("\nShared landmarks (expected step of first reaching them: first -> second)")
+        for which, ws in zip(("first", "second"), res["warnings"]):
+            for w in ws:
+                print(f"WARNING ({which} policy): {w}")
+        print(f"\nShared landmarks (expected step at which each first holds, over the runs that end: "
+              f"first -> second; {STEP_RULE})")
         for x in res["shared"]:
             s1, s2 = x["expected_steps"]
             print(f"  {x['landmark']}   [{s1} -> {s2}]")
@@ -122,10 +129,10 @@ def _graph_or_diff(args) -> int:
         print("\nLandmarks only of the second policy (share of the first's ending runs that reach it)")
         for x in res["only_second"]:
             print(f"  {x['landmark']}   [{x['first_reaches_on']}]")
-        print("\nOrderings only of the first policy")
+        print("\nNatural orderings between shared landmarks that only the first policy guarantees")
         for o in res["orderings_only_first"]:
             print("  " + o)
-        print("\nOrderings only of the second policy")
+        print("\nNatural orderings between shared landmarks that only the second policy guarantees")
         for o in res["orderings_only_second"]:
             print("  " + o)
     else:
@@ -133,9 +140,11 @@ def _graph_or_diff(args) -> int:
         print(f"{res['nodes']} belief nodes, {res['abstract_states']} abstract states "
               f"({'injective' if res['injective'] else 'NOT injective: landmarks are sound, not exact'}), "
               f"lossy merges: {res['lossy_merges']}, P(a run ends) = {res['p_terminate']}")
+        for w in res["warnings"]:
+            print("WARNING: " + w)
         if res.get("note"):
             print(res["note"])
-        print("\nLandmarks, by expected step of first reaching them (on runs that end)")
+        print(f"\nLandmarks, by expected step at which each first holds, over the runs that end\n({STEP_RULE})")
         for r in res["landmarks"]:
             t = "  -" if r["expected_steps"] is None else f"{r['expected_steps']:5.1f}"
             print(f"  {t}  {r['landmark']}")

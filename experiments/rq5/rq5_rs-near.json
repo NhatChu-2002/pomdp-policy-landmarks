@@ -1,0 +1,1 @@
+{"relative": false, "search": "lazy_greedy([ff()])", "recheck": true, "jobs": 4, "segments": [[["rocksample-4-4-s5", "rocksample-4-4-s3", "rocksample-4-4-s1"], [[0.0, 0.0], [-0.5, 0.5]], null]], "tag": "rs-near"}

@@ -13,9 +13,9 @@
     "exact_value": 38.314,
     "p_terminate": 1.0,
     "expected_steps": 35.5,
-    "landmarks": 28,
+    "landmarks": 29,
     "rhw": 26,
-    "diagram_edges": 32,
+    "diagram_edges": 33,
     "cross_variable": 210,
     "resolution_order": [
       "rock7",
@@ -28,9 +28,9 @@
       "rock11"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.075,
-    "rhw_ms": 1.375,
-    "rhw_wall_s": 0.5
+    "exact_kept_s": 0.098,
+    "rhw_ms": 1.272,
+    "rhw_wall_s": 0.38
   },
   "rocksample-8-8-s1": {
     "states": 16385,
@@ -60,15 +60,15 @@
       "rock8"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.969,
-    "rhw_ms": 3.017,
-    "rhw_wall_s": 0.68
+    "exact_kept_s": 0.992,
+    "rhw_ms": 2.877,
+    "rhw_wall_s": 0.5
   },
   "tag": {
     "states": 842,
     "solve_s": 601.8,
     "policy_nodes": 237,
-    "controller_states": 209,
+    "controller_states": 205,
     "merges": {
       "lossy": 1,
       "lossy_self_loops": 0,
@@ -78,9 +78,9 @@
     "exact_value": -11.129,
     "p_terminate": 0.81906,
     "expected_steps": 25.52,
-    "landmarks": 49,
+    "landmarks": 50,
     "rhw": 23,
-    "diagram_edges": 48,
+    "diagram_edges": 49,
     "cross_variable": 0,
     "resolution_order": [
       "opp2-1",
@@ -113,8 +113,8 @@
       "opp4-1"
     ],
     "truncated_groups": [],
-    "exact_kept_s": 0.04,
-    "rhw_ms": 20.738,
-    "rhw_wall_s": 1.11
+    "exact_kept_s": 0.034,
+    "rhw_ms": 20.688,
+    "rhw_wall_s": 0.88
   }
 }
