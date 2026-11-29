@@ -11,7 +11,11 @@
 # policy's action and branch on every observation with nonzero probability.
 # Beliefs are merged when equal up to 1e-9. The output lists every reachable
 # belief node (belief vector, action) and every edge (observation, probability),
-# so the graph contains exactly the policy's executions with positive probability.
+# so the graph contains exactly the policy's executions with positive probability,
+# except observations of probability below 1e-12, which get no edge. Those with positive
+# probability are recorded as "skipped": {"count", "mass" (their sum over nodes, each
+# conditional on its node), "max" (the largest)}; landmarks then hold only on the runs
+# that take no skipped observation.
 #
 # Environment:
 #   SOLVER=sarsop (default) | qmdp | pbvi (PBVI_ITERS, default 10)   recorded as "solver" in the JSON.
@@ -227,6 +231,9 @@ function policy_graph(m, policy, ends)
     # by more than 1e-12 (floating-point noise). They can create loops that the exact
     # belief process does not have, so every graph reports them.
     lossy, lossy_self, max_diff = 0, 0, 0.0
+    # Skipped observations: positive probability below 1e-12 at a node, so no edge; their
+    # runs are not in the graph. mass sums them over nodes (each given its node is reached).
+    skipped, skipped_mass, skipped_max = 0, 0.0, 0.0
     i = 0
     while i < length(beliefs)
         i += 1
@@ -242,7 +249,12 @@ function policy_graph(m, policy, ends)
         push!(kinds, "inner")
         for o in O
             p = obs_prob(m, b, a, o, S)
-            p < 1e-12 && continue
+            if p < 1e-12
+                if p > 0
+                    skipped += 1; skipped_mass += p; skipped_max = max(skipped_max, p)
+                end
+                continue
+            end
             bp = update(up, b, a, o)
             kb = key(bp)
             if !haskey(ids, kb)
@@ -257,7 +269,7 @@ function policy_graph(m, policy, ends)
             push!(edges, (i - 1, o, ids[kb], p))
         end
     end
-    (; beliefs, depth, acts, kinds, edges, lossy, lossy_self, max_diff)
+    (; beliefs, depth, acts, kinds, edges, lossy, lossy_self, max_diff, skipped, skipped_mass, skipped_max)
 end
 
 # `extra` is "" or extra top-level JSON members (without trailing comma).
@@ -280,6 +292,8 @@ function write_graph(out, m, desc, meta, extra, solve_s, policy, g)
         isempty(extra) || println(io, extra, ",")
         println(io, "\"merges\": {\"lossy\": ", g.lossy, ", \"lossy_self_loops\": ", g.lossy_self,
                 ", \"max_diff\": ", g.max_diff, "},")
+        println(io, "\"skipped\": {\"count\": ", g.skipped, ", \"mass\": ", g.skipped_mass,
+                ", \"max\": ", g.skipped_max, "},")
         println(io, "\"solve_seconds\": ", solve_s, ",")
         println(io, "\"value_at_b0\": ", value_json(policy, g.beliefs[1]), ",")
         println(io, "\"states\": [", join(q.(desc.(S)), ","), "],")

@@ -801,3 +801,173 @@ def test_review_v1_findings_stay_fixed(tmp_path=None):
                       (F({"at"}), "exit", "o", F({"terminal"}), F()),
                       (F({"at(c1)"}), "exit", "o", F({"terminal"}), F())}}
     assert set(passes.landmarks(StateGraph(bare))) == set(StateGraph(bare).landmarks())
+
+
+def test_sarsop_gaps_pair_each_policy_with_the_run_that_wrote_it():
+    """Audit A1: each released policy file is matched to exactly one run of its producing
+    log (lower bound, node count and solve time), not to a later or earlier run."""
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import sarsop_gaps
+    gaps = sarsop_gaps.gaps()
+    assert gaps["mine-9-0.85.json"]["gap"] == 10.393                 # not batch-probe's 11.05
+    assert gaps["rocksample-4-4-s2.json"]["gap"] <= 1e-3             # this run converged (not 0.16)
+    assert all("timing" not in v["log"] and "probe" not in v["log"] for v in gaps.values())
+    assert gaps["mid/rocksample-5-7-s1.json"]["gap"] == 5.223        # RQ5's RS(5,7), from mid/
+    assert all("\\" not in k + v["log"] for k, v in gaps.items())     # same keys on every OS
+
+
+def test_tag_levels_are_relative_to_the_initial_belief():
+    """Audit A2: Definition 2 takes each variable's prior from b0 (here 1/2, not 1/len(vars)),
+    with 50% for a variable that is certain at b0 (the robot's start cell in Tag)."""
+    from policy_landmarks import extraction
+    F = frozenset
+    g = {"problem": "tag", "states": ["1,1|1,1", "1,1|2,1", "1,1|3,1", "terminal"],
+         "nodes": [{"id": 0, "kind": "inner", "action": "east", "belief": "1:0.5 2:0.5"}]}
+    assert extraction.abstract(g, {0: 0.5, 1: 0.25, 2: 0.25}) == F(
+        {"ev-opp1-1(unk)", "ev-opp2-1(neg1)", "ev-opp3-1(neg1)", "at(c1-1)"})
+    tag = extraction.load(ROOT / "experiments/policy_graphs/large/tag.json")
+    assert extraction.controller(tag)["controller_states"] == 205
+
+
+def test_sampling_an_empty_cell_earns_nothing():
+    """Audit A3: RockSample.jl rewards a sample only at a rock (else the step penalty, 0)."""
+    from policy_landmarks import extraction
+    g = {"problem": "rocksample", "states": ["1,1|1", "1,1|0"], "rock_at": {"2-1": "rock1"}}
+    node = {"action": extraction.RS_SAMPLE, "belief": "0:0.5 1:0.5"}
+    assert extraction._reward(g, node) == 0.0
+    assert extraction._reward(dict(g, rock_at={"1-1": "rock1"}), node) == 5.0
+    m5 = extraction.load(ROOT / "experiments/policy_graphs/mutants/rocksample-5-5-s1-m5.json")
+    assert round(extraction.policy_value(m5), 3) == 14.899
+
+
+def test_sampled_commitments_are_kept_and_enumerated_in_full():
+    """Audit B5: sampled(R) disjunctions are commitments, as chose(a) ones: kept, and
+    enumerated beyond max_size."""
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import run_paper
+    from policy_landmarks import passes, report
+    from policy_landmarks.exact import StateGraph
+    F = frozenset
+    assert run_paper.interpretable("sampled(rock10) | sampled(rock11)")
+    assert report.kept(F({"sampled(rock10)", "sampled(rock11)"}))
+    init = F({"s"})
+    fan = {"init": init, "commits": set(), "node_state": {},
+           "edges": {(init, "go", str(i), F({f"at(c{i})"}), F({f"sampled(r{i})"})) for i in range(4)}
+           | {(F({f"at(c{i})"}), "exit", "o", F({"terminal"}), F()) for i in range(4)}}
+    every = F(f"sampled(r{i})" for i in range(4))
+    assert every in StateGraph(fan).landmarks(max_size=3)
+    assert every in passes.landmarks(StateGraph(fan), max_size=3)
+
+
+def test_greedy_orderings_survive_many_parallel_edges():
+    """Audit A6: 128 parallel edges into B must not overflow the int8 edge count, which
+    reported the false greedy-necessary ordering at(a) < at(b)."""
+    from policy_landmarks import passes
+    from policy_landmarks.exact import StateGraph
+    F = frozenset
+    s, a, b = F({"s"}), F({"at(a)"}), F({"at(b)"})
+    chain = {"init": s, "commits": set(), "node_state": {},
+             "edges": {(s, "go", str(i), b, F()) for i in range(128)}
+             | {(s, "go", "x", a, F()), (a, "go", "o", b, F()), (b, "exit", "o", F({"terminal"}), F())}}
+    sg = StateGraph(chain)
+    lms = [a, b, F({"done"})]
+    assert passes.orderings(sg, lms) == sg.orderings(lms)
+
+
+def test_diff_orderings_step_times_and_lossy_graphs():
+    """Audit A5, B25, A11: diff reports only natural orderings between shared landmarks
+    that one policy guarantees and the other does not (each checked by the exact search),
+    not diagram edges; step times are averaged over the runs that end; a lossy graph's
+    P(a run ends) is at most 1 and comes with a warning."""
+    from policy_landmarks import extraction, report
+    from policy_landmarks.exact import StateGraph
+    ex, pg = ROOT / "examples/screening", ROOT / "experiments/policy_graphs"
+    d = report.diff(extraction.load(ex / "screening.json"), extraction.load(ex / "screening-better-A.json"))
+    assert d["orderings_only_first"] == d["orderings_only_second"] == []    # was ev-sick(2) < chose
+    g1, g2 = extraction.load(pg / "rocksample-5-5-s3.json"), extraction.load(pg / "variants/rocksample-5-5-s3-g0.90.json")
+    d = report.diff(g1, g2)
+    sg1, sg2 = (StateGraph(extraction.controller(g)) for g in (g1, g2))
+    for first, second, lines in ((sg1, sg2, d["orderings_only_first"]), (sg2, sg1, d["orderings_only_second"])):
+        assert lines
+        for o in lines:
+            u, v = (frozenset(x.split(" | ")) for x in o.split(" < "))
+            assert first.natural(u, v) and not second.natural(u, v), o
+    m2 = extraction.load(pg / "mutants/rocksample-4-4-s1-m2.json")          # half of its runs never end
+    steps = {r["landmark"]: r["expected_steps"] for r in report.analyse(m2)["landmarks"]}
+    assert (steps["at(c2-1)"], steps["ev-rock3(neg3)"], steps["at(c3-1)"]) == (5.0, 6.5, 7.5)   # not 3.5, 5, 6
+    mine = report.analyse(extraction.load(pg / "mine-9-0.85.json"))          # solves to 1.000005
+    assert mine["p_terminate"] == 1.0 and "0.2619 of runs end within 1210 steps" in mine["warnings"][0]
+
+
+def test_lossy_warning_covers_every_logged_lossy_merge():
+    """A lossy merge that is not a self-loop also triggers the P(end) check (qmdp/mine-4's
+    merge relabelled as one into a longer loop), and a graph without merge logs says so."""
+    from policy_landmarks import extraction, report
+    pg = ROOT / "experiments/policy_graphs"
+    g = extraction.load(pg / "qmdp/mine-4-0.85.json")
+    g["merges"] = g["merges"] | {"lossy_self_loops": 0}
+    assert "lossy graph" in report.analyse(g)["warnings"][0]
+    w = report.analyse(extraction.load(pg / "longer-solves/mine-9-0.85-long.json"))["warnings"][0]
+    assert "an unlogged number of beliefs" in w and "None" not in w
+
+
+def test_fixed_witness_finds_four_pairs_that_reorder_the_same_evidence():
+    """RQ4: of the 12 within-1% RockSample pairs whose resolution orders differ, only 4
+    reorder the same evidence events (the other policy reaches the first one's own
+    resolving facts in the other order on some ending runs); all on rocksample-5-5-s3."""
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import run_paper
+    s = run_paper.exp_difference_outcomes()["summary"]["order_differs"]
+    pairs = [f"rocksample-5-5-s3: {x}" for x in ("base vs g0.90", "g0.90 vs g0.99", "g0.90 vs t10", "g0.90 vs t30")]
+    assert s["pairs"] == 12 and s["same_events"] == pairs
+    assert set(s["reversed"]) <= set(pairs) and len(s["reversed"]) == 3
+    # a share below 1 is not a reordering when the other runs reach neither fact
+    F = frozenset
+    g = {"nodes": [{"id": 0, "kind": "inner"}, {"id": 1, "kind": "inner"}, {"id": 2, "kind": "inner"},
+                   {"id": 3, "kind": "commit_end"}],
+         "edges": [{"from": 0, "to": 1, "p": 0.5}, {"from": 0, "to": 2, "p": 0.5},
+                   {"from": 1, "to": 3, "p": 1.0}, {"from": 2, "to": 3, "p": 1.0}]}
+    neither = {"node_state": {0: F(), 1: F({"v"}), 2: F(), 3: F()}}
+    assert run_paper._p_before(g, neither, F({"v"}), F({"w"})) == 0.5
+    assert run_paper._reorders(g, neither, F({"v"}), F({"w"})) is None
+    swapped = {"node_state": {0: F(), 1: F({"v"}), 2: F({"w"}), 3: F()}}
+    assert run_paper._reorders(g, swapped, F({"v"}), F({"w"})) == {"v_first": 0.5, "w_first": 0.5}
+
+
+def test_graph_warns_about_skipped_observations(tmp_path):
+    """The exporter records observations of positive probability below 1e-12 that it
+    skipped; graph warns that the landmarks then hold only on runs that take none."""
+    import contextlib
+    import io
+    import json
+    from policy_landmarks.__main__ import main
+    work = tmp_path
+    g = json.loads((ROOT / "examples/screening/screening.json").read_text())
+    for skipped, warned in (({"count": 1, "mass": 1e-16, "max": 1e-16}, True),
+                            ({"count": 0, "mass": 0.0, "max": 0.0}, False)):
+        (work / "skipped.json").write_text(json.dumps(g | {"skipped": skipped}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert main(["graph", str(work / "skipped.json")]) == 0
+        assert ("skipped 1 observations" in out.getvalue()
+                and "no skipped observation" in out.getvalue()) == warned
+
+
+def test_skip_check_replays_beliefs_through_the_exporter_models():
+    """skip_check: archived Tiger, Sensor, Mine, RockSample and Tag graphs skip no observation
+    and their edge probabilities match the replayed beliefs; relabelling the root's second
+    edge of Tag to an observation its belief rules out is found twice (an impossible edge, and
+    the real observation, now without an edge)."""
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import run_paper
+    from policy_landmarks import extraction
+    pg = ROOT / "experiments/policy_graphs"
+    for name in ("tiger-0.85", "sensor-0.8", "mine-4-0.85", "rocksample-4-4-s1", "large/tag"):
+        g = extraction.load(pg / f"{name}.json")
+        r = run_paper._skip_scan(g)
+        assert r["skipped"] == r["impossible_edges"] == 0 and r["max_edge_p_diff"] < 1e-12, name
+    e = g["edges"][1]
+    assert e["from"] == 0 and e["obs"] == "(2, 1, 1)"
+    g["edges"][1] = e | {"obs": "(3, 1, 1)"}
+    r = run_paper._skip_scan(g)
+    assert r["impossible_edges"] == 1 and r["skipped"] == 1 and abs(r["skipped_max_p"] - e["p"]) < 1e-12

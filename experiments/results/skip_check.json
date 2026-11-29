@@ -1,0 +1,103 @@
+{
+  "total": {
+    "graphs": 163,
+    "inner_nodes": 8521,
+    "skipped": 0,
+    "impossible_edges": 0,
+    "graphs_with_skipped": [],
+    "skipped_max_p": 0.0,
+    "max_edge_p_diff": 3.3306690738754696e-15,
+    "min_edge_p": 1.5237548557097903e-09,
+    "min_edge_p_graph": "large/tag"
+  },
+  "sets": {
+    "main": {
+      "graphs": 25,
+      "inner_nodes": 1431,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 1.3322676295501878e-15,
+      "min_edge_p": 0.09387380182188226,
+      "min_edge_p_graph": "rocksample-4-4-s1"
+    },
+    "large": {
+      "graphs": 3,
+      "inner_nodes": 1116,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 3.3306690738754696e-15,
+      "min_edge_p": 1.5237548557097903e-09,
+      "min_edge_p_graph": "large/tag"
+    },
+    "variants": {
+      "graphs": 26,
+      "inner_nodes": 2474,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 7.771561172376096e-16,
+      "min_edge_p": 0.017031835537577145,
+      "min_edge_p_graph": "variants/rocksample-4-4-s4-g0.99"
+    },
+    "sensor": {
+      "graphs": 2,
+      "inner_nodes": 85,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 1.1102230246251565e-16,
+      "min_edge_p": 0.49999999999999994,
+      "min_edge_p_graph": "sensor/rocksample-4-4-s1-e10"
+    },
+    "qmdp": {
+      "graphs": 25,
+      "inner_nodes": 258,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 4.440892098500626e-16,
+      "min_edge_p": 0.04668725085922361,
+      "min_edge_p_graph": "qmdp/rocksample-4-4-s5"
+    },
+    "pbvi": {
+      "graphs": 9,
+      "inner_nodes": 155,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 2.220446049250313e-16,
+      "min_edge_p": 0.17999999999999997,
+      "min_edge_p_graph": "pbvi/sensor-0.9"
+    },
+    "mutants": {
+      "graphs": 72,
+      "inner_nodes": 2591,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 7.771561172376096e-16,
+      "min_edge_p": 0.017031835537577145,
+      "min_edge_p_graph": "mutants/rocksample-5-5-s1-m11"
+    },
+    "mid": {
+      "graphs": 1,
+      "inner_nodes": 411,
+      "skipped": 0,
+      "impossible_edges": 0,
+      "graphs_with_skipped": [],
+      "skipped_max_p": 0.0,
+      "max_edge_p_diff": 9.992007221626409e-16,
+      "min_edge_p": 0.4999999999999995,
+      "min_edge_p_graph": "mid/rocksample-5-7-s1"
+    }
+  }
+}

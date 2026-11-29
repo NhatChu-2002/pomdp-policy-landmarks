@@ -80,14 +80,30 @@ def hidden_vars(g: dict) -> list:
 
 
 def abstract(g: dict, belief: dict, bins: tuple = BINS, eps: float | None = None) -> frozenset:
-    """Abstract facts of a belief. Default: graded evidence levels ev-V(level).
-    With `eps`, the knowledge view instead: kn-V(K) if P(V) >= 1 - eps (the policy
-    knows V), kn-V(Knot) if P(V) <= eps (it knows not V), else kn-V(U)."""
+    """Abstract facts of a belief. Default: graded evidence levels ev-V(level), relative to
+    V's probability at the initial belief (node 0; Definition 2), or to 50% for a variable
+    that is certain there. With `eps`, the knowledge view instead: kn-V(K) if P(V) >= 1 - eps
+    (the policy knows V), kn-V(Knot) if P(V) <= eps (it knows not V), else kn-V(U)."""
     if g["problem"] == "generic":
         return _abstract_generic(g, belief, bins, eps)
     states = g["states"]
     if all(states[i] == "terminal" for i in belief):
         return frozenset({"terminal"})
+    marg, cells = _marginals(g, belief)
+    assert len(cells) <= 1, "robot position is observable in RockSample and Tag"
+    if eps is not None:
+        facts = {f"kn-{v}({'K' if marg[v] >= 1 - eps else 'Knot' if marg[v] <= eps else 'U'})"
+                 for v in marg}
+    else:
+        prior = {v: q if 1e-6 < q < 1 - 1e-6 else 0.5
+                 for v, q in _marginals(g, _belief(g["nodes"][0]))[0].items()}
+        facts = {f"ev-{v}({level(marg[v], unit_of(g), prior[v], bins)})" for v in marg}
+    return frozenset(facts | {f"at(c{xy.replace(',', '-')})" for xy in cells})
+
+
+def _marginals(g: dict, belief: dict) -> tuple:
+    """({hidden variable: P(its first value)}, {observable robot cells}) of a belief."""
+    states = g["states"]
     vars_ = hidden_vars(g)
     marg = dict.fromkeys(vars_, 0.0)
     cells = set()
@@ -114,14 +130,7 @@ def abstract(g: dict, belief: dict, bins: tuple = BINS, eps: float | None = None
         cells.add(xy)
         for j, c in enumerate(bits):
             marg[f"rock{j + 1}"] += p if c == "1" else 0.0
-    assert len(cells) <= 1, "robot position is observable in RockSample and Tag"
-    prior = 1 / len(vars_) if g["problem"] in ("probe", "tag") else 0.5   # evidence is relative to the prior
-    if eps is not None:
-        facts = {f"kn-{v}({'K' if marg[v] >= 1 - eps else 'Knot' if marg[v] <= eps else 'U'})"
-                 for v in vars_}
-    else:
-        facts = {f"ev-{v}({level(marg[v], unit_of(g), prior, bins)})" for v in vars_}
-    return frozenset(facts | {f"at(c{xy.replace(',', '-')})" for xy in cells})
+    return marg, cells
 
 
 def _abstract_generic(g: dict, belief: dict, bins: tuple, eps: float | None) -> frozenset:
@@ -166,7 +175,7 @@ def controller(g: dict, bins: tuple = BINS, eps: float | None = None) -> dict:
         effect = set()
         if g["problem"] == "rocksample" and a == RS_SAMPLE:
             cell = next(f for f in src if f.startswith("at("))[4:-1]
-            if cell in g["rock_at"]:             # sampling an empty cell only costs reward
+            if cell in g["rock_at"]:             # sampling an empty cell changes nothing (reward 0)
                 effect.add(f"sampled({g['rock_at'][cell]})")
         if effect:                                # the node's action has it on every edge
             node_effects[e["from"]] = frozenset(effect)
@@ -192,7 +201,20 @@ def first_hit(g: dict, value: dict) -> tuple[float, float | None]:
     """Run the policy's Markov chain from the root until it first enters a node of
     `value` (node id -> number) or an end node. Returns E[value of that node] and
     E[steps to it], the latter weighted by value (so with 0/1 values it is the
-    expected time to the target given that the target is reached)."""
+    expected time to the target given that the target is reached; with the values
+    of p_end it is the expected time given that the run ends)."""
+    ids, h, m = _first_hit_all(g, value)
+    return float(h[0]), (float(m[0] / h[0]) if h[0] > 1e-12 else None)
+
+
+def p_end(g: dict) -> dict:
+    """{node id: probability that a run from that node reaches an end node}."""
+    ids, h, _ = _first_hit_all(g, {n["id"]: 1.0 for n in g["nodes"] if n["kind"] != "inner"})
+    return dict(zip(ids, h.tolist()))
+
+
+def _first_hit_all(g: dict, value: dict) -> tuple:
+    """first_hit from every node: node ids (root first), E[value], E[steps x value]."""
     ids, ix, P = _chain(g)
     v = np.array([value.get(i, 0.0) for i in ids])
     free = np.array([n["kind"] == "inner" and n["id"] not in value for n in g["nodes"]])
@@ -210,8 +232,7 @@ def first_hit(g: dict, value: dict) -> tuple[float, float | None]:
         A = np.eye(len(R)) - P[np.ix_(R, R)]
         h[R] = np.linalg.solve(A, P[R] @ np.where(free, 0.0, v))
         m[R] = np.linalg.solve(A, P[R] @ h)
-    r = ix[g["nodes"][0]["id"]]
-    return float(h[r]), (float(m[r] / h[r]) if h[r] > 1e-12 else None)
+    return ids, h, m
 
 
 def p_end_within(g: dict, steps: int) -> float:
@@ -245,7 +266,9 @@ def _reward(g: dict, node: dict) -> float:
     for i, p in b.items():
         xy, bits = states[i].split("|")
         rock = g["rock_at"].get(xy.replace(",", "-"))
-        total += p * (20.0 if rock and bits[int(rock[4:]) - 1] == "1" else -10.0)
+        if not rock:                             # RockSample.jl: an empty cell earns the step penalty, 0
+            continue
+        total += p * (20.0 if bits[int(rock[4:]) - 1] == "1" else -10.0)
     return total
 
 

@@ -1,0 +1,297 @@
+tiger-0.6 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.6 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.6 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.6 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.6 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.65 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.65 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.65 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.65 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.65 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.7 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.7 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.7 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.7 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.7 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.75 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.75 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.75 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.75 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.75 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.8 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.8 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.8 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.8 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.8 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.85 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.85 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.85 [-0.5, 0.5] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.85 [-0.5, 0.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.85 [-2.5, 2.5] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.9 [0.0, 0.0] ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.9 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.95 [0.0, 0.0] ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.95 [0.0, 0.0] ev-direction(neg3) | ev-direction(pos3) True True 0.0
+sensor-0.75 [0.0, 0.0] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.75 [0.0, 0.0] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.75 [-0.5, 0.5] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.75 [-0.5, 0.5] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.01
+sensor-0.8 [0.0, 0.0] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.8 [-0.5, 0.5] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.8 [-0.5, 0.5] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.85 [0.0, 0.0] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.85 [0.0, 0.0] ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.85 [0.0, 0.0] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.85 [0.0, 0.0] ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.85 [-0.5, 0.5] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.85 [-0.5, 0.5] ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.02
+sensor-0.85 [-0.5, 0.5] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.85 [-0.5, 0.5] ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.05
+sensor-0.9 [0.0, 0.0] ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.9 [0.0, 0.0] ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.01
+sensor-0.9 [0.0, 0.0] ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.9 [0.0, 0.0] ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.95 [0.0, 0.0] ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.95 [0.0, 0.0] ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock1(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock1(neg2) | ev-rock1(neg3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] ev-rock1(neg3) | ev-rock1(pos3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock2(neg2) | ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock2(neg3) | ev-rock2(pos3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock3(neg3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock3(neg3) | ev-rock3(pos3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] ev-rock4(neg3) | ev-rock4(pos3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock1(neg3) True True 0.08
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock1(neg2) | ev-rock1(neg3) True True 0.07
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock1(neg3) | ev-rock1(pos3) True True 0.07
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock2(neg3) True True 0.05
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock2(neg2) | ev-rock2(neg3) True True 0.05
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock2(neg3) | ev-rock2(pos3) True True 0.06
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock3(neg3) True True 0.07
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock3(neg2) | ev-rock3(neg3) True True 0.07
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock3(neg3) | ev-rock3(pos3) True True 0.07
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock4(neg3) True True 0.02
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock4(neg2) | ev-rock4(neg3) True True 0.01
+rocksample-4-4-s5 [-0.5, 0.5] ev-rock4(neg3) | ev-rock4(pos3) True True 0.01
+rocksample-4-4-s3 [0.0, 0.0] ev-rock1(neg2) | ev-rock1(neg3) True True 0.02
+rocksample-4-4-s3 [0.0, 0.0] ev-rock2(neg2) | ev-rock2(neg3) True True 0.01
+rocksample-4-4-s3 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s3 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(pos2) True True 0.0
+rocksample-4-4-s3 [0.0, 0.0] ev-rock4(neg3) True True 0.02
+rocksample-4-4-s3 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(neg3) True True 0.06
+rocksample-4-4-s3 [0.0, 0.0] ev-rock4(neg3) | ev-rock4(pos3) True True 0.02
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock1(neg2) | ev-rock1(neg3) True True 0.16
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock2(neg2) | ev-rock2(neg3) True True 0.1
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock3(neg2) | ev-rock3(neg3) True True 0.08
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock4(neg3) True True 0.2
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock4(neg2) | ev-rock4(neg3) True True 0.97
+rocksample-4-4-s3 [-0.5, 0.5] ev-rock4(neg3) | ev-rock4(pos3) True True 0.2
+rocksample-4-4-s1 [0.0, 0.0] ev-rock1(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock1(neg2) | ev-rock1(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock1(neg3) | ev-rock1(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock2(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock2(neg2) | ev-rock2(neg3) True True 0.05
+rocksample-4-4-s1 [0.0, 0.0] ev-rock2(neg2) | ev-rock2(pos2) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock2(neg3) | ev-rock2(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock3(neg3) | ev-rock3(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(neg3) True True 0.0
+rocksample-4-4-s1 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(pos2) True True 0.0
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock1(neg3) True True 0.05
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock1(neg2) | ev-rock1(neg3) True True 0.31
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock1(neg3) | ev-rock1(pos3) True True 0.05
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock2(neg2) | ev-rock2(neg3) True True 2.16
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock3(neg3) True True 0.05
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock3(neg2) | ev-rock3(neg3) True True 0.06
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock3(neg3) | ev-rock3(pos3) True True 0.06
+rocksample-4-4-s1 [-0.5, 0.5] ev-rock4(neg2) | ev-rock4(neg3) True True 0.07
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock1(neg3) True True 0.19
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock1(neg2) | ev-rock1(neg3) True True 0.46
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock1(neg3) | ev-rock1(pos3) True True 0.2
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock2(neg3) True True 0.13
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock2(neg2) | ev-rock2(neg3) True True 0.13
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock2(neg3) | ev-rock2(pos3) True True 0.14
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock3(neg3) True True 0.18
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock3(neg2) | ev-rock3(neg3) True True 0.22
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock3(neg3) | ev-rock3(pos3) True True 0.17
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock4(neg3) True True 0.1
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock4(neg2) | ev-rock4(neg3) True True 0.11
+rocksample-4-4-s5 [-1.5, 1.5] ev-rock4(neg3) | ev-rock4(pos3) True True 0.1
+rocksample-4-4-s5 [-2.5, 2.5] ev-rock1(neg2) | ev-rock1(neg3) True True 0.71
+rocksample-4-4-s5 [-2.5, 2.5] ev-rock3(neg3) True True 52.92
+rocksample-4-4-s5 [-2.5, 2.5] ev-rock3(neg2) | ev-rock3(neg3) True True 19.46
+rocksample-4-4-s5 [-2.5, 2.5] ev-rock3(neg3) | ev-rock3(pos3) True True 54.68
+rocksample-4-4-s3 [-1.5, 1.5] ev-rock1(neg2) | ev-rock1(neg3) True True 4.05
+rocksample-4-4-s3 [-1.5, 1.5] ev-rock2(neg2) | ev-rock2(neg3) True True 1.66
+rocksample-4-4-s3 [-1.5, 1.5] ev-rock3(neg2) | ev-rock3(neg3) True True 28.76
+rocksample-4-4-s3 [-1.5, 1.5] ev-rock4(neg2) | ev-rock4(neg3) True True 2.61
+rocksample-4-4-s3 [-2.5, 2.5] ev-rock4(neg2) | ev-rock4(neg3) True True 2.93
+rocksample-4-4-s1 [-1.5, 1.5] ev-rock1(neg2) | ev-rock1(neg3) True True 3.31
+rocksample-4-4-s1 [-1.5, 1.5] ev-rock2(neg2) | ev-rock2(neg3) True True 2.22
+rocksample-4-4-s1 [-1.5, 1.5] ev-rock3(neg2) | ev-rock3(neg3) True True 0.89
+rocksample-4-4-s1 [-2.5, 2.5] ev-rock2(neg2) | ev-rock2(neg3) True True 2.48
+tiger-0.6 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.6 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.6 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.6 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.05
+tiger-0.6 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.02
+tiger-0.65 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.65 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.65 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.65 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.65 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.7 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.7 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.7 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.7 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.7 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.75 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.75 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.75 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.75 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.75 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.8 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.8 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.8 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.8 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.8 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.85 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.85 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.85 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.85 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.85 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.9 [0.0, 0.0] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.9 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.9 [-0.5, 0.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.9 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.9 [-2.5, 2.5] rel ev-direction(neg1) | ev-direction(pos1) True True 0.0
+tiger-0.95 [0.0, 0.0] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.95 [0.0, 0.0] rel ev-direction(neg3) | ev-direction(pos3) True True 0.0
+tiger-0.95 [-0.5, 0.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+tiger-0.95 [-2.5, 2.5] rel ev-direction(neg2) | ev-direction(pos2) True True 0.0
+sensor-0.75 [0.0, 0.0] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.75 [0.0, 0.0] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.75 [-0.5, 0.5] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.75 [-0.5, 0.5] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.8 [0.0, 0.0] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.8 [0.0, 0.0] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.8 [-0.5, 0.5] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.8 [-0.5, 0.5] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.25
+sensor-0.8 [-0.5, 0.5] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.8 [-0.5, 0.5] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.96
+sensor-0.85 [0.0, 0.0] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.85 [0.0, 0.0] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.85 [0.0, 0.0] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.85 [0.0, 0.0] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.85 [-0.5, 0.5] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.85 [-0.5, 0.5] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.03
+sensor-0.85 [-0.5, 0.5] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.85 [-0.5, 0.5] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.04
+sensor-0.9 [0.0, 0.0] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.9 [0.0, 0.0] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.01
+sensor-0.9 [0.0, 0.0] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.9 [0.0, 0.0] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.01
+sensor-0.9 [-0.5, 0.5] rel ev-sensor-a(neg1) | ev-sensor-a(pos1) True True 0.0
+sensor-0.9 [-0.5, 0.5] rel ev-sensor-b(neg1) | ev-sensor-b(pos1) True True 0.0
+sensor-0.95 [0.0, 0.0] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.95 [0.0, 0.0] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.0
+sensor-0.95 [-0.5, 0.5] rel ev-sensor-a(neg2) | ev-sensor-a(pos2) True True 0.0
+sensor-0.95 [-0.5, 0.5] rel ev-sensor-b(neg2) | ev-sensor-b(pos2) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock1(neg3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.01
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock1(neg3) | ev-rock1(pos3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock2(neg3) | ev-rock2(pos3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock3(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock3(neg3) | ev-rock3(pos3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [0.0, 0.0] rel ev-rock4(neg3) | ev-rock4(pos3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock1(neg3) True True 0.01
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.01
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock1(neg3) | ev-rock1(pos3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock2(neg3) | ev-rock2(pos3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock3(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock3(neg3) | ev-rock3(pos3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.0
+rocksample-4-4-s5 [-0.5, 0.5] rel ev-rock4(neg3) | ev-rock4(pos3) True True 0.0
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.02
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.01
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock3(neg2) | ev-rock3(pos2) True True 0.0
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock4(neg3) True True 0.02
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.06
+rocksample-4-4-s3 [0.0, 0.0] rel ev-rock4(neg3) | ev-rock4(pos3) True True 0.02
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.03
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.01
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock3(neg2) | ev-rock3(pos2) True True 0.0
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock4(neg3) True True 0.02
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock4(neg2) | ev-rock4(neg3) True True 5.63
+rocksample-4-4-s3 [-0.5, 0.5] rel ev-rock4(neg3) | ev-rock4(pos3) True True 0.02
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock1(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock1(neg3) | ev-rock1(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock2(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.05
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock2(neg2) | ev-rock2(pos2) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock2(neg3) | ev-rock2(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock3(neg3) | ev-rock3(pos3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.01
+rocksample-4-4-s1 [0.0, 0.0] rel ev-rock4(neg2) | ev-rock4(pos2) True True 0.0
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock1(neg3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.04
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock1(neg3) | ev-rock1(pos3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock2(neg2) | ev-rock2(neg3) True True 4.78
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock2(neg2) | ev-rock2(pos2) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock3(neg3) | ev-rock3(pos3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.01
+rocksample-4-4-s1 [-0.5, 0.5] rel ev-rock4(neg2) | ev-rock4(pos2) True True 0.0
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock1(neg3) True True 0.31
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock1(neg2) | ev-rock1(neg3) True True 0.3
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock1(neg3) | ev-rock1(pos3) True True 0.28
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock2(neg3) True True 0.06
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock2(neg2) | ev-rock2(neg3) True True 0.05
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock2(neg3) | ev-rock2(pos3) True True 0.04
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock3(neg3) True True 0.23
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock3(neg2) | ev-rock3(neg3) True True 0.08
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock3(neg3) | ev-rock3(pos3) True True 0.23
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock4(neg3) True True 0.26
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock4(neg2) | ev-rock4(neg3) True True 0.17
+rocksample-4-4-s5 [-1.5, 1.5] rel ev-rock4(neg3) | ev-rock4(pos3) True True 0.16
+rocksample-4-4-s3 [-1.5, 1.5] rel ev-rock1(neg2) | ev-rock1(neg3) True True 37.98
+rocksample-4-4-s3 [-1.5, 1.5] rel ev-rock2(neg2) | ev-rock2(neg3) True True 8.49
+rocksample-4-4-s1 [-1.5, 1.5] rel ev-rock3(neg2) | ev-rock3(neg3) True True 10.13
+rocksample-5-7-s1 [0.0, 0.0] ev-rock1(neg3) True True 16.7
+rocksample-5-7-s1 [0.0, 0.0] ev-rock1(neg2) | ev-rock1(neg3) True True 34.56
+rocksample-5-7-s1 [0.0, 0.0] ev-rock1(neg3) | ev-rock1(pos3) True True 15.23
+rocksample-5-7-s1 [0.0, 0.0] ev-rock2(neg2) | ev-rock2(neg3) True True 35.4
+rocksample-5-7-s1 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(neg3) True True 24.48
+rocksample-5-7-s1 [0.0, 0.0] ev-rock3(neg2) | ev-rock3(pos2) True True 16.72
+rocksample-5-7-s1 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(neg3) True True 2.6
+rocksample-5-7-s1 [0.0, 0.0] ev-rock4(neg2) | ev-rock4(pos2) True True 0.68
+rocksample-5-7-s1 [0.0, 0.0] ev-rock5(neg2) | ev-rock5(neg3) True True 107.96
+rocksample-5-7-s1 [0.0, 0.0] ev-rock6(neg2) | ev-rock6(neg3) True True 0.19
+rocksample-5-7-s1 [0.0, 0.0] ev-rock6(neg2) | ev-rock6(pos2) True True 0.11
+rocksample-5-7-s1 [0.0, 0.0] ev-rock7(neg2) | ev-rock7(neg3) True True 56.47
+[OK] region_recheck (876s) -> <repo>\experiments\results\region_recheck.json

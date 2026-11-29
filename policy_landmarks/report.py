@@ -20,7 +20,7 @@ def show(k) -> str:
 def kept(k) -> bool:
     """The four classes the paper keeps (see run_paper.interpretable)."""
     facts = sorted(k)
-    if len(facts) == 1 or all(f.startswith("chose(") for f in facts):
+    if len(facts) == 1 or all(f.startswith(("chose(", "sampled(")) for f in facts):
         return True
     if all(f.startswith("kn-") for f in facts) and len({f.split("(")[0] for f in facts}) == 1:
         return {f.split("(")[1][:-1] for f in facts} == {"K", "Knot"}     # knows V either way
@@ -61,11 +61,26 @@ def analyse(g: dict, bins=extraction.BINS, eps: float | None = None, all_classes
     """Landmarks, orderings, and reading aids of one belief graph."""
     ctrl = extraction.controller(g, bins, eps)
     sg = StateGraph(ctrl)
-    ends = {n["id"]: 1.0 for n in g["nodes"] if n["kind"] != "inner"}
-    p_term = extraction.first_hit(g, ends)[0] if ends else 0.0
+    end_p = extraction.p_end(g)
+    p_term, warnings = end_p[g["nodes"][0]["id"]], []
+    merges, skipped = g.get("merges") or {}, g.get("skipped") or {}
+    if merges.get("lossy") or p_term > 1 + 1e-9:     # a lossy merge can close a loop through several nodes
+        horizon = 10 * len(g["nodes"])
+        within = extraction.p_end_within(g, horizon)
+        # shortcut: runs that merely end slowly (as in tiger-0.6) can also exceed 1e-3, upgrade if that misfires
+        if p_term > 1 + 1e-9 or abs(p_term - within) > 1e-3:   # merged loops make never-ending runs long ones
+            merged = (f"{merges.get('lossy')} beliefs ({merges.get('lossy_self_loops')} into self-loops)"
+                      if g.get("merges") else "an unlogged number of beliefs")
+            warnings.append(f"lossy graph: P(a run ends) solves to {p_term:.6f} on the merged graph, but only "
+                            f"{within:.4f} of runs end within {horizon} steps; the exporter merged {merged}, "
+                            f"so P(a run ends) (shown at most 1) and the step times describe the merged graph")
+    if skipped.get("count"):
+        warnings.append(f"the exporter skipped {skipped['count']} observations of positive probability below 1e-12 "
+                        f"(total {skipped['mass']:.3g}, largest {skipped['max']:.3g}): the landmarks are "
+                        f"guaranteed only on runs that take no skipped observation")
     out = {"nodes": len(g["nodes"]), "abstract_states": ctrl["controller_states"],
            "injective": ctrl["controller_states"] == len(g["nodes"]),
-           "p_terminate": round(p_term, 6), "lossy_merges": (g.get("merges") or {}).get("lossy")}
+           "p_terminate": round(min(1.0, p_term), 6), "lossy_merges": merges.get("lossy"), "warnings": warnings}
     if 0 not in sg.alive:
         return out | {"landmarks": [], "orderings": [], "note": "no run ends: landmarks would hold vacuously",
                       "check": "nothing to check: no run ends"}
@@ -77,7 +92,7 @@ def analyse(g: dict, bins=extraction.BINS, eps: float | None = None, all_classes
     rows = []
     for k in sorted(lms, key=show):
         nodes, offset = hits(g, ctrl, k)
-        _, steps = extraction.first_hit(g, dict.fromkeys(nodes, 1.0))
+        _, steps = extraction.first_hit(g, {i: end_p[i] for i in nodes})    # given that the run ends
         rows.append({"landmark": show(k), "expected_steps": None if steps is None else round(steps + offset, 3)})
     before = {}                                   # ties in time are listed in ordering order
     for x, y in closure(nat):
@@ -110,13 +125,20 @@ def diff(g1: dict, g2: dict, bins=extraction.BINS, eps: float | None = None) -> 
         hit = dict.fromkeys(nodes, 0.0)
         missed = extraction.first_hit(g, ends | hit)[0]       # ending runs that never reach it
         return round(1 - missed / p_term, 4) if p_term > 0 else None
+
+    def natural(x):
+        """The full natural ordering relation between the landmarks both policies have: the
+        closure of the diagram edges (natural orderings are transitive). Comparing diagram
+        edges instead reports an ordering both keep when one inserts a landmark between."""
+        pairs = closure({tuple(o.split(" < ")) for o in x["orderings"]})
+        return {f"{u} < {v}" for u, v in pairs if u in la & lb and v in la & lb}
     ta, tb = ({r["landmark"]: r["expected_steps"] for r in x["landmarks"]} for x in (a, b))
-    return {"p_terminate": [a["p_terminate"], b["p_terminate"]],
+    return {"p_terminate": [a["p_terminate"], b["p_terminate"]], "warnings": [a["warnings"], b["warnings"]],
             "shared": [{"landmark": x, "expected_steps": [ta[x], tb[x]]} for x in sorted(la & lb)],
             "only_first": [{"landmark": x, "second_reaches_on": reach(g2, x)} for x in sorted(la - lb)],
             "only_second": [{"landmark": x, "first_reaches_on": reach(g1, x)} for x in sorted(lb - la)],
-            "orderings_only_first": sorted(set(a["orderings"]) - set(b["orderings"])),
-            "orderings_only_second": sorted(set(b["orderings"]) - set(a["orderings"]))}
+            "orderings_only_first": sorted(natural(a) - natural(b)),
+            "orderings_only_second": sorted(natural(b) - natural(a))}
 
 
 def dot(result: dict) -> str:

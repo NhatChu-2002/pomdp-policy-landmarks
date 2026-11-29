@@ -40,7 +40,7 @@ from scipy.sparse import csgraph
 
 from .exact import StateGraph
 
-COMPLETE = ("ev-", "kn-", "chose")        # predicates whose disjunctions are enumerated in full
+COMPLETE = ("ev-", "kn-", "chose", "sampled")  # predicates whose disjunctions are enumerated in full
 
 
 def _pred(fact: str) -> str:
@@ -174,7 +174,7 @@ def _graph_arrays(sg: StateGraph) -> tuple:
     indptr = np.zeros(n + 1, dtype=np.int64)
     np.cumsum(counts, out=indptr[1:])
     indices = np.fromiter((j for js in sg.succ for j in js), dtype=np.int64, count=int(indptr[-1]))
-    adj = sparse.csr_matrix((np.ones(len(indices), dtype=np.int8), indices, indptr), shape=(n, n))
+    adj = sparse.csr_matrix((np.ones(len(indices), dtype=np.int32), indices, indptr), shape=(n, n))
     alive = np.zeros(n, dtype=bool)
     alive[list(sg.alive)] = True
     return adj, alive

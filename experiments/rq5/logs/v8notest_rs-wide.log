@@ -1,0 +1,6 @@
+rocksample-4-4-s5 [-1.5, 1.5] {'proven': 12, 'proven_minimal': 4, 'refuted_certified': 32, 'undecided': 0, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 12, 'box_tests': 2530, 'seconds': 7.5}
+rocksample-4-4-s5 [-2.5, 2.5] {'proven': 4, 'proven_minimal': 2, 'refuted_certified': 38, 'undecided': 2, 'unsound': 0, 'refuted_bin_skipping': 0, 'proofs_rechecked': 4, 'box_tests': 116872, 'seconds': 325.8}
+rocksample-4-4-s3 [-1.5, 1.5] {'proven': 4, 'proven_minimal': 4, 'refuted_certified': 40, 'undecided': 0, 'unsound': 0, 'refuted_bin_skipping': 1, 'proofs_rechecked': 4, 'box_tests': 69152, 'seconds': 92.8}
+rocksample-4-4-s3 [-2.5, 2.5] {'proven': 1, 'proven_minimal': 1, 'refuted_certified': 36, 'undecided': 7, 'unsound': 0, 'refuted_bin_skipping': 1, 'proofs_rechecked': 1, 'box_tests': 173678, 'seconds': 856.0}
+rocksample-4-4-s1 [-1.5, 1.5] {'proven': 3, 'proven_minimal': 3, 'refuted_certified': 38, 'undecided': 3, 'unsound': 0, 'refuted_bin_skipping': 2, 'proofs_rechecked': 3, 'box_tests': 44245, 'seconds': 382.3}
+rocksample-4-4-s1 [-2.5, 2.5] {'proven': 1, 'proven_minimal': 1, 'refuted_certified': 39, 'undecided': 4, 'unsound': 0, 'refuted_bin_skipping': 2, 'proofs_rechecked': 1, 'box_tests': 159415, 'seconds': 613.8}
