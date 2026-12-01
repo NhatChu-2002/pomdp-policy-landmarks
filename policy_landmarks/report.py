@@ -59,6 +59,8 @@ def hits(g: dict, ctrl: dict, key) -> tuple:
 def analyse(g: dict, bins=extraction.BINS, eps: float | None = None, all_classes: bool = False,
             max_size: int = 3, check: bool = False) -> dict:
     """Landmarks, orderings, and reading aids of one belief graph."""
+    if eps is not None:                           # knowledge view: unfold steps that set a variable
+        g = extraction.knowledge_graph(g, eps)
     ctrl = extraction.controller(g, bins, eps)
     sg = StateGraph(ctrl)
     end_p = extraction.p_end(g)
@@ -78,7 +80,7 @@ def analyse(g: dict, bins=extraction.BINS, eps: float | None = None, all_classes
         warnings.append(f"the exporter skipped {skipped['count']} observations of positive probability below 1e-12 "
                         f"(total {skipped['mass']:.3g}, largest {skipped['max']:.3g}): the landmarks are "
                         f"guaranteed only on runs that take no skipped observation")
-    out = {"nodes": len(g["nodes"]), "abstract_states": ctrl["controller_states"],
+    out = {"nodes": g.get("policy_nodes", len(g["nodes"])), "abstract_states": ctrl["controller_states"],
            "injective": ctrl["controller_states"] == len(g["nodes"]),
            "p_terminate": round(min(1.0, p_term), 6), "lossy_merges": merges.get("lossy"), "warnings": warnings}
     if 0 not in sg.alive:
@@ -115,6 +117,8 @@ def analyse(g: dict, bins=extraction.BINS, eps: float | None = None, all_classes
 def diff(g1: dict, g2: dict, bins=extraction.BINS, eps: float | None = None) -> dict:
     """Landmarks and orderings of two policies of the same model, matched by fact name, with
     the share of the other policy's ending runs behind each difference."""
+    if eps is not None:
+        g1, g2 = extraction.knowledge_graph(g1, eps), extraction.knowledge_graph(g2, eps)
     a, b = analyse(g1, bins, eps), analyse(g2, bins, eps)
     la, lb = {r["landmark"] for r in a["landmarks"]}, {r["landmark"] for r in b["landmarks"]}
 

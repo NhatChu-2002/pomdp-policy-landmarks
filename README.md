@@ -43,7 +43,9 @@ export_landmark_graph(m, policy, "policy.json";
 
 ```bash
 python -m policy_landmarks graph policy.json --dot policy.dot   # landmarks, times, orderings
-python -m policy_landmarks graph policy.json --knowledge 0.05   # what the policy knows at 95%
+python -m policy_landmarks graph policy.json --knowledge 0.05   # what it finds out (K or K-not) at 95%;
+                                                                # a step that sets a variable (a sample)
+                                                                # keeps the knowledge it had just before
 python -m policy_landmarks diff old.json new.json               # after re-solving: what changed
 ```
 
