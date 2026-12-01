@@ -165,10 +165,110 @@ def _abstract_generic(g: dict, belief: dict, bins: tuple, eps: float | None) -> 
     return frozenset(facts | {f"obs({_san(x)})" for x in labels})
 
 
+SET_TOL = 1e-6   # exported beliefs keep E[P(V)] over an observation to 3.2e-8 on the 25 graphs
+
+
+def marginals(g: dict, belief: dict) -> dict | None:
+    """{hidden variable: P(its first value)} of a belief, or None for a terminal belief."""
+    if g["problem"] == "generic":
+        terminal = set(g.get("terminal_states", []))
+        live = {i: p for i, p in belief.items() if i not in terminal}
+        if not live:
+            return None
+        z = sum(live.values())
+        return {v: sum(p for i, p in live.items() if i in set(ix)) / z for v, ix in g["hidden"].items()}
+    if all(g["states"][i] == "terminal" for i in belief):
+        return None
+    return _marginals(g, belief)[0]
+
+
+def set_steps(g: dict) -> dict:
+    """{node id: {hidden variable: the value 0 or 1 its action sets it to}}.
+
+    Bayes' rule keeps each variable's expected probability over the next observation
+    (a martingale), so a step whose observations change it on average has changed the
+    variable itself: in our benchmarks, RockSample's sample action, which makes a good
+    rock bad. Steps with an end node among their successors are not tested. A change
+    that does not set the variable to 0 or 1 for every observation is an error: the
+    knowledge view below can only keep a variable's value through a step that sets it."""
+    nodes = {n["id"]: n for n in g["nodes"]}
+    marg = {i: marginals(g, _belief(n)) for i, n in nodes.items()}
+    out: dict = {}
+    for e in g["edges"]:
+        out.setdefault(e["from"], []).append(e)
+    sets: dict = {}
+    for i, es in out.items():
+        succ = [(e["p"], marg[e["to"]]) for e in es]
+        if marg[i] is None or any(m is None for _, m in succ):
+            continue
+        z = sum(p for p, _ in succ)
+        for v, before in marg[i].items():
+            if abs(sum(p * m[v] for p, m in succ) / z - before) <= SET_TOL:
+                continue
+            after = {round(m[v], 9) for _, m in succ}
+            if len(after) != 1 or not after <= {0.0, 1.0}:
+                raise ValueError(f"{v} changes at node {i} without being set to 0 or 1 ({sorted(after)})")
+            sets.setdefault(i, {})[v] = after.pop()
+    return sets
+
+
+def _known(p: float, eps: float) -> str:
+    return "K" if p >= 1 - eps else "Knot" if p <= eps else "U"
+
+
+def knowledge_graph(g: dict, eps: float) -> dict:
+    """The policy graph for the knowledge view at `eps`: what the policy knows about the
+    hidden state it started in. A step that sets a variable (set_steps) does not tell
+    the policy anything about that variable's value before the step, so from then on the
+    variable keeps the K / Knot / U it had just before (a sampled good rock stays
+    'known good', not 'known bad'). That kept value depends on the path, so we unfold
+    the graph into nodes (policy node, kept values): a Markov chain with the same runs
+    and probabilities, whose node 0 is the root. Returns g itself if nothing is set."""
+    if g.get("knowledge_eps") is not None:
+        if g["knowledge_eps"] != eps:
+            raise ValueError("graph already unfolded for another eps")
+        return g
+    sets = set_steps(g)
+    if not sets:
+        return g
+    nodes = {n["id"]: n for n in g["nodes"]}
+    out: dict = {}
+    for e in g["edges"]:
+        out.setdefault(e["from"], []).append(e)
+    ids, queue, new_nodes, new_edges, head = {(0, frozenset()): 0}, [(0, frozenset())], [], [], 0
+    while head < len(queue):
+        key = queue[head]
+        head += 1
+        n, kept = key
+        new_nodes.append({**nodes[n], "id": ids[key], "policy_node": n, "kept": dict(kept)})
+        known = dict(kept)
+        if n in sets:
+            m = marginals(g, _belief(nodes[n]))
+            known |= {v: _known(m[v], eps) for v in sets[n] if v not in known}
+        after = frozenset(known.items())
+        for e in out.get(n, []):
+            k2 = (e["to"], after)
+            if k2 not in ids:
+                ids[k2] = len(ids)
+                queue.append(k2)
+            new_edges.append({**e, "from": ids[key], "to": ids[k2]})
+    return {**g, "nodes": new_nodes, "edges": new_edges, "knowledge_eps": eps,
+            "policy_nodes": len(nodes), "set_steps": {str(i): s for i, s in sets.items()}}
+
+
 def controller(g: dict, bins: tuple = BINS, eps: float | None = None) -> dict:
-    """Quotient of the policy graph under the abstraction."""
+    """Quotient of the policy graph under the abstraction. For the knowledge view (eps),
+    pass knowledge_graph(g, eps) when some step sets a hidden variable."""
+    if eps is not None and g.get("knowledge_eps") not in (None, eps):
+        raise ValueError("graph already unfolded for another eps")
+    if eps is not None and g.get("knowledge_eps") is None and set_steps(g):
+        raise ValueError("a step sets a hidden variable: pass knowledge_graph(g, eps)")
     nodes = {n["id"]: n for n in g["nodes"]}
     state = {i: abstract(g, _belief(n), bins, eps) for i, n in nodes.items()}
+    for i, n in nodes.items():               # knowledge view: values kept through a setting step
+        if eps is not None and n.get("kept") and state[i] != {"terminal"}:
+            state[i] = frozenset({f for f in state[i] if f.split("(")[0] not in {f"kn-{v}" for v in n["kept"]}}
+                                 | {f"kn-{v}({x})" for v, x in n["kept"].items()})
     edges, node_effects = set(), {}
     for e in g["edges"]:
         src, a = state[e["from"]], nodes[e["from"]]["action"]

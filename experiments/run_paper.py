@@ -1118,7 +1118,7 @@ def _confidence_before_acting(g: dict, var: str, tol: float = 1e-4) -> float | N
     with probability >= c ("knows" it in the knowledge view with eps = 1 - c).
     Bisection on eps; a K-or-Knot landmark only gets easier as eps grows."""
     def known(eps):
-        sg = StateGraph(extraction.controller(g, eps=eps))
+        sg = StateGraph(extraction.controller(extraction.knowledge_graph(g, eps), eps=eps))
         return 0 in sg.alive and sg.is_landmark([f"kn-{var}(K)", f"kn-{var}(Knot)"])
     lo, hi = 0.0, 0.5                             # eps; at 0.5 every belief is "known"
     if not known(hi - 1e-9):
@@ -1131,11 +1131,16 @@ def _confidence_before_acting(g: dict, var: str, tol: float = 1e-4) -> float | N
 
 def exp_knowledge() -> dict:
     """Knowledge view (eps = 0.05) landmarks, and the confidence each policy always
-    reaches about each hidden variable before the episode ends."""
+    reaches about each hidden variable before the episode ends. The view reads what the
+    policy knows about the hidden state it started in: a step that sets a variable (a
+    RockSample sample) keeps that variable's knowledge (extraction.knowledge_graph).
+    The task is also written to PDDL and given to RHW, as on the evidence levels."""
     rows = {}
     for path in sorted((HERE / "policy_graphs").glob("*.json")):
-        g = extraction.load(path)
-        sg = StateGraph(extraction.controller(g, eps=0.05))
+        g0 = extraction.load(path)
+        g = extraction.knowledge_graph(g0, 0.05)
+        ctrl = extraction.controller(g, eps=0.05)
+        sg = StateGraph(ctrl)
         if 0 not in sg.alive:
             rows[path.stem] = {"terminates": False}
             continue
@@ -1143,8 +1148,19 @@ def exp_knowledge() -> dict:
                if all(f.startswith(("kn-", "chose", "at(")) for f in k) and not any(f.endswith("(U)") for f in k)]
         nat = {pair for pair, kinds in sg.orderings(lms).items() if "nat" in kinds}
         show_ = lambda k: " | ".join(sorted(k))  # noqa: E731
-        conf = {v: _confidence_before_acting(g, v) for v in extraction.hidden_vars(g)}
+        conf = {v: _confidence_before_acting(g0, v) for v in extraction.hidden_vars(g0)}
+        # RHW on the PDDL of this task (FD lowercases names; kn-V(U) holds initially)
+        r = run_fd(WORK / "knowledge" / path.stem, *extraction.to_pddl(ctrl, path.stem))
+        keys, _ = graph(r["parsed"])
+        rhw = {" | ".join(sorted(a[5:].replace("()", "") for a in k)).lower() for k in keys
+               if not any(a.startswith("NegatedAtom") for a in k)}
+        kn = [show_(k) for k in lms if all(f.startswith("kn-") for f in k)]
         rows[path.stem] = {"landmarks": sorted(show_(k) for k in lms),
+                           "set_steps": len(g.get("set_steps", {})), "unfolded_nodes": len(g["nodes"]),
+                           "policy_nodes": len(g0["nodes"]),
+                           "knowledge_landmarks": len(kn),
+                           "knowledge_disjunctions": sum(" | " in x for x in kn),
+                           "rhw_found_knowledge": sum(x.lower() in rhw for x in kn),
                            "orderings": sorted(f"{show_(a)} < {show_(b)}" for a, b in reduction(nat)),
                            "confidence_before_acting": conf,
                            "min_confidence": min((c for c in conf.values() if c is not None), default=None)}

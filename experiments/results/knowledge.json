@@ -4,6 +4,12 @@
       "chose(commit-v1) | chose(commit-v2) | chose(commit-v3)",
       "kn-v1(K) | kn-v1(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 8,
+    "policy_nodes": 8,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-v1(K) | kn-v1(Knot) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3)"
     ],
@@ -19,6 +25,12 @@
       "chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)",
       "kn-v4(K) | kn-v4(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 11,
+    "policy_nodes": 11,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-v4(K) | kn-v4(Knot) < chose(commit-v1) | chose(commit-v2) | chose(commit-v3) | chose(commit-v4)"
     ],
@@ -41,6 +53,12 @@
       "kn-v7(Knot)",
       "kn-v9(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 121,
+    "policy_nodes": 121,
+    "knowledge_landmarks": 7,
+    "knowledge_disjunctions": 0,
+    "rhw_found_knowledge": 7,
     "orderings": [
       "kn-v1(Knot) < chose(commit-v5) | chose(commit-v8)",
       "kn-v2(Knot) < chose(commit-v5) | chose(commit-v8)",
@@ -67,41 +85,53 @@
     "landmarks": [
       "at(c2-1)",
       "at(c3-1)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)"
     ],
+    "set_steps": 7,
+    "unfolded_nodes": 118,
+    "policy_nodes": 37,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
-      "at(c2-1) < kn-rock3(Knot)",
-      "at(c3-1) < kn-rock1(Knot)",
-      "kn-rock1(Knot) < kn-rock2(Knot)",
-      "kn-rock3(Knot) < at(c3-1)",
-      "kn-rock4(Knot) < at(c2-1)"
+      "at(c2-1) < kn-rock3(K) | kn-rock3(Knot)",
+      "at(c3-1) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot) < at(c3-1)",
+      "kn-rock4(K) | kn-rock4(Knot) < at(c2-1)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9999,
-      "rock2": 0.9973,
+      "rock2": 0.9506,
       "rock3": 0.9999,
       "rock4": 0.9829
     },
-    "min_confidence": 0.9829
+    "min_confidence": 0.9506
   },
   "rocksample-4-4-s2": {
     "landmarks": [
       "at(c2-1)",
       "at(c3-3)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)"
     ],
+    "set_steps": 10,
+    "unfolded_nodes": 98,
+    "policy_nodes": 50,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
-      "at(c2-1) < kn-rock3(Knot)",
-      "at(c3-3) < kn-rock1(Knot)",
-      "kn-rock1(Knot) < kn-rock4(Knot)",
-      "kn-rock3(Knot) < at(c3-3)",
-      "kn-rock3(Knot) < kn-rock2(Knot)"
+      "at(c2-1) < kn-rock3(K) | kn-rock3(Knot)",
+      "at(c3-3) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot) < at(c3-3)",
+      "kn-rock3(K) | kn-rock3(Knot) < kn-rock2(K) | kn-rock2(Knot)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9999,
@@ -117,20 +147,26 @@
       "at(c2-4)",
       "at(c3-4)",
       "at(c4-4)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)"
     ],
+    "set_steps": 10,
+    "unfolded_nodes": 95,
+    "policy_nodes": 45,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
-      "at(c1-2) < kn-rock3(Knot)",
+      "at(c1-2) < kn-rock3(K) | kn-rock3(Knot)",
       "at(c2-4) < at(c3-4)",
       "at(c3-4) < at(c4-4)",
-      "at(c4-4) < kn-rock4(Knot)",
-      "kn-rock1(Knot) < at(c3-4)",
-      "kn-rock2(Knot) < at(c2-4)",
-      "kn-rock2(Knot) < kn-rock1(Knot)",
-      "kn-rock3(Knot) < kn-rock2(Knot)"
+      "at(c4-4) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < at(c3-4)",
+      "kn-rock2(K) | kn-rock2(Knot) < at(c2-4)",
+      "kn-rock2(K) | kn-rock2(Knot) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot) < kn-rock2(K) | kn-rock2(Knot)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9829,
@@ -144,18 +180,24 @@
     "landmarks": [
       "at(c3-4)",
       "at(c4-4)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)"
     ],
+    "set_steps": 13,
+    "unfolded_nodes": 110,
+    "policy_nodes": 67,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
-      "at(c3-4) < kn-rock2(Knot)",
-      "kn-rock1(Knot) < kn-rock4(Knot)",
-      "kn-rock2(Knot) < at(c4-4)",
-      "kn-rock3(Knot) < at(c4-4)",
-      "kn-rock4(Knot) < at(c3-4)",
-      "kn-rock4(Knot) < kn-rock3(Knot)"
+      "at(c3-4) < kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < at(c4-4)",
+      "kn-rock3(K) | kn-rock3(Knot) < at(c4-4)",
+      "kn-rock4(K) | kn-rock4(Knot) < at(c3-4)",
+      "kn-rock4(K) | kn-rock4(Knot) < kn-rock3(K) | kn-rock3(Knot)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9665,
@@ -173,21 +215,27 @@
       "at(c2-4)",
       "at(c3-4)",
       "at(c4-4)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)"
     ],
+    "set_steps": 4,
+    "unfolded_nodes": 89,
+    "policy_nodes": 16,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
-      "at(c1-2) < kn-rock4(Knot)",
-      "at(c2-2) < kn-rock2(Knot)",
+      "at(c1-2) < kn-rock4(K) | kn-rock4(Knot)",
+      "at(c2-2) < kn-rock2(K) | kn-rock2(Knot)",
       "at(c2-3) < at(c2-4)",
-      "at(c2-4) < kn-rock3(Knot)",
+      "at(c2-4) < kn-rock3(K) | kn-rock3(Knot)",
       "at(c3-4) < at(c4-4)",
-      "at(c4-4) < kn-rock1(Knot)",
-      "kn-rock2(Knot) < at(c2-3)",
-      "kn-rock3(Knot) < at(c3-4)",
-      "kn-rock4(Knot) < at(c2-2)"
+      "at(c4-4) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < at(c2-3)",
+      "kn-rock3(K) | kn-rock3(Knot) < at(c3-4)",
+      "kn-rock4(K) | kn-rock4(Knot) < at(c2-2)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9999,
@@ -201,20 +249,26 @@
     "landmarks": [
       "at(c2-3)",
       "at(c2-4)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)",
-      "kn-rock5(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot)"
     ],
+    "set_steps": 21,
+    "unfolded_nodes": 305,
+    "policy_nodes": 152,
+    "knowledge_landmarks": 5,
+    "knowledge_disjunctions": 5,
+    "rhw_found_knowledge": 5,
     "orderings": [
       "at(c2-3) < at(c2-4)",
-      "at(c2-4) < kn-rock1(Knot)",
-      "kn-rock1(Knot) < kn-rock3(Knot)",
-      "kn-rock2(Knot) < at(c2-3)",
-      "kn-rock4(Knot) < kn-rock2(Knot)",
-      "kn-rock4(Knot) < kn-rock5(Knot)",
-      "kn-rock5(Knot) < at(c2-3)"
+      "at(c2-4) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < at(c2-3)",
+      "kn-rock4(K) | kn-rock4(Knot) < kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot) < kn-rock5(K) | kn-rock5(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot) < at(c2-3)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9999,
@@ -228,18 +282,24 @@
   "rocksample-5-5-s2": {
     "landmarks": [
       "at(c2-1)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)",
-      "kn-rock5(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot)"
     ],
+    "set_steps": 25,
+    "unfolded_nodes": 214,
+    "policy_nodes": 136,
+    "knowledge_landmarks": 5,
+    "knowledge_disjunctions": 5,
+    "rhw_found_knowledge": 5,
     "orderings": [
-      "at(c2-1) < kn-rock1(Knot)",
-      "kn-rock1(Knot) < kn-rock2(Knot)",
-      "kn-rock1(Knot) < kn-rock4(Knot)",
-      "kn-rock2(Knot) < kn-rock3(Knot)",
-      "kn-rock4(Knot) < kn-rock5(Knot)"
+      "at(c2-1) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot) < kn-rock5(K) | kn-rock5(Knot)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9829,
@@ -254,18 +314,24 @@
     "landmarks": [
       "at(c3-2)",
       "at(c4-2)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock4(Knot)",
-      "kn-rock5(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot)"
     ],
+    "set_steps": 15,
+    "unfolded_nodes": 229,
+    "policy_nodes": 89,
+    "knowledge_landmarks": 4,
+    "knowledge_disjunctions": 4,
+    "rhw_found_knowledge": 4,
     "orderings": [
       "at(c3-2) < at(c4-2)",
-      "at(c4-2) < kn-rock4(Knot)",
-      "kn-rock2(Knot) < at(c3-2)",
-      "kn-rock2(Knot) < kn-rock5(Knot)",
-      "kn-rock4(Knot) < kn-rock1(Knot)",
-      "kn-rock5(Knot) < at(c4-2)"
+      "at(c4-2) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < at(c3-2)",
+      "kn-rock2(K) | kn-rock2(Knot) < kn-rock5(K) | kn-rock5(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot) < at(c4-2)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9829,
@@ -280,23 +346,29 @@
     "landmarks": [
       "at(c1-2)",
       "at(c6-5)",
-      "kn-rock1(Knot)",
-      "kn-rock2(Knot)",
-      "kn-rock3(Knot)",
-      "kn-rock4(Knot)",
-      "kn-rock5(Knot)",
-      "kn-rock7(Knot)"
+      "kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock5(K) | kn-rock5(Knot)",
+      "kn-rock7(K) | kn-rock7(Knot)"
     ],
+    "set_steps": 103,
+    "unfolded_nodes": 1818,
+    "policy_nodes": 593,
+    "knowledge_landmarks": 6,
+    "knowledge_disjunctions": 6,
+    "rhw_found_knowledge": 6,
     "orderings": [
-      "at(c1-2) < kn-rock1(Knot)",
-      "kn-rock1(Knot) < kn-rock5(Knot)",
-      "kn-rock1(Knot) < kn-rock7(Knot)",
-      "kn-rock2(Knot) < kn-rock4(Knot)",
-      "kn-rock3(Knot) < kn-rock4(Knot)",
-      "kn-rock4(Knot) < at(c6-5)",
-      "kn-rock5(Knot) < kn-rock4(Knot)",
-      "kn-rock7(Knot) < kn-rock2(Knot)",
-      "kn-rock7(Knot) < kn-rock3(Knot)"
+      "at(c1-2) < kn-rock1(K) | kn-rock1(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock5(K) | kn-rock5(Knot)",
+      "kn-rock1(K) | kn-rock1(Knot) < kn-rock7(K) | kn-rock7(Knot)",
+      "kn-rock2(K) | kn-rock2(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock3(K) | kn-rock3(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock4(K) | kn-rock4(Knot) < at(c6-5)",
+      "kn-rock5(K) | kn-rock5(Knot) < kn-rock4(K) | kn-rock4(Knot)",
+      "kn-rock7(K) | kn-rock7(Knot) < kn-rock2(K) | kn-rock2(Knot)",
+      "kn-rock7(K) | kn-rock7(Knot) < kn-rock3(K) | kn-rock3(Knot)"
     ],
     "confidence_before_acting": {
       "rock1": 0.9829,
@@ -304,7 +376,7 @@
       "rock3": 0.9761,
       "rock4": 0.9506,
       "rock5": 0.9829,
-      "rock6": 0.9282,
+      "rock6": null,
       "rock7": 0.9829,
       "rock8": 0.919
     },
@@ -314,6 +386,12 @@
     "landmarks": [
       "chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 19,
+    "policy_nodes": 19,
+    "knowledge_landmarks": 0,
+    "knowledge_disjunctions": 0,
+    "rhw_found_knowledge": 0,
     "orderings": [],
     "confidence_before_acting": {
       "sensor-a": 0.9,
@@ -325,6 +403,12 @@
     "landmarks": [
       "chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 20,
+    "policy_nodes": 20,
+    "knowledge_landmarks": 0,
+    "knowledge_disjunctions": 0,
+    "rhw_found_knowledge": 0,
     "orderings": [],
     "confidence_before_acting": {
       "sensor-a": 0.9412,
@@ -338,6 +422,12 @@
       "kn-sensor-a(K) | kn-sensor-a(Knot)",
       "kn-sensor-b(K) | kn-sensor-b(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 21,
+    "policy_nodes": 21,
+    "knowledge_landmarks": 2,
+    "knowledge_disjunctions": 2,
+    "rhw_found_knowledge": 2,
     "orderings": [
       "kn-sensor-a(K) | kn-sensor-a(Knot) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)",
       "kn-sensor-b(K) | kn-sensor-b(Knot) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
@@ -354,6 +444,12 @@
       "kn-sensor-a(K) | kn-sensor-a(Knot)",
       "kn-sensor-b(K) | kn-sensor-b(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 25,
+    "policy_nodes": 25,
+    "knowledge_landmarks": 2,
+    "knowledge_disjunctions": 2,
+    "rhw_found_knowledge": 2,
     "orderings": [
       "kn-sensor-a(K) | kn-sensor-a(Knot) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)",
       "kn-sensor-b(K) | kn-sensor-b(Knot) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
@@ -370,6 +466,12 @@
       "kn-sensor-a(K) | kn-sensor-a(Knot)",
       "kn-sensor-b(K) | kn-sensor-b(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 7,
+    "policy_nodes": 7,
+    "knowledge_landmarks": 2,
+    "knowledge_disjunctions": 2,
+    "rhw_found_knowledge": 2,
     "orderings": [
       "kn-sensor-a(K) | kn-sensor-a(Knot) < kn-sensor-b(K) | kn-sensor-b(Knot)",
       "kn-sensor-b(K) | kn-sensor-b(Knot) < chose(commit-a-faulty-b-faulty) | chose(commit-a-faulty-b-ok) | chose(commit-a-ok-b-faulty) | chose(commit-a-ok-b-ok)"
@@ -385,6 +487,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 17,
+    "policy_nodes": 17,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -398,6 +506,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 13,
+    "policy_nodes": 13,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -411,6 +525,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 9,
+    "policy_nodes": 9,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -424,6 +544,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 7,
+    "policy_nodes": 7,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -437,6 +563,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 7,
+    "policy_nodes": 7,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -450,6 +582,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 5,
+    "policy_nodes": 5,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -463,6 +601,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 5,
+    "policy_nodes": 5,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
@@ -476,6 +620,12 @@
       "chose(left) | chose(right)",
       "kn-direction(K) | kn-direction(Knot)"
     ],
+    "set_steps": 0,
+    "unfolded_nodes": 5,
+    "policy_nodes": 5,
+    "knowledge_landmarks": 1,
+    "knowledge_disjunctions": 1,
+    "rhw_found_knowledge": 1,
     "orderings": [
       "kn-direction(K) | kn-direction(Knot) < chose(left) | chose(right)"
     ],
